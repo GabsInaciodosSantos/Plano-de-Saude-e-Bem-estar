@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano de Saúde e Bem-estar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Mesmo acabamento do Plano de Capacitação v10, em verde-floresta.
+   5 telas sem repetição: Painel (visão), Plano (ações), Registros (check-ins e atividades), Consultas (checklist), Gestão (riscos, decisões, regras) */
+:root{color-scheme:light dark;--bg:light-dark(#f2f5f3,#0b1210);--ink:light-dark(#10201b,#e6efeb);--mut:light-dark(#5a6b65,#97aaa3);--pan:light-dark(#fff,#121c19);--soft:light-dark(#f5f8f6,#0f1815);--line:light-dark(#dfe7e3,#23332e);--acc:light-dark(#e5532d,#ff7a55);--med:light-dark(#1f6fe0,#5ea0ff);--mov:light-dark(#0f9a6e,#3fd19c);--ali:light-dark(#d9730d,#ffa94d);--men:light-dark(#7c4ddb,#a98bff);--auto:light-dark(#b08400,#ffc54d);--h1:#0b3a2f;--h2:#11745a;--gold:#ffcc4d;--num:light-dark(#11745a,#7fe0c0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1200px;margin:0 auto;padding:24px max(4vw,16px) 56px}
+h1{letter-spacing:-.02em;margin:0;font-weight:800}
+h2{font-size:21px;margin:0 0 12px;letter-spacing:-.01em;font-weight:800}
+h3{font-size:16px;margin:0 0 6px}
+a{color:var(--ink);text-underline-offset:3px}
+button,select,input,textarea{font:inherit;color:inherit}
+button,.btn{min-height:40px;padding:6px 14px;border:1px solid var(--line);background:var(--pan);border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:15px;color:var(--ink);font-weight:600}
+button:hover,.btn:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--h1);border-color:var(--h1);color:#fff}
+.sm{min-height:32px;padding:2px 10px;font-size:14px}
+button:disabled{opacity:.4;cursor:default}
+input,select,textarea{font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--pan);min-height:40px;width:100%}
+textarea{resize:vertical}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:2px}
+.view{display:none}.view.on{display:block}
+.pan{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(15,27,36,.05)}
+.g2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.mt{margin-top:16px}
+.mut{color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;color:#fff;white-space:nowrap;vertical-align:1px;background:var(--c)}
+:root[data-theme=dark] .tag{color:#111}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:#111}}
+.hrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+/* hero */
+.hero{background:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.6px) 0 0/22px 22px,linear-gradient(135deg,var(--h1),var(--h2));color:#fff}
+.hin{max-width:1200px;margin:0 auto;padding:18px max(4vw,16px) 26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.brand svg{width:30px;height:30px;flex:none}
+.save{font-size:13px;color:rgba(255,255,255,.8);display:flex;gap:8px;align-items:center}
+.save button{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+nav{display:flex;gap:6px;margin:16px 0 0;flex-wrap:wrap}
+nav a{color:#fff;border-radius:999px;padding:8px 18px;font-weight:600;border:1px solid rgba(255,255,255,.35);text-decoration:none}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav a.on{background:#fff;color:var(--h1);border-color:#fff}
+nav a em{font-style:normal;font-size:12px;margin-left:6px;padding:1px 7px;border-radius:20px;background:var(--gold);color:var(--h1);font-weight:700}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px 40px;align-items:end;margin-top:26px}
+.hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.04}
+.sub{color:rgba(255,255,255,.82);margin:10px 0 0}.sub b{color:#fff}
+.obj{margin:14px 0 0;max-width:62ch;color:rgba(255,255,255,.9)}
+.tracks{display:flex;flex-wrap:wrap;gap:6px;align-content:start}
+.tracks span{display:inline-flex;align-items:center;gap:6px;font-size:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 10px 3px 8px;white-space:nowrap}
+.tracks i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+body:not([data-v=painel]) .onlyp{display:none}
+body:not([data-v=painel]) .hero h1{font-size:clamp(24px,3vw,32px)}
+body:not([data-v=painel]) .hgrid{margin-top:14px}
+/* painel */
+.figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--pan);border:1px solid var(--line);border-radius:16px;margin-bottom:22px;box-shadow:0 1px 2px rgba(15,27,36,.05)}
+.fg{padding:18px 20px;border-left:1px solid var(--line)}
+.fg:first-child{border-left:0}
+.fg strong{display:block;font-size:clamp(24px,2.8vw,34px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--num);font-weight:800}
+.fg small{color:var(--mut);font-size:13px}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:22px}
+.st{position:relative;padding:34px 10px 0 0}
+.st .trk{position:absolute;top:12px;left:0;right:0;height:10px;background:var(--line);border-radius:99px}
+.st .fill{position:absolute;top:12px;left:0;height:10px;background:var(--mov);border-radius:99px;transition:width .6s}
+.st .dot{position:absolute;top:3px;left:-2px;width:28px;height:28px;border-radius:50%;background:var(--pan);border:5px solid var(--num);z-index:1}
+.st.done .dot{background:var(--mov);border-color:var(--mov)}
+.st.cur .dot{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
+.st b{display:block;font-size:15px;line-height:1.2;margin-top:6px}
+.st span{display:block;font-size:13px;color:var(--mut)}
+.att{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.att:empty{display:none}
+.att a{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:999px;border:1px solid var(--acc);color:var(--ink);text-decoration:none;font-size:14px;background:var(--pan)}.att a b{color:var(--acc)}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font:12px "Plus Jakarta Sans",system-ui,sans-serif;fill:var(--mut)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:6px}
+.leg i{display:inline-block;width:16px;height:0;border-top:3px solid var(--c);vertical-align:middle;margin-right:5px}.leg i.d{border-top-style:dashed;border-top-width:2px}
+.list{list-style:none;margin:0;padding:0}
+.it{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.it:last-child{border-bottom:0}
+.nm{cursor:pointer;font-weight:500;line-height:1.3}.nm:hover{text-decoration:underline}
+.it small,.gr small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.late{color:var(--acc);font-weight:700}
+/* plano */
+.bar0{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:34px;font-size:14px}
+.chips button.on{background:var(--h1);color:#fff;border-color:var(--h1)}
+.ph{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;align-items:end;padding:26px 0 8px;border-bottom:1px solid var(--line)}
+.ph b{font-size:20px;font-weight:800}
+.ph .pf{font-size:14px;color:var(--mut)}
+.gr{display:grid;grid-template-columns:30px minmax(0,1fr) 8em 7em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.dt{font-size:13px;color:var(--mut);white-space:nowrap}
+.sb{width:26px;height:26px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--c,var(--ink));background:transparent;justify-content:center}
+.sb.Fazendo{background:linear-gradient(90deg,var(--c) 50%,transparent 50%)}
+.sb.Feito{background:var(--c)}
+.sb.Em.espera{border-style:dotted;background:color-mix(in srgb,var(--c) 25%,transparent)}
+.sb.Feito::after{content:"";width:9px;height:5px;border:solid var(--pan);border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+/* registros */
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;align-items:end}
+.full{grid-column:1/-1}
+.wk{display:grid;grid-template-columns:5.2em minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:13.5px;padding:3px 0}
+.wk .b{height:14px;background:var(--line);position:relative;border-radius:99px}
+.wk .b i{position:absolute;inset:0 auto 0 0;background:var(--num);border-radius:99px}
+.wk .b i.ok{background:var(--mov)}
+.wk .b em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--acc)}
+.wk span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:14.5px}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td select,td input{min-height:34px;padding:4px 6px;font-size:14px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.x{min-height:30px;width:30px;padding:0;justify-content:center;color:var(--mut)}
+/* consultas */
+.cs{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid var(--c);color:var(--ink);background:color-mix(in srgb,var(--c) 14%,transparent);white-space:nowrap}
+.ctab td:nth-child(1){min-width:13em}
+.ctab input[type=date]{width:9.5em}
+/* gestão */
+.dec{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:start}.dec small{display:block;color:var(--mut)}
+.rules{margin:0;padding-left:18px}.rules li{margin:4px 0;font-size:14.5px}
+details summary{cursor:pointer;font-weight:600;padding:4px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+/* ficha */
+.modal{position:fixed;inset:0;background:color-mix(in srgb,#000 45%,transparent);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.on{display:flex}
+.box{background:var(--pan);border-radius:18px;width:min(600px,100%);max-height:92vh;overflow:auto;border:1px solid var(--line)}
+.box .hd{padding:18px 20px 10px;border-top:8px solid var(--c);border-radius:18px 18px 0 0}
+.box .bd{padding:0 20px 20px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--h1);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;display:none;z-index:10}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) repeat(7,2.5em);gap:5px 4px;align-items:center}
+.cg .d{font-size:12px;color:var(--mut);text-align:center;line-height:1.1}.cg .d.t{color:var(--ink);font-weight:800}
+.cg button{min-height:0;width:2.5em;height:2.5em;padding:0;border-radius:10px;justify-content:center;font-size:14px}
+.cg button.on{background:var(--mov);border-color:var(--mov);color:#fff}
+.cg .lb{font-size:14.5px;line-height:1.25}
+.hm{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.hm i{aspect-ratio:2.4;border-radius:6px;background:color-mix(in srgb,var(--mov) var(--v),var(--line));display:block}.hm i.fu{background:transparent;border:1px dashed var(--line)}
+.hmd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;font-size:12px;color:var(--mut);text-align:center;margin-bottom:4px}
+.gat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4px 14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}.gat:last-child{border-bottom:0}.gat b{font-weight:600}
+body.np .pz{display:none!important}
+@media(max-width:600px){.cg{grid-template-columns:minmax(0,1fr) repeat(7,2.1em)}.cg button{width:2.1em;height:2.1em}.gat{grid-template-columns:minmax(0,1fr)}}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-bottom:6px}
+.fx button{justify-content:center;text-align:center;min-height:44px;font-weight:500;font-size:14.5px;line-height:1.2;border-radius:12px}
+.fx button.on{background:var(--h1);border-color:var(--h1);color:#fff}
+.fv{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:15px}.fv:empty{display:none}
+.rg{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:6px 0 4px}
+.rg button{min-height:42px;padding:0;justify-content:center;border-radius:10px;font-variant-numeric:tabular-nums}
+.rg button.z1{background:color-mix(in srgb,var(--mov) 22%,var(--pan))}.rg button.z2{background:color-mix(in srgb,var(--acc) 18%,var(--pan))}
+.rg button.on{outline:3px solid var(--h1);outline-offset:1px}
+.rd{min-height:3em;font-size:14.5px;margin:4px 0 14px}
+.cyc6{counter-reset:c;list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cyc6 li{counter-increment:c;display:grid;grid-template-columns:2em minmax(0,1fr);gap:8px;align-items:center;font-size:14.5px}
+.cyc6 li::before{content:counter(c);width:2em;height:2em;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 16%,var(--pan));font-weight:800;font-size:13px}
+.cyc6 li:last-child::after{content:"↺ volta ao 1";grid-column:2;font-size:12.5px;color:var(--acc);font-weight:700}
+.rc{border-top:1px solid var(--line);padding:10px 0}.rc:first-of-type{border-top:0}.rc b{font-weight:700}.rc p{margin:2px 0 0;font-size:14.5px;color:var(--mut)}
+.pa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ml{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px}
+.ml h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:0 0 6px}.ml h3 small{font-size:12.5px;color:var(--mut);font-weight:500}
+.ml ol{margin:0;padding-left:20px;font-size:14.5px}.ml li{margin:4px 0}.ml p{margin:6px 0 0;font-size:13.5px;color:var(--mut)}
+@media(max-width:900px){.pa{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:600px){.pa{grid-template-columns:minmax(0,1fr)}}
+.rad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 28px;align-items:center;margin-bottom:22px}
+.radc{position:relative;aspect-ratio:1;max-width:440px;width:100%;margin:0 auto}.radc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.radc text{font:600 12.5px "Plus Jakarta Sans",system-ui,sans-serif;fill:var(--ink)}.radc text.vn{font-weight:800;font-size:12px;fill:#fff}.radc text.tk{font-weight:500;font-size:11px;fill:var(--mut)}:root[data-theme=dark] .radc text.vn{fill:#0b1210}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .radc text.vn{fill:#0b1210}}
+.rl{display:grid;gap:2px}.rr{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.4em;gap:10px;align-items:center;font-size:14.5px}
+.rr input{min-height:36px;padding:0;border:0;background:transparent;accent-color:var(--h2)}
+.rr b{text-align:right;font-variant-numeric:tabular-nums;color:var(--num)}.rr small{grid-column:1/-1;color:var(--mut);font-size:12.5px;margin:-6px 0 4px}
+@media(max-width:900px){.rad{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.rr{grid-template-columns:7em minmax(0,1fr) 2.2em}}
+nav a{flex:none}
+.mc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.mc button{min-height:32px;font-size:13px;padding:2px 10px}.mc button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.gn{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;color:var(--acc);white-space:nowrap}
+.sh{columns:2 15em;column-gap:24px}.sh section{break-inside:avoid;margin-bottom:10px}.sh h3{font-size:14px;color:var(--mut);margin:0 0 4px}
+.sh label{display:flex;gap:8px;align-items:center;font-size:14.5px;color:var(--ink);margin:0;min-height:32px;cursor:pointer}.sh input{width:20px;height:20px;min-height:0;accent-color:var(--h2)}
+.gl{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.gl:empty{display:none}
+.gr2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.foot{margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+@media(max-width:900px){.g2{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.fg:nth-child(4){border-left:0}.fg:nth-child(n+4){border-top:1px solid var(--line)}.hgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{border-left:0!important;border-top:1px solid var(--line)}.fg:nth-child(-n+2){border-top:0}.fg:nth-child(even){border-left:1px solid var(--line)!important}.route{grid-template-columns:minmax(0,1fr)}.st{padding:4px 0 14px 44px;min-height:60px}.st .trk,.st .fill{top:0;left:12px;width:6px!important;height:100%}.st .fill{height:var(--p)}.st .dot{top:2px;left:1px}.gr{grid-template-columns:30px minmax(0,1fr) 6.5em}.gr .dt{display:none}nav{flex-wrap:nowrap;overflow-x:auto;gap:4px}nav a{padding:7px 13px;white-space:nowrap;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.st .fill{transition:none}}
+@media print{nav,.save,button,.att,form{display:none!important}.hero{background:none;color:#000}.sub,.obj{color:#333}body{background:#fff}.pan{border:0;padding:0;box-shadow:none}.view:not(.on){display:none!important}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="hin">
+  <div class="top">
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28S3 20.5 3 11.5A6.5 6.5 0 0 1 16 8a6.5 6.5 0 0 1 13 3.5C29 20.5 16 28 16 28z" fill="#fff" opacity=".9"/><path d="M6 16h6l2-4 3 8 2-4h7" fill="none" stroke="#11745a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Saúde 2027</span></div>
+    <div class="save"><span id="sv">Carregando…</span><button class="sm" id="undo" disabled>Desfazer</button></div>
+  </div>
+  <nav id="nav"><a href="#painel">Painel</a><a href="#plano">Plano</a><a href="#registros">Semana</a><a href="#guia">Guia</a><a href="#consultas">Consultas</a><a href="#gestao">Gestão</a></nav>
+  <div class="hgrid">
+    <div>
+      <h1>Plano de Saúde e Bem‑estar</h1>
+      <p class="sub"><b>Gabriel Inácio dos Santos</b> · ano de 2027 (jan a dez) · corpo, movimento e mente</p>
+      <p class="obj onlyp"><b>Objetivo:</b> cuidar da saúde de forma gradual e gentil: pôr as consultas em dia, melhorar a relação com a comida junto com a nutri, transformar a caminhada até o trabalho em hábito e chegar a uma atividade de que goste. Sem culpa, sem compensação e respeitando a recuperação emocional.</p>
+    </div>
+    <div class="tracks onlyp" id="tracks"></div>
+  </div>
+</div></div>
+<div class="wrap">
+
+<section class="view" id="v-painel">
+  <div class="pan rad"><div><div class="hrow"><h2>Minha saúde agora</h2><span class="mut" id="radT"></span></div><div class="radc" id="radc" role="img" aria-label="Gráfico de radar da saúde atual"></div><div class="leg" style="justify-content:center"><span><i style="--c:var(--num)"></i>agora</span><span><i class="d" style="--c:var(--acc)"></i><span id="radCmpL">ponto de partida</span></span></div><div class="mc" id="radH"></div></div>
+    <div><p class="mut" style="margin:0 0 10px">Notas de 0 a 5. Comecei com uma estimativa a partir do que você contou; ajuste nos controles sempre que quiser.</p><div class="rl" id="rl"></div><div class="row"><button class="sm pri" id="radM">Fechar o mês</button><button class="sm" id="radB">Usar como novo ponto de partida</button></div><p class="mut" style="margin:10px 0 0;font-size:13px">Feche o mês no último dia útil: as notas ficam guardadas. Toque num mês abaixo do gráfico para comparar.</p></div></div>
+  <div class="figs" id="figs"></div>
+  <div class="att" id="att"></div>
+  <div class="route" id="route"></div>
+  <div class="g2">
+    <div class="pan chart"><div class="hrow"><h2 id="pT">Combinados nas últimas 4 semanas</h2><span class="mut" id="pesoTxt"></span></div><div id="pchart"></div><p class="mut" id="pleg" style="margin:8px 0 0"></p></div>
+    <div class="pan"><h2 id="wkT">Minutos ativos por semana</h2><div id="weeks"></div><p class="mut" id="streak" style="margin:8px 0 0"></p></div>
+  </div>
+  <div class="pan mt"><h2>Próximos passos</h2><ul class="list" id="now"></ul></div>
+</section>
+
+<section class="view" id="v-plano">
+  <div class="bar0"><div class="chips" id="chips"></div><button class="pri" id="addA" style="margin-left:auto">+ Ação</button></div>
+  <div id="fases"></div>
+</section>
+
+<section class="view" id="v-registros">
+  <div class="g2" style="margin-bottom:16px">
+    <div class="pan"><div class="hrow"><h2>Combinados com a nutri</h2><span class="mut" id="cgT"></span></div><div class="cg" id="cg"></div><div class="row"><button class="sm" id="wkPrev">← Semana anterior</button><button class="sm" id="wkNext">Próxima →</button></div><p class="mut" style="margin:10px 0 0">Marque o que deu certo. Não é para ser perfeito. As refeições continuam no app da nutri; aqui ficam só os combinados.</p></div>
+    <div class="pan"><h2>Gatilhos e plano B</h2><div id="gat"></div><div class="gl" id="gtl"></div><p class="mut" style="margin:10px 0 0">Gatilhos que você marcou em "Motivos da busca pela comida" (26/11). O número em laranja conta os registros dos últimos 30 dias (aba Guia). Os planos B são sugestões para levar à nutri e ao psicólogo.</p></div>
+  </div>
+  <div class="g2">
+    <div class="pan">
+      <h2>Check-in semanal</h2>
+      <form class="form" id="cif">
+        <div><label for="cd">Data</label><input type="date" id="cd" required></div>
+        <div class="pz"><label for="ck">Peso (kg)</label><input type="number" id="ck" min="40" max="250" step="0.1"></div>
+        <div class="pz"><label for="cc">Cintura (cm)</label><input type="number" id="cc" min="50" max="200" step="0.5"></div>
+        <div><label for="cs">Sono (h/noite)</label><input type="number" id="cs" min="0" max="14" step="0.5"></div>
+        <div><label for="ce">Energia (1–5)</label><select id="ce"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+        <div><label for="ch">Humor (1–5)</label><select id="ch"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+        <div><label for="cb">Dor nas costas (0–10)</label><input type="number" id="cb" min="0" max="10" step="1"></div>
+        <div class="full"><label for="cn">Nota (opcional)</label><input id="cn" maxlength="200"></div>
+        <div><button class="pri" type="submit">Registrar</button></div>
+      </form>
+      <p class="mut" style="margin:10px 0 0">Tudo é opcional menos a data. Uma vez por semana basta.</p>
+    </div>
+    <div class="pan">
+      <h2>Atividade</h2>
+      <form class="form" id="atf">
+        <div><label for="ad">Data</label><input type="date" id="ad" required></div>
+        <div><label for="am">Minutos</label><input type="number" id="am" min="5" max="600" step="5" value="30" required></div>
+        <div class="full"><label for="at">Tipo</label><select id="at"></select></div>
+        <div class="full"><label for="ae">Esforço</label><select id="ae"><option>Leve</option><option selected>Moderado</option><option>Intenso</option></select></div>
+        <div class="full"><label for="an">Nota (opcional)</label><input id="an" maxlength="200"></div>
+        <div><button class="pri" type="submit">Registrar</button></div>
+      </form>
+      <div class="row"><button class="sm" id="q1">+ Ida a pé (30 min)</button><button class="sm" id="q2">+ Ida e volta (60 min)</button></div>
+    </div>
+  </div>
+  <div class="pan mt"><div class="hrow"><h2>Check-ins</h2><button class="sm" id="csv">Baixar planilha</button></div><div class="scroll"><table><thead><tr><th>Data</th><th class="num pz">Peso</th><th class="num pz">Cintura</th><th class="num">Sono</th><th class="num">Energia</th><th class="num">Humor</th><th class="num">Dor</th><th>Nota</th><th></th></tr></thead><tbody id="cit"></tbody></table></div></div>
+  <div class="pan mt"><h2>Atividades</h2><div class="scroll"><table><thead><tr><th>Data</th><th>Tipo</th><th class="num">Min</th><th>Esforço</th><th>Nota</th><th></th></tr></thead><tbody id="att2"></tbody></table></div></div>
+</section>
+
+<section class="view" id="v-guia">
+  <div class="pan" style="margin-bottom:16px"><div class="hrow"><h2>Meu plano alimentar: referência</h2><span class="mut">Julia Bogater · início 12/11/2026 · todos os dias</span></div>
+    <p class="mut" style="margin:0 0 12px">Esta é a referência para todas as refeições. Em cada uma, escolha uma das opções e varie as frutas. Quantidades e meta de água estão no app da nutri; mudanças só com ela.</p>
+    <div class="pa" id="pa"></div></div>
+  <div class="g2">
+    <div class="pan"><h2>Fome física ou emocional?</h2><p class="mut" style="margin:0 0 10px">Antes de comer fora de hora, toque no que combina mais com agora.</p><div id="fxs"></div><div class="fv" id="fv" role="status"></div>
+    <form class="form gl" id="gtf"><div class="full mut" style="font-size:13.5px">Registrar este momento (opcional, 1 toque):</div><div class="full"><label for="gtg">Gatilho</label><select id="gtg"></select></div><div class="full"><label for="gto">O que eu fiz</label><select id="gto"><option>Usei o plano B</option><option>Comi com atenção, sem culpa</option><option>Comi sem perceber</option><option>Ainda não sei</option></select></div><div class="full"><label for="gtn">Nota</label><input id="gtn" maxlength="160"></div><div class="row full" style="margin:0"><button class="pri" type="submit">Registrar</button><button class="sm" type="button" id="fxr">Limpar</button></div></form></div>
+    <div class="pan"><h2>Réguas da fome e da saciedade</h2><p class="mut" style="margin:0 0 6px">Toque num número para ler. Verde e laranja são uma leitura comum desses materiais; confirme com a Julia.</p>
+      <h3>Fome</h3><div class="rg" id="rgf"></div><p class="rd" id="rdf"></p>
+      <h3>Saciedade</h3><div class="rg" id="rgs"></div><p class="rd" id="rds"></p></div>
+  </div>
+  <div class="g2 mt">
+    <div class="pan"><h2>Comer com atenção</h2><ul class="rules">
+      <li>Sentar à mesa: nada de comer em pé ou no braço do sofá.</li>
+      <li>Celular de lado e TV desligada.</li>
+      <li>Soltar os talheres entre uma garfada e outra.</li>
+      <li>Pedaços menores, saboreando cada um.</li>
+      <li>Sem pressa: um pouco de planejamento ajuda.</li>
+      <li>Respirar e deixar as preocupações para depois.</li>
+      <li>Prestar atenção nos sinais de fome e saciedade.</li></ul></div>
+    <div class="pan"><h2>Ciclo da proibição</h2><ol class="cyc6"><li>Me proíbo de comer um alimento.</li><li>Tento não pensar nele.</li><li>Penso mais e sinto mais desejo.</li><li>Não resisto e acabo comendo.</li><li>Me sinto mal e com culpa.</li><li>Sinto que preciso me controlar mais.</li></ol><p class="mut" style="margin:12px 0 0">Por isso o plano não tem alimento proibido: sair do ciclo é parar no passo 1.</p></div>
+  </div>
+  <div class="pan mt"><h2>Receitas rápidas da nutri</h2><div id="rcs"></div><p class="mut" style="margin:8px 0 0">Do plano alimentar e das receitas da Julia. Quantidades e substituições seguem o que ela orientar.</p></div>
+  <div class="pan mt"><div class="hrow"><h2>Lista de compras da semana</h2><div class="row" style="margin:0"><button class="sm pri" id="shC">Copiar o que marquei</button><button class="sm" id="shX">Limpar</button></div></div><p class="mut" style="margin:0 0 10px">Lista da Julia. Marque o que precisa comprar e copie para o celular antes do mercado.</p><div class="sh" id="sh"></div></div>
+</section>
+
+<section class="view" id="v-consultas">
+  <div class="pan">
+    <div class="hrow"><h2>Consultas e exames</h2><span class="mut" id="cinfo"></span></div>
+    <div class="scroll"><table class="ctab"><thead><tr><th>Consulta</th><th>Status</th><th>Marcada para</th><th>Próxima</th><th>Frequência</th><th></th></tr></thead><tbody id="ct"></tbody></table></div>
+    <form class="form" id="cnf" style="margin-top:12px"><div class="full"><label for="cnt">Nova consulta ou exame</label><input id="cnt" maxlength="100" required></div><div><label for="cnfq">Frequência</label><input id="cnfq" maxlength="30" placeholder="anual"></div><div><button type="submit">Adicionar</button></div></form>
+  </div>
+  <div class="pan mt"><div class="hrow"><h2>Resumo para a consulta</h2><div class="row" style="margin:0"><select id="rsP" aria-label="Período" style="width:auto"><option value="2">Últimas 2 semanas</option><option value="4" selected>Últimas 4 semanas</option><option value="8">Últimas 8 semanas</option></select><button class="pri" id="rsC">Copiar</button></div></div>
+    <p class="mut" style="margin:0 0 8px">Texto pronto para levar à nutri, ao psicólogo ou ao médico. Edite antes de copiar, se quiser.</p><textarea id="rsT" rows="14" aria-label="Resumo"></textarea></div>
+  <div class="g2 mt">
+    <div class="pan">
+      <h2>Levar para o clínico</h2>
+      <ul class="rules">
+        <li>Liberação para começar exercício e até que intensidade.</li>
+        <li>Dor recorrente nas costas: precisa de ortopedista, fisiatra ou fisioterapia?</li>
+        <li>Exames de rotina que ele achar necessários (sangue, pressão etc.).</li>
+        <li>Sono: ronco, acordar cansado ou sonolência de dia merecem avaliação.</li>
+        <li>Remédios em uso e o que o psicólogo e a nutricionista já combinaram.</li>
+      </ul>
+    </div>
+    <div class="pan">
+      <h2>Como marcar barato</h2>
+      <ul class="rules">
+        <li>Rede credenciada no app ou site da Amil (médico) e Amil Dental (dentista).</li>
+        <li>Confirmar com o RH se o convênio acaba junto com o contrato. Se acabar, marcar o máximo até 31/12.</li>
+        <li>Óculos de grau alto custam caro: pegar orçamento em 2 ou 3 óticas, perguntar por lente de alto índice com desconto.</li>
+        <li>Atividade física: comparar academia perto do trabalho, Sesc e centros esportivos da Prefeitura (verificar regras e vagas).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-gestao">
+  <div class="pan">
+    <h2>Riscos</h2>
+    <div class="scroll"><table><thead><tr><th>Risco e resposta</th><th>Prob.</th><th>Impacto</th><th>Status</th></tr></thead><tbody id="rk"></tbody></table></div>
+    <form class="form" id="rkf" style="margin-top:12px"><div class="full"><label for="rn">Novo risco</label><input id="rn" maxlength="140" required></div><div class="full"><label for="rr">Resposta</label><input id="rr" maxlength="200"></div><div><button type="submit">Adicionar</button></div></form>
+  </div>
+  <div class="pan mt">
+    <h2>Decisões</h2>
+    <div id="decs"></div>
+    <form class="form" id="dcf" style="margin-top:12px"><div class="full"><label for="dct">Nova decisão</label><input id="dct" maxlength="140" required></div><div class="full"><label for="dcw">Por quê</label><input id="dcw" maxlength="200"></div><div><button type="submit">Registrar</button></div></form>
+  </div>
+  <div class="g2 mt">
+    <div class="pan">
+      <h2>Regras do plano</h2>
+      <ul class="rules">
+        <li>Semana ruim: uma caminhada já conta. Nada de compensar depois com excesso.</li>
+        <li>Três semanas paradas: replanejar sem culpa e conversar com o psicólogo.</li>
+        <li>Aumentar no máximo ~10% de minutos por semana.</li>
+        <li>Dor forte, falta de ar, tontura ou dor no peito: parar e procurar atendimento.</li>
+        <li>Dieta, suplementos e remédios só com os profissionais. Este painel organiza; não substitui consulta.</li>
+        <li>Nenhum alimento proibido: proibir alimenta o ciclo desejo, culpa e controle (aba Guia).</li>
+        <li>Nada de jejum ou compensação depois de um exagero: a próxima refeição é normal. "Não é competição de compensação."</li>
+        <li>Medir sucesso por combinados, energia e minutos ativos, não pela balança.</li>
+      </ul>
+    </div>
+    <div class="pan">
+      <h2>Ajustes e backup</h2>
+      <div class="form" style="margin:8px 0">
+        <div class="full"><label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14.5px"><input type="checkbox" id="spz" style="width:20px;min-height:0;height:20px">Mostrar peso e medidas (só se a nutri concordar)</label></div>
+        <div class="pz"><label for="sa">Altura (m)</label><input type="number" id="sa" min="1.2" max="2.2" step="0.01"></div>
+        <div class="pz"><label for="sp">Peso inicial (kg)</label><input type="number" id="sp" min="40" max="250" step="0.1"></div>
+      </div>
+      <details><summary>Backup em texto</summary>
+        <textarea id="bk" rows="4" aria-label="Backup em JSON"></textarea>
+        <div class="row"><button class="sm" id="bkc">Copiar</button><button class="sm" id="bki">Importar</button><button class="sm" id="bkr">Plano original</button></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">v8 · 04/12/2026 · Plano de 1 ano: 01/01 a 31/12/2027, em trimestres, com uma preparação curta em dezembro · Painel pessoal de organização; não é orientação médica nem nutricional. Alimentação segue o plano e os combinados da nutricionista Julia Bogater (objetivo: melhorar a relação com a comida). Peso fica oculto por padrão. Meta de atividade segue a recomendação da OMS para adultos (150 a 300 min/semana de atividade moderada), alcançada aos poucos.</footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box" id="mbox">
+  <div class="hd" id="mhd"><h2 id="mt" style="margin:0">Ação</h2></div>
+  <div class="bd"><form class="form" id="mf">
+    <div class="full"><label for="mtt">Ação</label><input id="mtt" maxlength="140" required></div>
+    <div><label for="mfr">Frente</label><select id="mfr"></select></div>
+    <div><label for="mfa">Fase</label><select id="mfa"></select></div>
+    <div><label for="mpz">Prazo</label><input type="date" id="mpz"></div>
+    <div><label for="mst">Status</label><select id="mst"></select></div>
+    <div class="full"><label for="mn">Nota</label><textarea id="mn" rows="3" maxlength="400"></textarea></div>
+    <div class="full row" style="margin:0"><button class="pri" type="submit">Salvar</button><button type="button" id="mcl">Fechar</button><button type="button" id="mdel" style="margin-left:auto">Excluir</button></div>
+  </form></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const FR={"Saúde":"med","Movimento":"mov","Alimentação":"ali","Mente":"men","Autocuidado":"auto"};
+const FASES=[
+ {id:"F0",n:"Preparação",t:"Dezembro",ini:"2026-12-05",fim:"2026-12-31",meta:60,d:"Só o urgente: convênio e consultas marcadas"},
+ {id:"F1",n:"T1",t:"Base e check-up",ini:"2027-01-01",fim:"2027-03-31",meta:90,d:"Consultas, liberação médica, primeiras caminhadas"},
+ {id:"F2",n:"T2",t:"Hábito",ini:"2027-04-01",fim:"2027-06-30",meta:150,d:"Caminhada casa–trabalho vira rotina"},
+ {id:"F3",n:"T3",t:"Condicionamento",ini:"2027-07-01",fim:"2027-09-30",meta:200,d:"Força orientada e uma atividade de que goste"},
+ {id:"F4",n:"T4",t:"Consolidar",ini:"2027-10-01",fim:"2027-12-31",meta:250,d:"Rotina estável, exames de retorno, plano 2028"}];
+const ST=["A fazer","Fazendo","Em espera","Feito"];
+const CST={"A marcar":"acc","Marcada":"med","Contínua":"mov","Feita":"mov","Se indicado":"line"};
+const RAD=[["Movimento",1,"Sedentário; caminhada ainda não é rotina."],["Alimentação",3,"Com nutri e plano de referência; tarde e noite ainda difíceis."],["Mente",2,"Em recuperação, com terapia semanal."],["Sono",3,"Estimativa; a nutri passou higiene do sono."],["Consultas em dia",2,"Nutri e psicólogo em dia; clínico, oftalmo e dentista pendentes."],["Corpo e dor",2,"Dor recorrente nas costas."],["Vínculos",2,"Amizades a reconstruir."]];
+const COMB=[{k:"plano",t:"Refeições conforme o plano alimentar"},{k:"diario",t:"Registrar as refeições no app da nutri"},{k:"lanche",t:"Lanche da tarde (levar na marmita)"},{k:"janta",t:"Jantar, nem que seja pão com ovo"},{k:"atencao",t:"Uma refeição com atenção, sem celular"},{k:"agua",t:"Meta de água do app"},{k:"gentil",t:"Rebater um pensamento autodepreciativo"}];
+const GAT=[["Chegar cansado do trabalho","Lanche da tarde já na marmita e uma janta simples pronta no congelador (ex.: escondidinho do fim de semana)."],["Sentir-se ou estar sozinho em casa","Sair para um café, biblioteca ou parque; mandar mensagem ou ligar para alguém."],["Receber más notícias","Pausa de 10 min: respirar, caminhar, anotar o que sentiu. Levar ao psicólogo."],["Estar entediado","Lista de coisas boas à mão: música, canto, piano, leitura, xadrez, cozinhar algo novo."],["Problemas familiares","Escrever o que sentiu e conversar com o psicólogo antes de decidir algo."],["Culpa por não comer como planejou","Sem pular refeição nem jejuar: a próxima refeição é normal. Contar à nutri."]];
+const TIPOS=["Caminhada casa–trabalho","Caminhada ou corrida no parque","Natação","Força (academia)","Vôlei","Luta / artes marciais","Alongamento / coluna","Outro"];
+const A=(id,t,fr,fa,pz,n)=>({id,t,fr,fa,pz,s:"A fazer",n:n||""});
+const BASE=[
+ A("a1","Perguntar ao RH se o convênio Amil continua caso o contrato não seja renovado","Saúde","F0","2026-12-11","Se acabar com o contrato, marcar as consultas até 31/12."),
+ A("a2","Marcar clínico geral para check-up","Saúde","F0","2026-12-11","Levar a lista da tela Consultas."),
+ A("a3","Marcar oftalmologista","Saúde","F0","2026-12-18","Miopia 9 graus + astigmatismo 3,25: receita nova para óculos e lentes."),
+ A("a4","Marcar limpeza no dentista (Amil Dental)","Saúde","F0","2026-12-18","Tártaro."),
+ A("a5","Primeiro check-in: sono, energia, humor e dor","Autocuidado","F1","2027-01-04","Ponto de partida. Uma vez por semana."),
+ A("a11","Responder às perguntas da nutri: o que é uma pessoa que se cuida? Como respeitar o próprio corpo?","Mente","F0","2026-12-18","Pode ser texto, áudio, desenho ou música."),
+ A("a12","Ler o material de mindful eating e fazer 1 refeição por dia com atenção","Alimentação","F1","2027-01-31"),
+ A("a13","Mercado e cozinhar para a semana, incluindo lanche da tarde e janta simples","Alimentação","F1","2027-01-10","Cozinhar todo dia cansa; o fim de semana resolve a semana."),
+ A("a6","Mostrar o plano ao psicólogo e combinar o ritmo","Mente","F0","2026-12-18","Ajustar metas à fase emocional."),
+ A("a7","Mostrar o painel à nutri e perguntar se devo acompanhar peso e medidas","Alimentação","F1","2027-01-31","O objetivo dela hoje é a relação com a comida, não a balança."),
+ A("a8","Ir a pé ao trabalho 1 a 2 dias por semana (ida ou volta); pode começar já em dezembro","Movimento","F1","2027-02-28","30 min a pé; de manhã, quando há mais energia. Tênis confortável."),
+ A("a9","Liberação médica para exercício e avaliação da dor nas costas","Saúde","F1","2027-01-31"),
+ A("a10","Fazer óculos novos com a receita","Autocuidado","F1","2027-02-28","Orçamento em 2 ou 3 óticas."),
+ A("b1","Ir a pé ao trabalho 3 a 4 dias por semana","Movimento","F2","2027-06-30","Ida e volta = 60 min/dia. Só isso já passa de 150 min/semana."),
+ A("b2","Avaliação física com educador físico","Movimento","F1","2027-03-15","Academia, Sesc ou centro esportivo público. Comparar preço."),
+ A("b3","Fazer aula experimental: natação, vôlei ou luta","Movimento","F2","2027-05-31","Escolher pelo prazer, não pela queima de calorias."),
+ A("b4","Ter sempre 2 jantas simples no congelador (escondidinho, patê de frango)","Alimentação","F2","2027-04-30","Para os dias de cansaço. Também ajuda a mapear gastos com comida."),
+ A("b5","Exercícios ou fisioterapia para a coluna, se o médico indicar","Saúde","F2","2027-06-30"),
+ A("b6","Horário fixo para deitar nos dias úteis","Autocuidado","F1","2027-03-31"),
+ A("c1","Força orientada 2 vezes por semana","Movimento","F3","2027-09-30"),
+ A("c2","Atividade escolhida 1 a 2 vezes por semana","Movimento","F3","2027-09-30"),
+ A("c3","Reavaliação com nutricionista e educador físico","Saúde","F2","2027-06-30","Comparar com o ponto de partida."),
+ A("c4","Atividade com outras pessoas (vôlei, grupo de corrida ou caminhada)","Mente","F3","2027-08-31","Movimento e reconstrução de amizades juntos."),
+ A("c5","Adaptação a lentes de contato","Autocuidado","F2","2027-06-30"),
+ A("d1","Exames de retorno e comparação com o check-up do início do ano","Saúde","F4","2027-11-30"),
+ A("d2","Rotina estável de 150 a 300 min por semana","Movimento","F4","2027-12-31"),
+ A("d3","Retorno ao dentista (6 meses)","Saúde","F3","2027-07-31"),
+ A("d4","Retrospectiva do ano e plano 2028","Mente","F4","2027-12-20")];
+const C=(id,t,s,fq,n)=>({id,t,s,dm:"",px:"",fq,n:n||""});
+const CONS=[
+ C("k1","Clínico geral (check-up e pedido de exames)","A marcar","anual"),
+ C("k2","Exames de sangue e de rotina","Se indicado","anual","Conforme pedido do clínico."),
+ C("k3","Ortopedista, fisiatra ou fisioterapia (costas)","Se indicado","—"),
+ C("k4","Oftalmologista","A marcar","anual"),
+ C("k5","Dentista: limpeza","A marcar","6 meses"),
+ C("k6","Nutricionista (Julia Bogater, particular)","Contínua","2 a 4 semanas","R$ 180/mês no plano trimestral a partir de dez/2026."),
+ C("k7","Psicoterapia","Contínua","semanal","A nutri está em contato com ele."),
+ C("k8","Educador físico: avaliação","A marcar","3 a 6 meses"),
+ C("k9","Psiquiatra (avaliar com o psicólogo)","Se indicado","—")];
+const RISCOS=[
+ {t:"Convênio acabar junto com o contrato (31/12)",r:"Confirmar com o RH e marcar as consultas em dezembro.",p:"Média",i:"Alto"},
+ {t:"Dor nas costas piorar ao começar",r:"Avaliação médica antes; começar só com caminhada; subir aos poucos.",p:"Média",i:"Médio"},
+ {t:"Fase difícil de humor travar o plano",r:"Regra da semana mínima; falar com o psicólogo; retomar sem culpa.",p:"Média",i:"Alto"},
+ {t:"Vontade de jejuar ou compensar depois de um gatilho",r:"Nunca pular refeição para compensar; registrar e levar à nutri e ao psicólogo.",p:"Média",i:"Alto"},
+ {t:"Custo da nutri (R$ 180/mês) apertar o orçamento",r:"Manter enquanto houver renda; rever se o contrato não for renovado.",p:"Média",i:"Médio"},
+ {t:"Custo de academia, óculos e lentes",r:"Convênio, opções públicas, orçamentos; gastos maiores só após a renovação.",p:"Média",i:"Médio"},
+ {t:"Chuva ou calor impedirem a caminhada",r:"Plano B: parte do trajeto a pé, escadas, alongamento em casa.",p:"Alta",i:"Baixo"}];
+const DECS=[
+ {d:"2026-12-04",t:"Alimentação fica com a nutricionista",w:"O painel acompanha hábitos e não prescreve dieta."},
+ {d:"2026-12-04",t:"Começar pela caminhada casa–trabalho",w:"Grátis, cabe no horário de mais energia (manhã) e 30 min por trecho."},
+ {d:"2026-12-04",t:"Consultas e liberação médica antes de exercício intenso",w:"Peso alto, dor nas costas e sedentarismo pedem avaliação antes."},
+ {d:"2026-12-04",t:"Peso não é a meta principal agora",w:"O objetivo da nutri é melhorar a relação com a comida. O peso só aparece no painel se ela concordar."},
+ {d:"2026-12-04",t:"O painel não duplica o diário alimentar",w:"Refeições ficam no app da nutri; aqui ficam só os combinados e os gatilhos."}];
+const fresh=()=>({v:3,rad:RAD.map(r=>r[1]),rad0:RAD.map(r=>r[1]),radD:"2026-12-04",radH:[],gt:[],shop:{},pz:false,comb:{},alt:1.67,p0:105,ini:"2027-01-01",acoes:JSON.parse(JSON.stringify(BASE)),cons:JSON.parse(JSON.stringify(CONS)),ci:[],at:[],riscos:RISCOS.map((r,i)=>Object.assign({id:"r"+(i+1),s:"Aberto"},r)),decs:DECS.map((x,i)=>Object.assign({id:"d"+(i+1)},x))});
+const norm=o=>{const S2=Object.assign(fresh(),o);if((o.v||0)<3){S2.v=3;S2.ini="2027-01-01";S2.acoes=S2.acoes.map(x=>{const b=BASE.find(y=>y.id===x.id);return b?Object.assign({},x,{fa:b.fa,pz:b.pz,t:b.t}):(FASES.some(f=>f.id===x.fa)?x:Object.assign({},x,{fa:"F1"}))})}return S2};
+const KEY="saude2";let wOff=0;
+let S=fresh(),hist=[],ref=null,saveT=null,saving=false,again=false,fil="all",editId=null;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=m=>{const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",2200)};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const pd=s=>{const[a,b,c]=String(s).split("-").map(Number);return new Date(a,b-1,c)};
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const fd=s=>{if(!s)return"";const d=pd(s);return d.getDate()+" "+MES[d.getMonth()]+(d.getFullYear()!==2027?" "+String(d.getFullYear()).slice(2):"")};
+const fdl=s=>s?pd(s).toLocaleDateString("pt-BR"):"";
+const days=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const n1=v=>(Math.round(v*10)/10).toLocaleString("pt-BR");
+const cv=fr=>`var(--${FR[fr]||"med"})`;
+const curF=()=>{const t=today();return FASES.find(f=>t>=f.ini&&t<=f.fim)||(t<FASES[0].ini?FASES[0]:FASES[FASES.length-1])};
+const late=x=>x.s!=="Feito"&&x.pz&&x.pz<today();
+const monday=s=>{const d=pd(s),w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return iso(d)};
+const minWeek=w=>S.at.filter(a=>monday(a.d)===w).reduce((s,a)=>s+(+a.m||0),0);
+const metaOn=w=>(FASES.find(f=>w>=monday(f.ini)&&w<=f.fim)||curF()).meta;
+const pesos=()=>S.ci.filter(c=>c.kg).sort((a,b)=>a.d<b.d?-1:1);
+const pAtual=()=>{const p=pesos();return p.length?+p[p.length-1].kg:+S.p0};
+const sb=x=>`<button class="sb ${esc(x.s)}" style="--c:${cv(x.fr)}" data-cy="${x.id}" aria-label="Status: ${esc(x.s)}. Clique para avançar" title="${esc(x.s)}"></button>`;
+
+function change(fn){hist.push(JSON.stringify(S));if(hist.length>30)hist.shift();fn();render();queue()}
+function queue(){$("sv").textContent="Salvando…";clearTimeout(saveT);saveT=setTimeout(save,900)}
+async function save(){saveT=null;if(saving){again=true;return}saving=true;const json=JSON.stringify(S);try{if(ref){await ref.set({json,at:Date.now()});$("sv").textContent="Salvo na nuvem"}else{localStorage.setItem(KEY,json);$("sv").textContent="Salvo neste navegador"}}catch(e){try{localStorage.setItem(KEY,json)}catch(_){}$("sv").textContent="Sem nuvem; cópia local guardada"}saving=false;if(again){again=false;save()}}
+$("undo").onclick=()=>{if(!hist.length)return;S=JSON.parse(hist.pop());render();queue();toast("Desfeito")};
+function cyc(id){const x=S.acoes.find(y=>y.id===id);if(!x)return;const nx=x.s==="A fazer"?"Fazendo":x.s==="Fazendo"?"Feito":"A fazer";change(()=>{x.s=nx;if(nx==="Feito")x.fe=today()});if(nx==="Feito")toast("Feito: "+x.t)}
+
+function render(){
+ $("undo").disabled=!hist.length;
+ $("tracks").innerHTML=Object.keys(FR).map(f=>`<span style="--c:${cv(f)}"><i></i>${f}</span>`).join("");
+ // números
+ const pa=pAtual(),imc=pa/(S.alt*S.alt),dv=pa-S.p0,wk=monday(today()),mw=minWeek(wk),mt=metaOn(wk);
+ const pend=S.cons.filter(c=>c.s==="A marcar").length;
+ const lastCi=S.ci.map(c=>c.d).sort().pop();
+ document.body.classList.toggle("np",!S.pz);
+ const cw=combWeek(wk),nF=S.acoes.filter(x=>x.s==="Feito").length;
+ $("figs").innerHTML=[[cw+"/"+COMB.length*7,"combinados nesta semana"],[mw+"/"+mt,"minutos ativos na semana"],[pend,"consultas a marcar"],[nF+"/"+S.acoes.length,"ações feitas"],S.pz?[n1(pa)+" kg",dv?`${dv>0?"+":""}${n1(dv)} kg desde o início`:"peso atual"]:[streakN()+" sem.","seguidas com atividade"]].map(([a,b])=>`<div class="fg"><strong>${a}</strong><small>${b}</small></div>`).join("");
+ // alertas
+ const lt=S.acoes.filter(late).length,hr=S.riscos.filter(r=>r.s==="Aberto"&&r.i==="Alto"&&r.p!=="Baixa").length,dz=days(today(),"2026-12-31"),semCi=lastCi?days(lastCi,today()):null;
+ $("att").innerHTML=[pend&&dz>=0&&`<a href="#consultas"><b>${pend}</b> consulta(s) a marcar · <b>${dz}</b> dias até 31/12</a>`,lt&&`<a href="#plano"><b>${lt}</b> ação(ões) passaram do prazo</a>`,(semCi===null||semCi>10)&&`<a href="#registros">${semCi===null?"Check-in da semana pendente":`<b>${semCi}</b> dias sem check-in`}</a>`,hr&&`<a href="#gestao"><b>${hr}</b> risco(s) de impacto alto</a>`].filter(Boolean).join("");
+ // rota
+ const cf=curF();
+ $("route").innerHTML=FASES.map(f=>{const l=S.acoes.filter(x=>x.fa===f.id),p=l.length?l.filter(x=>x.s==="Feito").length/l.length:0;const cls=p>=1?"done":f.id===cf.id?"cur":"";return`<div class="st ${cls}" style="--p:${Math.round(p*100)}%"><div class="trk"></div><div class="fill" style="width:${Math.round(p*100)}%"></div><div class="dot"></div><b>${esc(f.n)} · ${esc(f.t)}</b><span>${fd(f.ini)} – ${fd(f.fim)} · meta ${f.meta} min/sem</span><span>${Math.round(p*100)}% das ações</span></div>`}).join("");
+ drawPeso();drawWeeks();
+ // próximos passos
+ const nx=S.acoes.filter(x=>x.s!=="Feito"&&x.s!=="Em espera").sort((a,b)=>(a.pz||"9")<(b.pz||"9")?-1:1).slice(0,6);
+ $("now").innerHTML=nx.map(x=>`<li class="it">${sb(x)}<span class="nm" data-op="${x.id}" role="button" tabindex="0">${esc(x.t)}<small><span class="tag" style="--c:${cv(x.fr)}">${esc(x.fr)}</span> · até ${fd(x.pz)}${late(x)?' · <span class="late">passou do prazo</span>':""}</small></span><span></span></li>`).join("")||'<li class="it"><span></span><span>Tudo feito por enquanto.</span></li>';
+ // plano
+ $("chips").innerHTML=[["all","Todas"],...Object.keys(FR).map(f=>[f,f])].map(([k,l])=>`<button class="${fil===k?"on":""}" data-fil="${esc(k)}">${esc(l)} <span class="mut">${k==="all"?S.acoes.length:S.acoes.filter(x=>x.fr===k).length}</span></button>`).join("");
+ $("fases").innerHTML=FASES.map(f=>{const l=S.acoes.filter(x=>x.fa===f.id&&(fil==="all"||x.fr===fil)).sort((a,b)=>(a.pz||"")<(b.pz||"")?-1:1);if(!l.length)return"";const ok=l.filter(x=>x.s==="Feito").length;
+  return`<div class="ph"><b>${esc(f.n)} · ${esc(f.t)}</b><span class="pf">${fd(f.ini)} – ${fd(f.fim)} · ${esc(f.d)} · ${ok}/${l.length} feitas</span></div>`+l.map(x=>`<div class="gr">${sb(x)}<span class="nm" data-op="${x.id}" role="button" tabindex="0">${esc(x.t)}${x.n?`<small>${esc(x.n)}</small>`:""}</span><span><span class="tag" style="--c:${cv(x.fr)}">${esc(x.fr)}</span></span><span class="dt">${x.s==="Feito"?"feito":"até "+fd(x.pz)}${late(x)?' <span class="late">!</span>':""}</span></div>`).join("")}).join("");
+ // registros
+ const ci=[...S.ci].sort((a,b)=>a.d<b.d?1:-1);
+ $("cit").innerHTML=ci.map(c=>`<tr><td>${fdl(c.d)}</td><td class="num pz">${c.kg?n1(+c.kg):""}</td><td class="num pz">${c.cint?n1(+c.cint):""}</td><td class="num">${c.so||""}</td><td class="num">${c.en||""}</td><td class="num">${c.hu||""}</td><td class="num">${c.dor??""}</td><td>${esc(c.n)}</td><td><button class="x" data-dci="${c.id}" aria-label="Excluir">×</button></td></tr>`).join("")||'<tr><td colspan="9" class="mut">Nenhum check-in ainda.</td></tr>';
+ const at=[...S.at].sort((a,b)=>a.d<b.d?1:-1).slice(0,60);
+ $("att2").innerHTML=at.map(a=>`<tr><td>${fdl(a.d)}</td><td>${esc(a.t)}</td><td class="num">${a.m}</td><td>${esc(a.e)}</td><td>${esc(a.n)}</td><td><button class="x" data-dat="${a.id}" aria-label="Excluir">×</button></td></tr>`).join("")||'<tr><td colspan="6" class="mut">Nenhuma atividade ainda.</td></tr>';
+ // consultas
+ const feitas=S.cons.filter(c=>c.s==="Feita").length;
+ $("cinfo").textContent=`${pend} a marcar · ${S.cons.filter(c=>c.s==="Marcada").length} marcadas · ${feitas} feitas`;
+ $("ct").innerHTML=S.cons.map(c=>`<tr><td><b style="font-weight:600">${esc(c.t)}</b>${c.n?`<small class="mut" style="display:block">${esc(c.n)}</small>`:""}</td><td><select data-cs="${c.id}" aria-label="Status">${Object.keys(CST).map(s=>`<option ${s===c.s?"selected":""}>${s}</option>`).join("")}</select></td><td><input type="date" data-cdm="${c.id}" value="${esc(c.dm)}" aria-label="Data marcada"></td><td><input type="date" data-cpx="${c.id}" value="${esc(c.px)}" aria-label="Próxima"></td><td class="mut">${esc(c.fq)}</td><td><button class="x" data-dco="${c.id}" aria-label="Excluir">×</button></td></tr>`).join("");
+ // gestão
+ const PR=["Baixa","Média","Alta"],IM=["Baixo","Médio","Alto"],RS=["Aberto","Mitigado","Fechado"];
+ const sel=(id,k,arr,v)=>`<select data-rk="${id}" data-k="${k}">${arr.map(o=>`<option ${o===v?"selected":""}>${o}</option>`).join("")}</select>`;
+ $("rk").innerHTML=S.riscos.map(r=>`<tr><td><b style="font-weight:600">${esc(r.t)}</b><small class="mut" style="display:block">${esc(r.r)}</small></td><td>${sel(r.id,"p",PR,r.p)}</td><td>${sel(r.id,"i",IM,r.i)}</td><td>${sel(r.id,"s",RS,r.s)}</td></tr>`).join("");
+ $("decs").innerHTML=S.decs.map(d=>`<div class="dec"><span class="mut">${fdl(d.d)}</span><span><b style="font-weight:600">${esc(d.t)}</b><small>${esc(d.w)}</small></span><button class="x" data-ddc="${d.id}" aria-label="Excluir">×</button></div>`).join("");
+ $("spz").checked=!!S.pz;drawComb();drawRad();
+ {const d30=pd(today());d30.setDate(d30.getDate()-29);const a30=iso(d30),c30=g=>S.gt.filter(x=>x.g===g&&x.d>=a30).length;
+  $("gat").innerHTML=GAT.map(([a,b])=>`<div class="gat"><b>${a}${c30(a)?`<span class="gn">${c30(a)}x</span>`:""}</b><span>${b}</span></div>`).join("");
+  const last=[...S.gt].sort((x,y)=>(x.d+x.h)<(y.d+y.h)?1:-1).slice(0,5);
+  $("gtl").innerHTML=last.length?'<h3>Últimos registros</h3>'+last.map(x=>`<div class="dec" style="grid-template-columns:6.5em minmax(0,1fr) auto"><span class="mut">${fdl(x.d)} ${esc(x.h)}</span><span><b style="font-weight:600">${esc(x.g)}</b><small>${esc(x.o)}${x.f?" · fome "+esc(x.f):""}${x.n?" · "+esc(x.n):""}</small></span><button class="x" data-dgt="${x.id}" aria-label="Excluir">×</button></div>`).join(""):""}
+ if(typeof resumo==="function"&&$("rsT")&&document.activeElement!==$("rsT"))resumo();if(typeof drawShop==="function")drawShop();
+ if(document.activeElement!==$("sa"))$("sa").value=S.alt;if(document.activeElement!==$("sp"))$("sp").value=S.p0;
+ $("bk").value=JSON.stringify(S);
+ // contadores nas abas
+ [["plano",lt],["consultas",pend]].forEach(([v,n])=>{const a=document.querySelector(`#nav a[href="#${v}"]`);a.querySelector("em")?.remove();if(n)a.insertAdjacentHTML("beforeend",`<em>${n}</em>`)});
+}
+
+function drawPeso(){
+ if(!S.pz){drawHM();return}
+ $("pT").textContent="Peso";
+ const p=pesos(),p0=+S.p0,W=560,H=220,L=40,R=12,T=12,B=26;
+ const t0=pd(S.ini).getTime(),t1=pd("2027-12-31").getTime();
+ const pts=[{d:S.ini,kg:p0},...p.filter(x=>x.d>=S.ini)];
+ const vals=pts.map(x=>+x.kg);let lo=Math.floor(Math.min(...vals)-2),hi=Math.ceil(Math.max(...vals)+2);
+ const X=t=>L+(t-t0)/(t1-t0)*(W-L-R),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+ let g="";const step=Math.max(1,Math.round((hi-lo)/5));
+ for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+ ["2026-12-01","2027-03-01","2027-06-01","2027-09-01","2027-12-01"].forEach(m=>{const t=Math.max(t0,pd(m).getTime()),d=pd(m);g+=`<text x="${X(t)}" y="${H-6}" text-anchor="${m==="2026-12-01"?"start":"middle"}">${MES[d.getMonth()]}${d.getMonth()===0||m==="2026-12-01"?"/"+String(d.getFullYear()).slice(2):""}</text>`});
+ const m6=pd(S.ini);m6.setMonth(m6.getMonth()+6);
+ const xy=pts.map(x=>[X(pd(x.d).getTime()),Y(+x.kg)]);
+ if(xy.length>1)g+=`<polyline points="${xy.map(a=>a.join(",")).join(" ")}" fill="none" stroke="var(--num)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+ xy.forEach((a,i)=>g+=`<circle cx="${a[0]}" cy="${a[1]}" r="${i===xy.length-1?5:3.5}" fill="var(--num)" stroke="var(--pan)" stroke-width="2"><title>${fdl(pts[i].d)}: ${n1(+pts[i].kg)} kg</title></circle>`);
+ const now=pd(today()).getTime();if(now>=t0&&now<=t1)g+=`<line x1="${X(now)}" x2="${X(now)}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-width="1.5" opacity=".5"/>`;
+ $("pchart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolução do peso">${g}</svg>`;
+ $("pesoTxt").textContent=`início ${n1(p0)} kg`;$("pleg").textContent="Metas de peso só se a nutri definir.";
+}
+const cDay=d=>COMB.filter(c=>S.comb[d]?.[c.k]).length;
+function combWeek(w){let n=0;for(let i=0;i<7;i++){const d=pd(w);d.setDate(d.getDate()+i);n+=cDay(iso(d))}return n}
+function streakN(){const w0=monday(today());let st=0;for(let i=0;i<60;i++){const d=pd(w0);d.setDate(d.getDate()-7*i);const m=minWeek(iso(d));if(i===0&&m===0)continue;if(m>0)st++;else break}return st}
+function drawHM(){$("pT").textContent="Combinados nas últimas 4 semanas";$("pesoTxt").textContent="";
+ const w0=monday(today()),t=today();let h='<div class="hmd">'+["seg","ter","qua","qui","sex","sáb","dom"].map(x=>`<span>${x}</span>`).join("")+'</div><div class="hm">';
+ for(let i=27;i>=0;i--){const d=pd(w0);d.setDate(d.getDate()+6-i);const s=iso(d),v=cDay(s);h+=s>t?'<i class="fu"></i>':`<i style="--v:${Math.round(v/COMB.length*100)}%" title="${fdl(s)}: ${v} de ${COMB.length}"></i>`}
+ $("pchart").innerHTML=h+"</div>";const tot=[0,1,2,3].reduce((a,k)=>{const d=pd(w0);d.setDate(d.getDate()-7*k);return a+combWeek(iso(d))},0);
+ $("pleg").textContent=`Cada quadrado é um dia; mais escuro = mais combinados. ${tot} marcados em 4 semanas. Marque na aba Semana.`}
+function drawComb(){const w=pd(monday(today()));w.setDate(w.getDate()+7*wOff);const ds=[...Array(7)].map((_,i)=>{const d=new Date(w);d.setDate(d.getDate()+i);return iso(d)}),t=today();
+ $("cgT").textContent=`${fd(ds[0])} a ${fd(ds[6])} · ${combWeek(ds[0])} marcados`;
+ $("cg").innerHTML='<span></span>'+ds.map((d,i)=>`<span class="d ${d===t?"t":""}">${["seg","ter","qua","qui","sex","sáb","dom"][i]}<br>${pd(d).getDate()}</span>`).join("")+COMB.map(c=>`<span class="lb">${esc(c.t)}</span>`+ds.map(d=>{const on=!!S.comb[d]?.[c.k];return`<button class="${on?"on":""}" data-cb="${d}|${c.k}" aria-pressed="${on}" aria-label="${esc(c.t)}, ${fdl(d)}" ${d>t?"disabled":""}>${on?"✓":""}</button>`}).join("")).join("");
+ $("wkNext").disabled=wOff>=0}
+let radCmp=null;const MESL=m=>{const[a,b]=m.split("-");return MES[+b-1]+"/"+a.slice(2)};
+function drawRad(){const c=$("radc"),W=c.clientWidth||400,cx=W/2,cy=W/2,r=W/2-(W<420?92:66),n=RAD.length;
+ const P=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(a)*r*v/5,cy+Math.sin(a)*r*v/5]};
+ let g="";for(let k=1;k<=5;k++)g+=`<polygon points="${RAD.map((_,i)=>P(i,k).join(",")).join(" ")}" fill="none" stroke="var(--line)"/>`;
+ RAD.forEach((_,i)=>{const[x,y]=P(i,5);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/>`});
+ const poly=(a,st)=>`<polygon points="${a.map((v,i)=>P(i,Math.max(v,.15)).join(",")).join(" ")}" ${st}/>`;
+ const cmp=radCmp&&S.radH.find(h=>h.m===radCmp);g+=poly(cmp?cmp.v:S.rad0,'fill="none" stroke="var(--acc)" stroke-width="2" stroke-dasharray="5 4"');
+ g+=poly(S.rad,'fill="color-mix(in srgb,var(--num) 22%,transparent)" stroke="var(--num)" stroke-width="2.5" stroke-linejoin="round"');
+ for(let k=1;k<=5;k++){const[x,y]=P(0,k);g+=`<text class="tk" x="${x+6}" y="${y}" dominant-baseline="middle">${k}</text>`}
+ S.rad.forEach((v,i)=>{const[x,y]=P(i,Math.max(v,.15));g+=`<circle cx="${x}" cy="${y}" r="11" fill="var(--num)" stroke="var(--pan)" stroke-width="2"/><text class="vn" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${v}</text>`});
+ RAD.forEach(([t],i)=>{const[x,y]=P(i,5.6),an=Math.abs(x-cx)<8?"middle":x>cx?"start":"end";g+=`<text x="${x}" y="${y}" text-anchor="${an}" dominant-baseline="middle">${t}</text>`});
+ c.innerHTML=`<svg viewBox="0 0 ${W} ${W}">${g}</svg>`;
+ $("radCmpL").textContent=radCmp?"fechamento de "+MESL(radCmp):"ponto de partida ("+fdl(S.radD)+")";
+ $("radH").innerHTML=S.radH.length?'<span class="mut" style="font-size:13px;align-self:center">Comparar com:</span><button class="'+(radCmp?"":"on")+'" data-rc="">partida</button>'+S.radH.map(h=>`<button class="${radCmp===h.m?"on":""}" data-rc="${h.m}">${MESL(h.m)} · ${n1(h.v.reduce((a,b)=>a+b,0)/h.v.length)}</button>`).join(""):"";
+ const avg=S.rad.reduce((a,b)=>a+b,0)/n,a0=S.rad0.reduce((a,b)=>a+b,0)/n;$("radT").textContent=`média ${n1(avg)} de 5`+(Math.abs(avg-a0)>.01?` · ${avg>a0?"+":""}${n1(avg-a0)} desde ${fdl(S.radD)}`:"");
+ if(!$("rl").contains(document.activeElement))$("rl").innerHTML=RAD.map(([t,_,h],i)=>`<label class="rr" for="rd${i}"><span>${t}</span><input type="range" id="rd${i}" min="0" max="5" step="1" value="${S.rad[i]}" data-rd="${i}"><b>${S.rad[i]}</b><small>${h}</small></label>`).join("")}
+new ResizeObserver(()=>drawRad()).observe($("radc"));
+document.addEventListener("input",e=>{const i=e.target.dataset.rd;if(i===undefined)return;if(!e.target._h){hist.push(JSON.stringify(S));e.target._h=1;$("undo").disabled=false}S.rad[+i]=+e.target.value;e.target.nextElementSibling.textContent=e.target.value;drawRad();queue()});
+document.addEventListener("change",e=>{if(e.target.dataset.rd!==undefined)e.target._h=0});
+$("radM").onclick=()=>{const m=today().slice(0,7);change(()=>{S.radH=S.radH.filter(h=>h.m!==m);S.radH.push({m,v:[...S.rad]});S.radH.sort((a,b)=>a.m<b.m?-1:1)});toast("Mês fechado: "+MESL(m))};
+$("radB").onclick=()=>change(()=>{S.rad0=[...S.rad];S.radD=today()});
+function drawWeeks(){
+ const w0=monday(today()),wi=monday(FASES[0].ini),ws=[];for(let i=7;i>=0;i--){const d=pd(w0);d.setDate(d.getDate()-7*i);const w=iso(d);if(w>=wi||i===0)ws.push(w)}
+ const data=ws.map(w=>({w,m:minWeek(w),t:metaOn(w)})),mx=Math.max(300,...data.map(x=>x.m));
+ $("weeks").innerHTML=data.map(x=>`<div class="wk"><span class="mut">${fd(x.w)}</span><span class="b"><i class="${x.m>=x.t?"ok":""}" style="width:${Math.min(100,x.m/mx*100)}%"></i><em style="left:${x.t/mx*100}%" title="meta ${x.t} min"></em></span><span>${x.m} min</span></div>`).join("");
+ let st=0;for(let i=data.length-1;i>=0;i--){if(i===data.length-1&&data[i].m===0)continue;if(data[i].m>0)st++;else break}
+ $("streak").textContent=(w0<wi?"A preparação começa em "+fd(FASES[0].ini)+". ":"")+`Traço laranja = meta da fase. ${st?`${st} semana(s) seguidas com atividade.`:"Uma caminhada já começa a sequência."}`;
+}
+
+// eventos
+document.addEventListener("click",e=>{const t=e.target.closest("[data-cb],[data-cy],[data-op],[data-fil],[data-dci],[data-dgt],[data-rc],[data-dat],[data-dco],[data-ddc]");if(!t)return;const d=t.dataset;
+ if(d.cb){const[dd,k]=d.cb.split("|");change(()=>{S.comb[dd]=S.comb[dd]||{};S.comb[dd][k]=!S.comb[dd][k]})}
+ else if(d.cy)cyc(d.cy);else if(d.op)openA(d.op);else if(d.fil){fil=d.fil;render()}
+ else if(d.rc!==undefined){radCmp=d.rc||null;drawRad()}
+ else if(d.dgt&&confirmDel())change(()=>S.gt=S.gt.filter(x=>x.id!==d.dgt));
+ else if(d.dci&&confirmDel())change(()=>S.ci=S.ci.filter(x=>x.id!==d.dci));
+ else if(d.dat&&confirmDel())change(()=>S.at=S.at.filter(x=>x.id!==d.dat));
+ else if(d.dco&&confirmDel())change(()=>S.cons=S.cons.filter(x=>x.id!==d.dco));
+ else if(d.ddc&&confirmDel())change(()=>S.decs=S.decs.filter(x=>x.id!==d.ddc))});
+function confirmDel(){toast("Excluído. Use Desfazer se errou.");return true}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.op)openA(e.target.dataset.op);if(e.key==="Escape")$("modal").classList.remove("on")});
+document.addEventListener("change",e=>{const t=e.target,d=t.dataset;
+ if(d.cs)change(()=>{const c=S.cons.find(x=>x.id===d.cs);c.s=t.value});
+ else if(d.cdm)change(()=>{const c=S.cons.find(x=>x.id===d.cdm);c.dm=t.value;if(t.value&&c.s==="A marcar")c.s="Marcada"});
+ else if(d.cpx)change(()=>S.cons.find(x=>x.id===d.cpx).px=t.value);
+ else if(d.rk)change(()=>S.riscos.find(x=>x.id===d.rk)[d.k]=t.value)});
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+$("cif").onsubmit=e=>{e.preventDefault();const o={id:uid("c"),d:$("cd").value,kg:$("ck").value,cint:$("cc").value,so:$("cs").value,en:$("ce").value,hu:$("ch").value,dor:$("cb").value,n:$("cn").value.trim()};change(()=>S.ci.push(o));["ck","cc","cs","cb","cn"].forEach(i=>$(i).value="");$("ce").value=$("ch").value="";toast("Check-in registrado")};
+$("at").innerHTML=TIPOS.map(t=>`<option>${t}</option>`).join("");
+const addAt=(t,m,e,n)=>change(()=>S.at.push({id:uid("t"),d:$("ad").value||today(),t,m:+m,e,n}));
+$("atf").onsubmit=e=>{e.preventDefault();addAt($("at").value,$("am").value,$("ae").value,$("an").value.trim());$("an").value="";toast("Atividade registrada")};
+$("q1").onclick=()=>{addAt(TIPOS[0],30,"Moderado","");toast("30 min registrados")};
+$("q2").onclick=()=>{addAt(TIPOS[0],60,"Moderado","ida e volta");toast("60 min registrados")};
+$("cnf").onsubmit=e=>{e.preventDefault();const t=$("cnt").value.trim();if(!t)return;change(()=>S.cons.push({id:uid("k"),t,s:"A marcar",dm:"",px:"",fq:$("cnfq").value.trim()||"—",n:""}));$("cnt").value=$("cnfq").value=""};
+$("rkf").onsubmit=e=>{e.preventDefault();change(()=>S.riscos.push({id:uid("r"),t:$("rn").value.trim(),r:$("rr").value.trim(),p:"Média",i:"Médio",s:"Aberto"}));$("rn").value=$("rr").value=""};
+$("dcf").onsubmit=e=>{e.preventDefault();change(()=>S.decs.push({id:uid("d"),d:today(),t:$("dct").value.trim(),w:$("dcw").value.trim()}));$("dct").value=$("dcw").value=""};
+$("spz").onchange=()=>change(()=>S.pz=$("spz").checked);
+$("wkPrev").onclick=()=>{wOff--;drawComb()};$("wkNext").onclick=()=>{if(wOff<0){wOff++;drawComb()}};
+
+$("sa").onchange=()=>{const v=+$("sa").value;if(v>1&&v<2.3)change(()=>S.alt=v)};
+$("sp").onchange=()=>{const v=+$("sp").value;if(v>=40&&v<=250)change(()=>S.p0=v)};
+$("bkc").onclick=()=>{navigator.clipboard?.writeText($("bk").value).then(()=>toast("Copiado"),()=>toast("Selecione e copie o texto"))};
+$("bki").onclick=()=>{try{const o=JSON.parse($("bk").value);if(!o||!Array.isArray(o.acoes))throw 0;change(()=>S=norm(o));toast("Importado")}catch(e){toast("Texto inválido")}};
+$("bkr").onclick=()=>{change(()=>{const f=fresh();f.ci=S.ci;f.at=S.at;S=f});toast("Plano original restaurado; registros mantidos")};
+$("csv").onclick=async()=>{const q=v=>{v=String(v??"");return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ const R=[["tipo","data","peso_kg","cintura_cm","sono_h","energia","humor","dor_costas","atividade","minutos","esforco","nota"],...S.ci.map(c=>["check-in",c.d,c.kg,c.cint,c.so,c.en,c.hu,c.dor,"","","",c.n]),...S.at.map(a=>["atividade",a.d,"","","","","","",a.t,a.m,a.e,a.n])];
+ const txt="﻿"+R.map(r=>r.map(q).join(";")).join("\r\n"),fn="saude-registros.csv";let dl=null;try{dl=await window.claude?.use?.("downloads")}catch(e){}
+ if(dl&&dl.save){try{await dl.save(fn,txt,"text/csv");toast("Planilha baixada");return}catch(e){}}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/csv;charset=utf-8"}));a.download=fn;document.body.appendChild(a);a.click();a.remove();toast("Planilha baixada")};
+// ficha da ação
+$("mfr").innerHTML=Object.keys(FR).map(f=>`<option>${f}</option>`).join("");
+$("mfa").innerHTML=FASES.map(f=>`<option value="${f.id}">${f.n} · ${f.t}</option>`).join("");
+$("mst").innerHTML=ST.map(s=>`<option>${s}</option>`).join("");
+function openA(id){editId=id;const x=S.acoes.find(y=>y.id===id)||{t:"",fr:"Movimento",fa:curF().id,pz:"",s:"A fazer",n:""};
+ $("mt").textContent=id?"Ação":"Nova ação";$("mhd").style.setProperty("--c",cv(x.fr));$("mtt").value=x.t;$("mfr").value=x.fr;$("mfa").value=x.fa;$("mpz").value=x.pz||"";$("mst").value=x.s;$("mn").value=x.n||"";$("mdel").hidden=!id;$("modal").classList.add("on");$("mtt").focus()}
+$("addA").onclick=()=>openA(null);
+$("mcl").onclick=()=>$("modal").classList.remove("on");
+$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.remove("on")};
+$("mf").onsubmit=e=>{e.preventDefault();const v={t:$("mtt").value.trim(),fr:$("mfr").value,fa:$("mfa").value,pz:$("mpz").value,s:$("mst").value,n:$("mn").value.trim()};
+ change(()=>{if(editId)Object.assign(S.acoes.find(y=>y.id===editId),v);else S.acoes.push(Object.assign({id:uid("a")},v))});$("modal").classList.remove("on");toast("Salvo")};
+$("mdel").onclick=()=>{change(()=>S.acoes=S.acoes.filter(y=>y.id!==editId));$("modal").classList.remove("on");toast("Ação excluída. Use Desfazer se errou.")};
+
+const VIEWS=["painel","plano","registros","guia","consultas","gestao"];
+const FX=[["Veio aos poucos","Veio de repente"],["Topo vários alimentos","Quero algo específico"],["Consigo esperar","É urgente, tem que ser agora"],["Faz horas que comi","Veio depois de algo que me incomodou"],["Costuma passar quando como","Costuma continuar depois de comer"]];
+const RF=["Sem fome.","Sem sinais físicos de fome.","Ainda sem sinais físicos de fome.","Neutro: nem com fome, nem saciado.","Dependendo da situação ou do alimento, poderia até comer.","Começando a ter fome: olho o relógio e planejo o que vou comer.","Fome com sinais físicos: estômago roncando baixo, sensação de vazio.","Muita fome: estômago roncando alto, fraqueza, tontura ou dor de cabeça.","Faminto: a fome até parece que passou; mau humor.","MUITA fome: capaz de comer qualquer coisa que passar na frente."];
+const RS2=["Com fome.","Ainda com fome.","Começo a sentir a comida chegando no estômago.","O vazio começa a ser preenchido.","Neutro: nem com fome, nem saciado.","Confortável, mas caberia mais um pouquinho.","Um pouco desconfortável: satisfeito, só comeria um docinho.","Cheio: sensação desagradável no estômago.","Muito cheio: dor abdominal, nenhuma posição fica boa.","Estufado: náusea ou dificuldade para respirar."];
+const RCP=[["Sanduíche natural (lanche da tarde)","Pão integral, frango desfiado com cenoura ralada e creme de ricota light, folhas à vontade. Rende mais saciedade à tarde."],["Recheios rápidos para o sanduíche","Frango com requeijão e tomate · cottage com tomate e orégano · frango, ricota e milho · ovos mexidos com tomate · carne desfiada com tomate e muçarela · atum com requeijão e cenoura."],["Iogurte natural com fruta","Com aveia, chia ou psyllium, ou com cacau e nibs. Uva gelada combina. Serve de lanche da manhã ou da tarde."],["Mingau de aveia","Aveia em flocos e leite no fogo baixo por 3 a 5 min, canela a gosto. Café da manhã em 5 minutos."],["Janta simples","Tapioca ou crepioca recheada, pão com ovo ou patê de frango/atum, ou escondidinho feito no fim de semana."],["Ceia","Pipoca feita sem óleo."]];
+const FRT="fruta de sua preferência (variar)";
+const PA=[["Café da manhã","",["Pão francês, ovo mexido, cozido ou assado e "+FRT+" ou vitamina","Tapioca ou crepioca (queijo, requeijão, ovo ou frango) e "+FRT+" ou vitamina","Mingau de aveia (ou com cacau) e "+FRT+" ou vitamina"],"Troca do ovo: patê de frango ou de atum com requeijão light."],
+ ["Lanche da manhã","incluir aos poucos",["Iogurte natural, fruta e aveia, psyllium ou chia","Iogurte natural, cacau em pó 50% ou 70%, fruta e nibs de cacau","Magic Toast com queijo (ricota, minas, coalho, cottage ou muçarela) ou patê, e fruta"],"Em alguns dias: chips de mandioca com uma fruta."],
+ ["Almoço","",["Frango assado, cozido ou grelhado + arroz, macarrão ou batata + feijão, grão-de-bico, ervilha ou lentilha + salada cozida e salada crua"],"Troca do frango: peixe, carne bovina assada ou cozida, ou ovos cozidos."],
+ ["Lanche da tarde","fome maior: priorizar",["Sanduíche natural de frango ou peixe (mais saciedade)","Iogurte natural, cacau, fruta e nibs, psyllium, chia ou aveia"],"Vale testar overnight oats com aveia e chia. Levar na marmita."],
+ ["Jantar","não pular",["Tapioca ou crepioca (queijo, requeijão, ovo ou frango)","Escondidinho de frango, carne ou atum","Pão francês com ovo ou patê de frango ou atum"],"Também pode ser parecido com o almoço, variando os alimentos."],
+ ["Ceia e água","",["Pipoca feita sem óleo"],"Água ao longo do dia, com garrafinha por perto e lembretes. A meta diária está no app."]];
+$("pa").innerHTML=PA.map(([t,h,o,n])=>`<div class="ml"><h3>${t}${h?`<small>${h}</small>`:""}</h3><ol>${o.map(x=>`<li>${x}</li>`).join("")}</ol>${n?`<p>${n}</p>`:""}</div>`).join("");
+const SHOP=[["Cereais, pães e tubérculos",["Arroz, macarrão ou batata","Aveia","Goma de tapioca","Magic Toast","Milho de pipoca","Pão francês","Pão integral"]],["Leguminosas",["Feijão, ervilha, grão-de-bico ou lentilha"]],["Proteínas",["Frango","Ovos","Atum em água","Carne bovina","Peixe"]],["Leites e derivados",["Iogurte natural","Leite desnatado","Queijo","Requeijão light","Creme de ricota light"]],["Frutas",["Frutas variadas da semana"]],["Salada crua",["Alface","Cenoura","Pepino","Rúcula","Tomate"]],["Salada cozida",["Abóbora","Beterraba","Brócolis","Chuchu","Couve-flor"]],["Sementes e complementos",["Chia","Nibs de cacau","Psyllium","Cacau em pó 50% ou 70%"]]];
+let fx={},rgf=null,rgs=null;
+function drawGuia(){
+ $("fxs").innerHTML=FX.map((p,i)=>`<div class="fx">${p.map((t,j)=>`<button data-fx="${i}|${j}" class="${fx[i]===j?"on":""}" aria-pressed="${fx[i]===j}">${t}</button>`).join("")}</div>`).join("");
+ const n=Object.keys(fx).length,e=Object.values(fx).filter(v=>v===1).length;
+ $("fv").innerHTML=n<3?"":e>=3?"<b>Parece fome emocional.</b> Veja o seu plano B na aba Semana. Se ainda quiser comer, tudo bem: sente, coma com atenção e sem culpa.":e===0||n-e>=3?"<b>Parece fome física.</b> Hora de uma refeição ou lanche do plano, de preferência antes de a fome ficar forte demais.":"<b>Está misturado.</b> Beba água, espere 10 minutos e veja como está. Se a fome continuar, coma com atenção.";
+ const rg=(id,sel,z1,z2)=>$(id).innerHTML=[...Array(10)].map((_,i)=>`<button data-rg="${id}|${i}" class="${z1.includes(i+1)?"z1":z2.includes(i+1)?"z2":""} ${sel===i?"on":""}" aria-pressed="${sel===i}">${i+1}</button>`).join("");
+ rg("rgf",rgf,[6,7],[8,9,10]);rg("rgs",rgs,[5,6],[8,9,10]);
+ $("rdf").textContent=rgf===null?"Verde: bom momento para comer. Laranja: fome demais, mais chance de exagerar.":(rgf+1)+": "+RF[rgf];
+ $("rds").textContent=rgs===null?"Verde: bom ponto para parar. Laranja: passou do ponto.":(rgs+1)+": "+RS2[rgs]}
+$("rcs").innerHTML=RCP.map(([a,b])=>`<div class="rc"><b>${a}</b><p>${b}</p></div>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-fx],[data-rg]");if(!b)return;
+ if(b.dataset.fx){const[i,j]=b.dataset.fx.split("|").map(Number);fx[i]=fx[i]===j?undefined:j;if(fx[i]===undefined)delete fx[i]}
+ else{const[id,i]=b.dataset.rg.split("|");if(id==="rgf")rgf=rgf===+i?null:+i;else rgs=rgs===+i?null:+i}drawGuia()});
+$("fxr").onclick=()=>{fx={};$("gtn").value="";drawGuia()};
+$("gtg").innerHTML=GAT.map(g=>`<option>${g[0]}</option>`).join("")+"<option>Outro</option>";
+$("gtf").onsubmit=e=>{e.preventDefault();const n=Object.keys(fx).length,em=Object.values(fx).filter(v=>v===1).length;const d=new Date();
+ change(()=>S.gt.push({id:uid("g"),d:today(),h:String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"),g:$("gtg").value,o:$("gto").value,f:n<3?"":em>=3?"emocional":em===0||n-em>=3?"física":"misturada",n:$("gtn").value.trim()}));
+ fx={};$("gtn").value="";drawGuia();toast("Registrado. Isso já é cuidado.")};
+const shopAll=()=>SHOP.flatMap(c=>c[1]);
+function drawShop(){$("sh").innerHTML=SHOP.map(([c,it])=>`<section><h3>${c}</h3>${it.map(x=>`<label><input type="checkbox" data-sh="${esc(x)}" ${S.shop[x]?"checked":""}>${esc(x)}</label>`).join("")}</section>`).join("")}
+document.addEventListener("change",e=>{const k=e.target.dataset.sh;if(k!==undefined)change(()=>{if(e.target.checked)S.shop[k]=1;else delete S.shop[k]})});
+const copyTxt=(t,ok)=>{try{navigator.clipboard.writeText(t).then(()=>toast(ok),()=>toast("Não deu para copiar; selecione o texto"))}catch(e){toast("Não deu para copiar; selecione o texto")}};
+$("shC").onclick=()=>{const l=SHOP.map(([c,it])=>{const m=it.filter(x=>S.shop[x]);return m.length?c+":\n"+m.map(x=>"- "+x).join("\n"):""}).filter(Boolean).join("\n\n");if(!l){toast("Nada marcado");return}copyTxt("Compras da semana\n\n"+l,"Lista copiada")};
+$("shX").onclick=()=>change(()=>S.shop={});
+function resumo(){const wks=+$("rsP").value,t=today(),d0=pd(t);d0.setDate(d0.getDate()-7*wks+1);const a=iso(d0),inP=x=>x.d>=a&&x.d<=t;
+ const days=7*wks,L=[];L.push(`Resumo de saúde: ${fdl(a)} a ${fdl(t)} (${wks} semanas)`,"");
+ L.push("COMBINADOS (dias em que deu certo)");COMB.forEach(c=>{let n=0;for(let i=0;i<days;i++){const d=new Date(d0);d.setDate(d.getDate()+i);if(S.comb[iso(d)]?.[c.k])n++}L.push(`- ${c.t}: ${n} de ${days} dias`)});
+ const at=S.at.filter(inP),tot=at.reduce((s,x)=>s+(+x.m||0),0);L.push("","MOVIMENTO",`- ${tot} min no período, média de ${Math.round(tot/wks)} min por semana`);
+ const byT={};at.forEach(x=>byT[x.t]=(byT[x.t]||0)+(+x.m||0));Object.entries(byT).forEach(([k,v])=>L.push(`- ${k}: ${v} min`));
+ const ci=S.ci.filter(inP),av=k=>{const v=ci.map(c=>c[k]).filter(x=>x!==""&&x!=null).map(Number);return v.length?n1(v.reduce((a,b)=>a+b,0)/v.length):"sem registro"};
+ const lin=(t,k,u)=>{const v=av(k);return`- ${t}: ${v==="sem registro"?v:v+" "+u} (média)`};L.push("","CHECK-INS ("+ci.length+")",lin("Sono","so","h/noite"),lin("Energia","en","de 5"),lin("Humor","hu","de 5"),lin("Dor nas costas","dor","de 10"));
+ if(S.pz){const p=ci.filter(c=>c.kg).sort((x,y)=>x.d<y.d?-1:1);if(p.length)L.push(`- Peso: ${n1(+p[0].kg)} kg em ${fdl(p[0].d)}; ${n1(+p[p.length-1].kg)} kg em ${fdl(p[p.length-1].d)}`)}
+ const notas=ci.filter(c=>c.n).map(c=>`  ${fdl(c.d)}: ${c.n}`);if(notas.length)L.push("- Notas:",...notas);
+ const gt=S.gt.filter(inP);L.push("","GATILHOS REGISTRADOS ("+gt.length+")");const byG={};gt.forEach(x=>{byG[x.g]=byG[x.g]||[];byG[x.g].push(x)});
+ Object.entries(byG).forEach(([g,l])=>{const o={};l.forEach(x=>o[x.o]=(o[x.o]||0)+1);L.push(`- ${g}: ${l.length}x (${Object.entries(o).map(([k,v])=>k+": "+v).join(", ")})`)});
+ if(!gt.length)L.push("- nenhum registrado");
+ L.push("","COMO ESTOU (radar, 0 a 5)",RAD.map(([n],i)=>`${n} ${S.rad[i]}`).join(" · "));
+ const fe=S.acoes.filter(x=>x.s==="Feito"&&x.fe&&x.fe>=a);if(fe.length)L.push("","AÇÕES CONCLUÍDAS",...fe.map(x=>"- "+x.t));
+ L.push("","PARA CONVERSAR","- ");$("rsT").value=L.join("\n")}
+$("rsP").onchange=resumo;$("rsC").onclick=()=>copyTxt($("rsT").value,"Resumo copiado");
+drawGuia();
+function show(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:"painel";document.body.dataset.v=v;VIEWS.forEach(x=>$("v-"+x).classList.toggle("on",x===v));document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+v))}
+window.addEventListener("hashchange",show);
+$("cd").value=$("ad").value=today();
+try{const l=localStorage.getItem(KEY);if(l){const o=JSON.parse(l);if(o&&Array.isArray(o.acoes)&&o.v>=2)S=norm(o)}}catch(e){}
+show();render();$("sv").textContent="Conectando…";
+(async()=>{let db=null;try{db=await window.claude?.use?.("db")}catch(e){}
+ if(!db){$("sv").textContent="Salvo neste navegador";return}
+ ref=db.doc("saude/estado");let first=true;const tm=setTimeout(()=>$("sv").textContent="Nuvem fora do ar; salvando localmente",10000);
+ ref.onSnapshot(snap=>{if(!snap.metadata.fromCache)clearTimeout(tm);if(snap.metadata.hasPendingWrites)return;
+  if(snap.exists){try{const o=JSON.parse(snap.data().json);if(o&&Array.isArray(o.acoes)&&o.v>=2){const nx=norm(o);if(first||(!saveT&&!saving&&JSON.stringify(nx)!==JSON.stringify(S))){S=nx;render()}}}catch(e){}$("sv").textContent="Salvo na nuvem"}
+  else if(!snap.metadata.fromCache)$("sv").textContent="Salva na nuvem ao editar";
+  if(!snap.metadata.fromCache)first=false},()=>{clearTimeout(tm);ref=null;$("sv").textContent="Salvo neste navegador"})})();
+</script>
+</body>
+</html>
