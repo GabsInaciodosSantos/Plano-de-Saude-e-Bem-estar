@@ -191,7 +191,7 @@ nav a{flex:none}
     <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28S3 20.5 3 11.5A6.5 6.5 0 0 1 16 8a6.5 6.5 0 0 1 13 3.5C29 20.5 16 28 16 28z" fill="#fff" opacity=".9"/><path d="M6 16h6l2-4 3 8 2-4h7" fill="none" stroke="#11745a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Saúde 2027</span></div>
     <div class="save"><span id="sv">Carregando…</span><button class="sm" id="undo" disabled>Desfazer</button></div>
   </div>
-  <nav id="nav"><a href="#painel">Painel</a><a href="#plano">Plano</a><a href="#registros">Semana</a><a href="#guia">Guia</a><a href="#consultas">Consultas</a><a href="#gestao">Gestão</a></nav>
+  <nav id="nav"><a href="#painel">Painel</a><a href="#plano">Plano</a><a href="#registros">Semana</a><a href="#guia">Guia</a><a href="#consultas">Consultas</a><a href="#genetica">Genética</a><a href="#gestao">Gestão</a></nav>
   <div class="hgrid">
     <div>
       <h1>Plano de Saúde e Bem‑estar</h1>
@@ -302,6 +302,7 @@ nav a{flex:none}
         <li>Exames de rotina que ele achar necessários (sangue, pressão etc.).</li>
         <li>Sono: ronco, acordar cansado ou sonolência de dia merecem avaliação.</li>
         <li>Remédios em uso e o que o psicólogo e a nutricionista já combinaram.</li>
+        <li>Teste genético: ferritina e saturação de transferrina (HFE), colesterol, glicemia, pressão, vitamina D e B12. Detalhes na aba Genética.</li>
       </ul>
     </div>
     <div class="pan">
@@ -313,6 +314,50 @@ nav a{flex:none}
         <li>Atividade física: comparar academia perto do trabalho, Sesc e centros esportivos da Prefeitura (verificar regras e vagas).</li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section class="view" id="v-genetica">
+  <div class="pan"><div class="hrow"><h2>Meu teste genético</h2><span class="mut">Genera · laudos de 14/12/2026 · PDFs em saude/genetica/</span></div>
+    <p class="mut" style="margin:0">Triagem, não diagnóstico. A maioria dos marcadores foi estudada em europeus e minha ancestralidade é mista, então cada achado pesa pouco sozinho. Genética soma risco; hábito e exame decidem. Alimentação segue com a Julia.</p></div>
+  <div class="g2 mt">
+    <div class="pan"><h2>Levar ao clínico <span class="tag" style="--c:#c2410c">prioridade</span></h2><ul class="rules">
+      <li><b>Hemocromatose tipo 1, variante H63D em dose dupla (HFE).</b> Pedir ferritina e saturação de transferrina. Não tomar ferro ou multivitamínico com ferro sem exame. Perguntar se vale avisar mãe e irmãs.</li>
+      <li><b>Doença coronariana: risco aumentado</b> (estimativa Genera 62% até os 95 anos; ambiente pesa ~77%). Pedir colesterol, glicemia e medir pressão.</li>
+      <li><b>Fibrilação atrial: risco aumentado</b> (48% até os 95). Perguntar se precisa de ECG.</li>
+      <li>Vitamina D, folato e B12: tendência a níveis baixos. Pedir dosagem e levar o resultado à nutri.</li>
+      <li>Mostrar a lista de remédios abaixo se ele for receitar estatina, omeprazol com antibiótico ou bombinha.</li></ul></div>
+    <div class="pan"><h2>Exercício <span class="tag" style="--c:#0f766e">educador físico</span></h2><ul class="rules">
+      <li><b>Progredir devagar:</b> frequência cardíaca volta ao normal mais lentamente.</li>
+      <li><b>Baixo impacto primeiro:</b> tendência a osteoartrite de joelho e quadril e tendinite de Aquiles. Água, bike e caminhada antes de corrida e saltos; tênis adequado.</li>
+      <li><b>Força 2x por semana:</b> ossos menos densos e músculo que cresce devagar.</li>
+      <li><b>Pontos fortes:</b> boa resistência, boa força e pouca dor pós-treino. Natação e caminhada longa combinam comigo.</li>
+      <li><b>Adesão:</b> sem facilidade genética para criar o hábito. Escolher o que eu gosto e treinar de manhã (sou diurno).</li></ul></div>
+  </div>
+  <div class="g2 mt">
+    <div class="pan"><h2>Perguntar à nutri <span class="tag" style="--c:#4d7c0f">não é dieta</span></h2><ul class="rules">
+      <li>Ferro tende a alto: muda algo nos suplementos ou combinações?</li>
+      <li>Vitaminas D, C, K e folato tendem a baixo: esperar os exames do clínico.</li>
+      <li>Tolero lactose e cafeína; tendência a boa saciedade.</li>
+      <li>Itens de "dieta para perder peso" do laudo ficam de fora: o objetivo com a nutri é a relação com a comida.</li>
+      <li>O laudo diz "sem predisposição para fome emocional", mas meus gatilhos são reais; o trabalho continua igual.</li></ul></div>
+    <div class="pan"><h2>Remédios <span class="tag" style="--c:#6d28d9">avisar médicos</span></h2><ul class="rules">
+      <li>Estatinas: mais risco de dor muscular; atorvastatina funciona menos. Sinvastatina sem risco muscular.</li>
+      <li>Omeprazol com antibiótico e voriconazol: eficácia menor.</li>
+      <li>Salbutamol/salmeterol (asma), opioides e sildenafil: resposta menor. Adesivo de nicotina: menos eficaz.</li>
+      <li>Respondem bem: AAS, hidroclorotiazida, metformina, bisfosfonatos. Ibuprofeno sem risco extra de sangramento.</li></ul></div>
+  </div>
+  <div class="g2 mt">
+    <div class="pan"><h2>Mente, sono e pele</h2><ul class="rules">
+      <li>Predisposição ao alcoolismo: ficar atento e, se fizer sentido, comentar na terapia.</li>
+      <li>Sono naturalmente mais curto e mais sensibilidade à dor: higiene do sono vale ainda mais.</li>
+      <li>Miopia confirmada no DNA: oftalmo segue pendente.</li>
+      <li>Pele: acne, dermatite e fotoenvelhecimento. Protetor no rosto e sol curto nos braços pela vitamina D.</li></ul></div>
+    <div class="pan"><h2>O que deu tranquilo</h2><ul class="rules">
+      <li>Sem variante de risco para Wilson, trombofilias, alfa-1 antitripsina, amiloidose, Parkinson e hipercolesterolemia familiar.</li>
+      <li>Risco reduzido: diabetes tipo 2, Crohn, câncer colorretal, carcinoma basocelular.</li>
+      <li>Risco padrão: Alzheimer, próstata, gota, melanoma e outros.</li>
+      <li>Ancestralidade: Europa 62%, África 23%, Américas 10%, Oriente Médio 5%. Linhagem materna A2 (indígena das Américas), paterna R1b (Europa Ocidental).</li></ul></div>
   </div>
 </section>
 
@@ -636,7 +681,7 @@ $("mf").onsubmit=e=>{e.preventDefault();const v={t:$("mtt").value.trim(),fr:$("m
  change(()=>{if(editId)Object.assign(S.acoes.find(y=>y.id===editId),v);else S.acoes.push(Object.assign({id:uid("a")},v))});$("modal").classList.remove("on");toast("Salvo")};
 $("mdel").onclick=()=>{change(()=>S.acoes=S.acoes.filter(y=>y.id!==editId));$("modal").classList.remove("on");toast("Ação excluída. Use Desfazer se errou.")};
 
-const VIEWS=["painel","plano","registros","guia","consultas","gestao"];
+const VIEWS=["painel","plano","registros","guia","consultas","genetica","gestao"];
 const FX=[["Veio aos poucos","Veio de repente"],["Topo vários alimentos","Quero algo específico"],["Consigo esperar","É urgente, tem que ser agora"],["Faz horas que comi","Veio depois de algo que me incomodou"],["Costuma passar quando como","Costuma continuar depois de comer"]];
 const RF=["Sem fome.","Sem sinais físicos de fome.","Ainda sem sinais físicos de fome.","Neutro: nem com fome, nem saciado.","Dependendo da situação ou do alimento, poderia até comer.","Começando a ter fome: olho o relógio e planejo o que vou comer.","Fome com sinais físicos: estômago roncando baixo, sensação de vazio.","Muita fome: estômago roncando alto, fraqueza, tontura ou dor de cabeça.","Faminto: a fome até parece que passou; mau humor.","MUITA fome: capaz de comer qualquer coisa que passar na frente."];
 const RS2=["Com fome.","Ainda com fome.","Começo a sentir a comida chegando no estômago.","O vazio começa a ser preenchido.","Neutro: nem com fome, nem saciado.","Confortável, mas caberia mais um pouquinho.","Um pouco desconfortável: satisfeito, só comeria um docinho.","Cheio: sensação desagradável no estômago.","Muito cheio: dor abdominal, nenhuma posição fica boa.","Estufado: náusea ou dificuldade para respirar."];

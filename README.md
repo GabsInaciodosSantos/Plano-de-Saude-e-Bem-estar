@@ -6,4 +6,4 @@ Painel pessoal para organizar um ano de cuidado com a saúde (01/01 a 31/12/2027
 - Os registros ficam salvos só no navegador de quem usa (localStorage). Nenhum dado digitado é enviado para o GitHub.
 - Não é orientação médica nem nutricional.
 
-Versão: v8 (04/12/2026).
+Versão: v9 (14/12/2026), com aba Genética.
