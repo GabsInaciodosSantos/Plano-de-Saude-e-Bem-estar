@@ -1,4 +1,4 @@
-# Painel de Vida
+# Florescer
 
 Painel pessoal que reúne trabalho, estudos, saúde, hobbies e relações em uma página só (`index.html`), com relatório mensal de saúde para levar às consultas.
 
