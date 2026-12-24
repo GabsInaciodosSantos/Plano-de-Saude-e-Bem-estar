@@ -1,13 +1,9 @@
-# Plano de Saúde e Bem-estar 2027
+# Painel de Vida
 
-Painel pessoal para organizar um ano de cuidado com a saúde (01/01 a 31/12/2027): consultas, movimento, combinados com a nutricionista, gatilhos, registros semanais e resumo para consultas.
+Painel pessoal que reúne trabalho, estudos, saúde, hobbies e relações em uma página só (`index.html`), com relatório mensal de saúde para levar às consultas.
 
-- Abra `index.html` no navegador ou pelo GitHub Pages.
-- Os registros ficam salvos só no navegador de quem usa (localStorage). Nenhum dado digitado é enviado para o GitHub.
+- Aberto sem o link de edição, salva só no navegador de quem usa. Nenhum registro vai para este repositório.
+- `vida/` só redireciona para a página principal.
 - Não é orientação médica nem nutricional.
 
-Versão: v9 (14/12/2026), com aba Genética.
-
-## Painel de Vida
-
-`vida/index.html` reúne trabalho, estudos, saúde, hobbies e relações em um painel só. O painel de saúde da raiz continua no ar para os profissionais.
+Substitui o Plano de Saúde e Bem-estar e o Plano de Capacitação Profissional (24/12/2026).
