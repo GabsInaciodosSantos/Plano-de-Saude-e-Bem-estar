@@ -571,14 +571,14 @@ body[data-t=hoje] .hero .hin{padding-block:12px 28px;display:flex;flex-wrap:wrap
 nav a.hjm{display:none}@media(max-width:600px){nav#nav{grid-template-columns:repeat(6,minmax(0,1fr))}nav a.hjm{display:flex}#nav a{font-size:11px;letter-spacing:-.02em}#nav a.hjm svg{width:26px;height:26px;margin-block:-2px}}@media(max-width:374px){#nav a{font-size:10px}}
 @media(min-width:601px) and (max-width:767px){#nav a svg{display:none}#nav a{font-size:12.5px;padding-inline:4px;gap:4px}}@media(max-width:400px){.brand small{font-size:11px;padding-inline:7px}.brand{gap:7px}#sv{font-size:11px;letter-spacing:-.01em}.save{gap:5px}}
 /* novo objetivo */
-#obN{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line2);border-radius:14px;background:var(--soft)}#obN[hidden],#obNq[hidden]{display:none!important}#obNt{width:100%;resize:vertical;padding:10px 12px;box-sizing:border-box}#obN .row{margin:10px 0 0}#obNq{border:0;margin:10px 0 0;padding:0}#obNq legend{font-weight:600;margin-bottom:4px;padding:0}#obNl label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;color:var(--ink);margin:0;cursor:pointer}#obNl input{flex:none;width:20px;height:20px;min-height:0;margin:0}
+#obN{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line2);border-radius:14px;background:var(--soft)}#obN[hidden]{display:none!important}#obNt{width:100%;resize:vertical;padding:10px 12px;box-sizing:border-box}#obN .row{margin:10px 0 0}
 .pan.cic.fec>#obN:not([hidden]){display:block!important}#r2{counter-reset:o}#r2 span{counter-increment:o;padding-left:26px!important}#r2 span::before{content:counter(o)"."!important;background:none!important;width:auto!important;height:auto!important;top:3px!important;left:2px!important;border-radius:0!important;font-weight:600;color:var(--ca)}#r2 .obe2{display:none}
 @media(max-width:600px){.pan.cic.fec #obE{display:none}#r2 .obe2{display:inline-flex;margin-top:8px}}
+#gtl,#cql,#whH{max-height:460px;overflow-y:auto}
 /* celular: mesma informação do site */
 #hsw{display:none}
 @media(max-width:700px){#hsw{display:inline-flex}.hgr.sm7{--hh:44px;grid-template-columns:38px repeat(7,108px);overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:6px}.hgr.sm7 .hd,.hgr.sm7 .hcol:not(.v){display:block}.hgr.sm7 .hrs,.hgr.sm7>.hd:first-child{position:sticky;left:0;z-index:3;background:var(--pan)}.hgr.sm7 .hbl{font-size:12.5px;padding:2px 5px}.hgr.sm7 .hbl.cu{font-size:12px}.hgr.sm7 .hbl small{font-size:11.5px}.hdc.sm7{display:none}}
 @media(max-width:600px){.gr .dt{display:block;grid-column:2/-1;margin-top:-2px;font-size:13px}#v-estudos .ms{display:block}}
-#obNl label{padding:5px 0;line-height:1.35}
 @media(max-width:600px){#obT{display:none!important}#c2 .ph0{gap:8px}#obA{white-space:nowrap;flex:none}.ct .hp,.ct th:nth-child(1),.ct td:nth-child(1),.ct th:nth-child(3),.ct td:nth-child(3){display:table-cell}.ct{min-width:680px}}
 @media(max-width:400px){#c2 .ph0 .ej{display:none}#c2 .ph0 .rb{font-size:16px}#c2 .ph0 #obA{padding-left:10px;padding-right:10px;font-size:13px}}body.ro #obA,body.ro #obN{display:none!important}
 /* convite para instalar */
@@ -633,8 +633,8 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
     <div class="rad" style="margin:0"><div><div class="radc" id="radc" role="img" aria-label="Radar"></div><div class="leg" style="justify-content:center"><span><i style="--c:var(--num)"></i>agora</span><span id="radLg"><i class="d" style="--c:var(--acc)"></i><span id="radCmpL">ponto de partida</span></span></div></div>
     <div><p class="fra" id="r1"></p><p class="mut" id="radX" style="margin:0 0 12px"></p><div class="row"><a class="btn pri" href="#revisao" id="radM">Dar notas</a><button type="button" data-edx="">Editar pontos</button><button type="button" id="radB">Usar como novo ponto de partida</button></div><div class="mc" id="radH"></div></div></div></div>
   <div class="pan cic" id="c2"><div class="hrow ph0"><h2><button type="button" class="rb" data-cf="2" aria-expanded="true"><span>B) Aonde quero chegar</span><i class="ej" aria-hidden="true">🎯</i></button></h2><span class="obh"><span class="mut" id="obT"></span><button type="button" class="sm" id="obE" data-obe>Editar</button><button type="button" class="sm" id="obA">+ Objetivo</button></span></div>
-    <div id="obN" hidden><label for="obNt">Novo objetivo</label><textarea id="obNt" rows="2" maxlength="120" placeholder="Aonde você quer chegar?"></textarea><fieldset id="obNq"><legend>Você já tem 3 objetivos. Qual sai para este entrar?</legend><div id="obNl"></div></fieldset><div class="row"><button type="button" class="pri" id="obNs">Adicionar</button><button type="button" id="obNc">Cancelar</button></div></div><p class="rsm" id="r2"></p>
-    <p class="mut" id="obX" style="margin:0 0 10px"></p><form id="obf"><ol class="obs"><li><textarea id="ob0" data-ob="0" rows="1" maxlength="120" aria-label="Objetivo 1" placeholder="Objetivo 1 (opcional)"></textarea><span class="oba"><button type="button" class="sm" data-oa="0">✓ Alcancei</button><button type="button" class="sm" data-ox="0">Tirar</button></span></li><li><textarea id="ob1" data-ob="1" rows="1" maxlength="120" aria-label="Objetivo 2" placeholder="Objetivo 2 (opcional)"></textarea><span class="oba"><button type="button" class="sm" data-oa="1">✓ Alcancei</button><button type="button" class="sm" data-ox="1">Tirar</button></span></li><li><textarea id="ob2" data-ob="2" rows="1" maxlength="120" aria-label="Objetivo 3" placeholder="Objetivo 3 (opcional)"></textarea><span class="oba"><button type="button" class="sm" data-oa="2">✓ Alcancei</button><button type="button" class="sm" data-ox="2">Tirar</button></span></li></ol><button class="sm pri" type="submit">Está bom por este mês</button></form></div>
+    <div id="obN" hidden><label for="obNt">Novo objetivo</label><textarea id="obNt" rows="2" maxlength="300" placeholder="Aonde você quer chegar?"></textarea><div class="row"><button type="button" class="pri" id="obNs">Adicionar</button><button type="button" id="obNc">Cancelar</button></div></div><p class="rsm" id="r2"></p>
+    <p class="mut" id="obX" style="margin:0 0 10px"></p><form id="obf"><ol class="obs" id="obL"></ol><button class="sm pri" type="submit">Está bom por este mês</button></form></div>
   <div class="pan cic" id="c3"><div class="hrow ph0"><h2><span>C) Próximos passos</span><i class="ej" aria-hidden="true">🗺️</i></h2><button type="button" class="sm" id="pas" data-adda="Plano">+ Passo</button></div><div id="psl"></div></div>
   <div class="pan cic" id="c4"><div class="hrow ph0"><h2><span>D) Como estou indo</span><i class="ej" aria-hidden="true">📈</i></h2><span class="mut" id="evT"></span></div><div class="ev3" id="ev3"></div><div class="ev8" id="ev8" role="img"></div><p class="mut" id="evN" style="margin:10px 0 0;font-size:13px"></p></div>
   <div class="pan cic" id="c5"><div class="hrow ph0"><h2><span>E) Diário de bordo</span><i class="ej" aria-hidden="true">📓</i></h2></div><form class="dia" data-dia=""><div class="hum" role="group" aria-label="Humor (opcional)"><button type="button" data-hu="1" aria-pressed="false" aria-label="Muito mal" title="Muito mal">😞</button><button type="button" data-hu="2" aria-pressed="false" aria-label="Mal" title="Mal">😕</button><button type="button" data-hu="3" aria-pressed="false" aria-label="Mais ou menos" title="Mais ou menos">😐</button><button type="button" data-hu="4" aria-pressed="false" aria-label="Bem" title="Bem">🙂</button><button type="button" data-hu="5" aria-pressed="false" aria-label="Muito bem" title="Muito bem">😄</button></div><input maxlength="240" aria-label="O que aconteceu, em uma linha" placeholder="Uma linha já basta" required><button class="pri" type="submit">Anotar</button></form><div class="row" id="dq"></div><div id="dll"></div></div>
@@ -763,7 +763,7 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
     <div class="pan">
       <h2>Regras</h2>
       <ul class="rules">
-        <li>No máximo 1 item em andamento em PM e 1 em dados/IA.</li>
+        <li>Quantos cursos quiser em andamento. Sugestão: focar em um por vez rende mais.</li>
         <li>Semana ruim: uma sessão já conta. Três semanas zeradas: replanejar sem culpa.</li>
         <li>Pronto = certificado no LinkedIn e no currículo; projeto no GitHub com README.</li>
         <li>Opcionais não entram nas contas. Retrospectiva maior no fim de cada fase.</li>
@@ -1155,7 +1155,7 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
   </div>
 </section>
 
-<footer class="foot">v23 · 24/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
+<footer class="foot">v24 · 24/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
 </div>
 </div></div>
 
@@ -1342,7 +1342,7 @@ function render(){
  // registros
  const ci=[...S.ci].sort((a,b)=>a.d<b.d?1:-1);
  $("cit").innerHTML=ci.map(c=>`<tr><td class="c1"><b style="font-weight:600">${fdl(c.d)}</b></td><td class="num pz" data-th="Peso">${c.kg?n1(+c.kg):""}</td><td class="num pz" data-th="Cintura">${c.cint?n1(+c.cint):""}</td><td class="num" data-th="Sono">${esc(c.so||"")}</td><td class="num" data-th="Energia">${esc(c.en||"")}</td><td class="num" data-th="Humor">${esc(c.hu||"")}</td><td class="num" data-th="Dor">${esc(c.dor??"")}</td><td class="cf" data-th="Nota">${esc(c.n)}</td><td class="cx"><button class="x" data-dci="${esc(c.id)}" aria-label="Excluir check-in de ${fdl(c.d)}">×</button></td></tr>`).join("")||'<tr><td colspan="9" class="mut">Nenhum check-in ainda.</td></tr>';
- const at=[...S.at].sort((a,b)=>a.d<b.d?1:-1).slice(0,60);
+ const at=[...S.at].sort((a,b)=>a.d<b.d?1:-1);
  $("att2").innerHTML=at.map(a=>`<tr><td class="c1"><b style="font-weight:600">${fdl(a.d)}</b></td><td data-th="Tipo">${esc(a.t)}</td><td class="num" data-th="Min">${esc(a.m)}</td><td data-th="Esforço">${esc(a.e)}</td><td class="cf" data-th="Nota">${esc(a.n)}</td><td class="cx"><button class="x" data-dat="${esc(a.id)}" aria-label="Excluir atividade de ${fdl(a.d)}">×</button></td></tr>`).join("")||'<tr><td colspan="6" class="mut">Nenhuma atividade ainda.</td></tr>';
  // consultas
  const feitas=S.cons.filter(c=>c.s==="Feita").length;
@@ -1356,7 +1356,7 @@ function render(){
  $("spz").checked=!!S.pz;drawComb();drawRad();drawExtra();drawRel();drawProf();drawExpl();drawLst();
  {const d30=pd(today());d30.setDate(d30.getDate()-29);const a30=iso(d30),c30=g=>S.gt.filter(x=>x.g===g&&x.d>=a30).length;
   $("gat").innerHTML=GAT.map(([a,b])=>`<div class="gat"><b>${a}${c30(a)?`<span class="gn">${c30(a)}x</span>`:""}</b><span>${b}</span></div>`).join("");
-  const last=[...S.gt].sort((x,y)=>(x.d+x.h)<(y.d+y.h)?1:-1).slice(0,5);
+  const last=[...S.gt].sort((x,y)=>(x.d+x.h)<(y.d+y.h)?1:-1);
   $("gtl").innerHTML=last.length?'<h3>Últimos registros</h3>'+last.map(x=>`<div class="dec" style="grid-template-columns:6.5em minmax(0,1fr) auto"><span class="mut">${fdl(x.d)} ${esc(x.h)}</span><span><b style="font-weight:600">${esc(x.g)}</b><small>${esc(x.o)}${x.f?" · fome "+esc(x.f):""}${x.n?" · "+esc(x.n):""}</small></span><button class="x" data-dgt="${esc(x.id)}" aria-label="Excluir registro">×</button></div>`).join(""):""}
  if(typeof resumo==="function"&&$("rsT")&&document.activeElement!==$("rsT"))resumo();if(typeof drawShop==="function")drawShop();
  if(document.activeElement!==$("sa"))$("sa").value=S.alt;if(document.activeElement!==$("sp"))$("sp").value=S.p0;
@@ -1730,10 +1730,10 @@ function drawExtra(){
  $("sot").textContent=sv.length?`Média de ${n1(sv.reduce((a,b)=>a+b,0)/sv.length)} h. Traço = 7 h, mínimo recomendado para adultos.`:"";
  const he=S.ci.filter(c=>c.hu||c.en).sort((a,b)=>a.d<b.d?-1:1).slice(-8);
  $("hue").innerHTML=he.length?`<table class="mdw"><thead><tr><th>Data</th><th>Humor</th><th>Energia</th></tr></thead><tbody>${he.map(c=>`<tr><td>${fd(c.d)}</td><td>${esc(c.hu||"–")}</td><td>${esc(c.en||"–")}</td></tr>`).join("")}</tbody></table>`:'<p class="mut" style="margin:0">Sem check-ins ainda (na aba Saúde).</p>';
- $("whH").innerHTML=S.who.length?'<h3 style="margin-top:14px">Histórico</h3>'+[...S.who].sort((a,b)=>a.d<b.d?1:-1).slice(0,12).map(w=>`<div class="dec"><span class="mut">${fdl(w.d)}</span><span><b style="font-weight:600">${w.p} de 100</b></span><button class="x" data-dwh="${esc(w.id)}" aria-label="Excluir resposta de ${fdl(w.d)}">×</button></div>`).join(""):"";
+ $("whH").innerHTML=S.who.length?'<h3 style="margin-top:14px">Histórico</h3>'+[...S.who].sort((a,b)=>a.d<b.d?1:-1).map(w=>`<div class="dec"><span class="mut">${fdl(w.d)}</span><span><b style="font-weight:600">${w.p} de 100</b></span><button class="x" data-dwh="${esc(w.id)}" aria-label="Excluir resposta de ${fdl(w.d)}">×</button></div>`).join(""):"";
  const d30=pd(today());d30.setDate(d30.getDate()-29);const a30=iso(d30);
  ["rel","laz"].forEach(k=>{const l=S.lz.filter(x=>x.k===k).sort((a,b)=>a.d<b.d?1:-1),n30=l.filter(x=>x.d>=a30).length;
-  $("lzt-"+k).innerHTML=l.slice(0,40).map(x=>`<tr><td class="c1"><b style="font-weight:600">${fdl(x.d)}</b></td><td data-th="O quê">${esc(x.t)}</td><td class="cf" data-th="Nota">${esc(x.n)}</td><td class="cx"><button class="x" data-dlz="${esc(x.id)}" aria-label="Excluir registro de ${fdl(x.d)}">×</button></td></tr>`).join("")||'<tr><td colspan="4" class="mut">Nenhum registro ainda.</td></tr>';
+  $("lzt-"+k).innerHTML=l.map(x=>`<tr><td class="c1"><b style="font-weight:600">${fdl(x.d)}</b></td><td data-th="O quê">${esc(x.t)}</td><td class="cf" data-th="Nota">${esc(x.n)}</td><td class="cx"><button class="x" data-dlz="${esc(x.id)}" aria-label="Excluir registro de ${fdl(x.d)}">×</button></td></tr>`).join("")||'<tr><td colspan="4" class="mut">Nenhum registro ainda.</td></tr>';
   $("lzc-"+k).textContent=`${n30} ${pl(n30,"registro","registros")} nos últimos 30 dias.`});
  drawMd();drawComs()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-md],[data-dlz],[data-dwh],[data-adda]");if(!b)return;const d=b.dataset;
@@ -1763,7 +1763,12 @@ function nextOf(a){return S.acoes.filter(x=>area(x)===a&&x.s!=="Feito"&&x.s!=="E
 const EMH=["😞","😕","😐","🙂","😄"],PAS={trabalho:"Carreira",estudos:"Mestrado",saude:"Plano",hobbies:"Lazer",relacoes:"Relacionamentos"};
 const OBJ={trabalho:["Garantir a renda: contrato assinado e um plano B leve","Guardar R$ 500 por mês e chegar a R$ 6 mil em dezembro de 2027","Lançar o Cidade em Dados"],estudos:["Entrar no mestrado da FGV, linha TEPP","Passar na prova CAPM e, depois da inscrição no mestrado, na PL-300","Estudar 3 h por semana, no sábado, sem culpa"],saude:["Seguir meu plano alimentar, com calma","Pôr consultas e exames em dia; depois, dormir em horário regular","Me movimentar 90 min por semana até março e 150 até junho"],hobbies:["Ter um programa só meu por semana","Escolher um instrumento e começar","Publicar um texto"],relacoes:["Retomar 3 amizades","Ter um encontro por mês","Ligar para a família a cada 15 dias"]};
 const CF={},BAU={},altO=x=>{x.style.height="44px";if(x.scrollHeight>x.clientHeight)x.style.height=x.scrollHeight+4+"px"};
-["input","keydown"].forEach(t=>$("obf").addEventListener(t,e=>{if(e.target.dataset.ob===undefined)return;if(t==="input")altO(e.target);else if(e.key==="Enter"){e.preventDefault();e.target.blur()}}));addEventListener("resize",()=>{if(document.body.classList.contains("ci"))[0,1,2].forEach(i=>altO($("ob"+i)))});let dN=6;
+["input","keydown"].forEach(t=>$("obf").addEventListener(t,e=>{if(e.target.dataset.ob===undefined)return;if(t==="input")altO(e.target);else if(e.key==="Enter"){e.preventDefault();e.target.blur()}}));addEventListener("resize",()=>{if(document.body.classList.contains("ci"))$("obL").querySelectorAll("textarea").forEach(altO)});let dN=6;const PG={};let dH=10;
+// objetivos: uma linha para cada, sem limite; só refaz a lista quando a quantidade muda, para não perder o toque nem o cursor
+const obV=()=>[...$("obL").querySelectorAll("textarea")].map(x=>x.value.trim());
+function obD(ob){const L=$("obL");if(L.children.length!==ob.length)L.innerHTML=ob.map((_,i)=>`<li><textarea id="ob${i}" data-ob="${i}" rows="1" maxlength="300" aria-label="Objetivo ${i+1}" placeholder="Objetivo ${i+1} (opcional)"></textarea><span class="oba"><button type="button" class="sm" data-oa="${i}">✓ Alcancei</button><button type="button" class="sm" data-ox="${i}">Tirar</button></span></li>`).join("");
+ ob.forEach((t,i)=>{const x=$("ob"+i);if(document.activeElement!==x)x.value=t||""})}
+
 // dias com registro em cada área: vale qualquer registro, inclusive o diário
 function diasReg(){const E=window.EST,D={trabalho:new Set(S.cq.map(x=>x.d)),estudos:new Set(E?E.days():[]),saude:new Set([...S.at.map(x=>x.d),...S.ci.map(x=>x.d),...S.gt.map(x=>x.d),...Object.keys(S.ref),...Object.keys(S.comb).filter(d=>cDay(d))]),hobbies:new Set(S.lz.filter(x=>x.k!=="rel").map(x=>x.d)),relacoes:new Set(S.lz.filter(x=>x.k==="rel").map(x=>x.d))};
  S.acoes.forEach(x=>{if(x.s==="Feito"&&x.fe)D[area(x)].add(x.fe)});(S.db||[]).forEach(x=>D[x.a]?.add(x.d));return D}
@@ -1816,19 +1821,20 @@ function drawPl(){const on=document.body.dataset.v==="saude";$("pl0").hidden=!on
  $("plc").innerHTML=PA.map(([t],k)=>`<button type="button" data-plk="${k}" aria-pressed="${k===i}">${t}${day[k]?" ✓":""}</button>`).join("");
  $("plm").innerHTML=`<p class="plh"><strong>${t}</strong>${plI===null||plI===plH()?" · agora":""}${h?` · ${h}`:""}</p><div class="mo">${o.map((x,j)=>`<button type="button" class="${r.o===j?"on":""}" aria-pressed="${r.o===j}" data-md="${i}|${j}">${x}</button>`).join("")}<div class="alt"><button type="button" class="${r.o==="o"?"on":""}" aria-pressed="${r.o==="o"}" data-md="${i}|o">Outra coisa</button><button type="button" class="${r.o==="x"?"on":""}" aria-pressed="${r.o==="x"}" data-md="${i}|x">Não comi</button></div></div>${n?`<p class="mut" style="margin:10px 0 0">${n}</p>`:""}<p class="mut" style="margin:6px 0 0;font-size:14px">Plano da Júlia, a sua referência. Toque no que comeu para registrar em hoje.</p>`}
 $("pl0").addEventListener("click",e=>{const k=e.target.closest("[data-plk]")?.dataset.plk;if(k){plI=+k;drawPl();$("plc").querySelector(`[data-plk="${k}"]`).focus()}else if(e.target.closest("[data-md]"))mdD=today()},true);
-function drawCic(){const a=document.body.dataset.v;if(!OBJ[a]||RO)return;const c=cicR(a),m=today().slice(0,7),R=RS(a),t=today(),foco=x=>document.activeElement===$(x);
+function drawCic(){const a=document.body.dataset.v;if(!OBJ[a]||RO)return;const c=cicR(a),m=today().slice(0,7),R=RS(a),t=today();
  const feito2=c.om===m,o2=CF[a+2]??!feito2;
  const dob=(n,on)=>{$("c"+n).classList.toggle("fec",!on);$("c"+n).querySelector(".rb").setAttribute("aria-expanded",on)};dob(2,o2);dob(6,!!BAU[a]);
  // 1 diagnóstico
  drawPl();drawRad();$("r1").textContent=c.f?`“${c.f}”`:"";$("radM").textContent=R.h.some(h=>h.m===m)?"Rever notas":a==="saude"||c.v?"Fazer a revisão do mês":"Dar notas";$("radB").hidden=!R.v.some(k=>k!=null);
  // 2 objetivos
  if($("obN").dataset.a!==a)$("obN").hidden=true;
- const ob=c.ob||OBJ[a];[0,1,2].forEach(i=>{if(!foco("ob"+i))$("ob"+i).value=ob[i]||""});
- if(o2)[0,1,2].forEach(i=>altO($("ob"+i)));$("obT").textContent=feito2?"revisado em "+MESL(m):"até 3";$("obE").hidden=o2;$("obX").textContent=c.ob?"Continuam valendo? Ajuste o que mudou.":"Sugestões minhas para começar. Troque, apague ou confirme.";
+ const ob=c.ob||OBJ[a],nO=ob.filter(Boolean).length;obD(ob);
+ if(o2)$("obL").querySelectorAll("textarea").forEach(altO);$("obT").textContent=feito2?"revisado em "+MESL(m):nO+" "+pl(nO,"objetivo","objetivos");$("obE").hidden=o2;$("obX").textContent=!nO?"Nenhum objetivo ainda. Toque em + Objetivo para criar.":c.ob?"Continuam valendo? Ajuste o que mudou.":"Sugestões minhas para começar. Troque, apague ou confirme.";
  $("r2").innerHTML=o2?"":ob.filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")+'<button type="button" class="sm obe2" data-obe>Editar</button>';
  // 3 passos
- const TF=fila(a),lim=fimTri(),Q=TF.filter(x=>!x.dt||x.dt<=lim),F=Q.length?Q:TF.slice(0,1),gd=TF.length-F.length;$("pas").dataset.adda=PAS[a];
- $("psl").innerHTML=F.slice(0,3).map(x=>`<div class="nx">${x.b}<button type="button" class="nm" ${x.op}>${esc(x.t)}<small>${esc(x.q)}${x.l?' · <span class="late">prazo passou: remarcar?</span>':""}</small></button>${F.length>3?`<button type="button" class="sm" data-dep="${esc(x.id)}">Depois</button>`:"<span></span>"}</div>`).join("")+(F.length>3||gd?`<p class="mut" style="margin:10px 0 0;font-size:14px">${[F.length>3?`Mais ${F.length-3} na fila até ${fd(lim)}`:"",gd?`${gd} ${pl(gd,"guardado","guardados")} para depois`:""].filter(Boolean).join(" · ")}.</p>`:F.length?"":'<p class="mut" style="margin:0">Nenhum passo na fila. Que tal criar um?</p>');
+ const TF=fila(a),lim=fimTri(),Q=TF.filter(x=>!x.dt||x.dt<=lim),F=Q.length?Q:TF.slice(0,1),G=TF.filter(x=>!F.includes(x)),gd=G.length;$("pas").dataset.adda=PAS[a];
+ const psH=x=>`<div class="nx">${x.b}<button type="button" class="nm" ${x.op}>${esc(x.t)}<small>${esc(x.q)}${x.l?' · <span class="late">prazo passou: remarcar?</span>':""}</small></button>${TF.length>1?`<button type="button" class="sm" data-dep="${esc(x.id)}">Depois</button>`:"<span></span>"}</div>`;
+ $("psl").innerHTML=(F.length?F.map(psH).join(""):'<p class="mut" style="margin:0">Nenhum passo na fila. Que tal criar um?</p>')+(gd&&PG[a]?G.map(psH).join(""):"")+(gd?`<button type="button" class="sm" id="pgd" aria-expanded="${!!PG[a]}" style="margin-top:12px">${PG[a]?"Mostrar só os de agora":`Ver mais ${gd}, com prazo depois de ${fd(lim)}`}</button>`:"");
  // 4 evolução
  const D=diasReg()[a],wk=monday(t),sem=k=>{const d=pd(wk);d.setDate(d.getDate()-7*k);const i=iso(d);return[i,[...D].filter(x=>monday(x)===i).length]},W=[7,6,5,4,3,2,1,0].map(sem),at=W[7][1];
   $("evT").textContent=at?`${at} ${pl(at,"dia","dias")} nesta semana`:"nesta semana, ainda não";
@@ -1848,21 +1854,20 @@ document.querySelectorAll("form.dia").forEach(f=>{let h=0;const pinta=()=>f.quer
  f.addEventListener("click",e=>{const b=e.target.closest("[data-hu]");if(b){h=h===+b.dataset.hu?0:+b.dataset.hu;pinta()}});
  f.onsubmit=e=>{e.preventDefault();const i=f.querySelector("input"),t=i.value.trim(),a=f.querySelector(".dia-a")?.value||document.body.dataset.v;if(!t)return;const hu=h;i.value="";h=0;pinta();const q=f.querySelector("[type=submit]").getBoundingClientRect();
   change(()=>{S.db=S.db||[];S.db.push({id:uid("b"),d:today(),hr:agora(),a,t,h:hu})});confete(q.left+q.width/2,q.top);toast(`Anotado em ${HA.find(x=>x[0]===a)[1]}, ${agora().replace(":","h")}`,1)}});
-$("obf").onsubmit=e=>{e.preventDefault();const a=document.body.dataset.v;document.activeElement?.blur();const v=[0,1,2].map(i=>$("ob"+i).value.trim());CF[a+2]=false;change(()=>{const c=cicW(a);c.ob=v;c.om=today().slice(0,7)});toast("Objetivos guardados",1)};
-$("obf").addEventListener("change",e=>{const a=document.body.dataset.v;if(e.target.dataset.ob!==undefined){const v=[0,1,2].map(i=>$("ob"+i).value.trim());change(()=>cicW(a).ob=v)}});
+$("obf").onsubmit=e=>{e.preventDefault();const a=document.body.dataset.v;document.activeElement?.blur();const v=obV().filter(Boolean);CF[a+2]=false;change(()=>{const c=cicW(a);c.ob=v;c.om=today().slice(0,7)});toast("Objetivos guardados",1)};
+$("obf").addEventListener("change",e=>{const a=document.body.dataset.v;if(e.target.dataset.ob!==undefined){const v=obV();change(()=>cicW(a).ob=v)}});
 
-document.addEventListener("click",e=>{const x=e.target.closest("[data-cf],[data-ir],[data-dep],#dmais,[data-obe],#obA,#obNs,#obNc,[data-oa],[data-ox],[data-dcon],.cic>.ph0");if(!x)return;const a=document.body.dataset.v,d=x.dataset;
+document.addEventListener("click",e=>{const x=e.target.closest("[data-cf],[data-ir],[data-dep],#dmais,#pgd,[data-obe],#obA,#obNs,#obNc,[data-oa],[data-ox],[data-dcon],.cic>.ph0");if(!x)return;const a=document.body.dataset.v,d=x.dataset;
  if(d.dep){change(()=>{const c=cicW(a);c.dep=(c.dep||[]).filter(i=>i!==d.dep);c.dep.push(d.dep)});return}
  if(d.dcon){const i=$("c5").querySelector("input"),v=i.value.trim();if(!v){i.focus();toast("Escreva a conquista na linha e toque de novo");return}i.value="";change(()=>S.cq.push({id:uid("q"),d:today(),t:v}));confete(e.clientX||innerWidth/2,e.clientY||innerHeight/2);toast("Conquista guardada",1);return}
- if(x.id==="obA"){const L=(cicR(a).ob||OBJ[a]),cheio=[0,1,2].every(i=>L[i]);$("obN").dataset.a=a;$("obN").hidden=false;$("obNt").value="";$("obNq").hidden=!cheio;
-  $("obNl").innerHTML=cheio?L.map((t,i)=>`<label><input type="radio" name="obq" value="${i}"><span>${i+1}. ${esc(t)}</span></label>`).join(""):"";$("obNt").focus();return}
+ if(x.id==="obA"){$("obN").dataset.a=a;$("obN").hidden=false;$("obNt").value="";$("obNt").focus();return}
  if(x.id==="obNc"){$("obN").hidden=true;$("obA").focus();return}
- if(x.id==="obNs"){const v=$("obNt").value.trim(),L=[0,1,2].map(i=>(cicR(a).ob||OBJ[a])[i]||""),vz=L.findIndex(t=>!t),q=$("obNl").querySelector("input:checked"),i=vz>=0?vz:q?+q.value:-1;
-  if(!v){$("obNt").focus();toast("Escreva o objetivo primeiro");return}if(i<0){toast("Escolha qual objetivo sai");return}
-  L[i]=v;$("obN").hidden=true;change(()=>cicW(a).ob=L);toast(vz>=0?"Objetivo adicionado":"Objetivo trocado",1);return}
- if(d.obe!==undefined){CF[a+2]=true;drawCic();$("ob0").focus();return}
- if(d.oa||d.ox){const i=+(d.oa||d.ox),v=$("ob"+i).value.trim();if(!v)return;const f=()=>{change(()=>{const c=cicW(a);c.ob=[0,1,2].map(j=>j===i?"":$("ob"+j).value.trim());if(d.oa){S.db=S.db||[];S.db.push({id:uid("b"),d:today(),hr:agora(),a,t:"🎯 Alcancei: "+v,h:0})}})};
+ if(x.id==="obNs"){const v=$("obNt").value.trim();if(!v){$("obNt").focus();toast("Escreva o objetivo primeiro");return}
+  $("obN").hidden=true;change(()=>{const c=cicW(a);c.ob=[...(c.ob||OBJ[a]).filter(Boolean),v]});toast("Objetivo adicionado",1);return}
+ if(d.obe!==undefined){CF[a+2]=true;drawCic();($("ob0")||$("obA")).focus();return}
+ if(d.oa||d.ox){const i=+(d.oa||d.ox),v=$("ob"+i).value.trim();if(!v)return;const f=()=>{change(()=>{const c=cicW(a);c.ob=obV().filter((t,j)=>t&&j!==i);if(d.oa){S.db=S.db||[];S.db.push({id:uid("b"),d:today(),hr:agora(),a,t:"🎯 Alcancei: "+v,h:0})}})};
   if(d.oa){f();confete(e.clientX||innerWidth/2,e.clientY||innerHeight/2);toast("Parabéns! Foi para o diário",1)}else twoStep(x,"Tirar mesmo?",()=>{f();toast("Objetivo tirado",1)});return}
+ if(x.id==="pgd"){PG[a]=!PG[a];drawCic();$("pgd").focus();return}
  if(x.id==="dmais"){dN+=10;drawCic();return}
  if(d.ir){const n=d.ir.slice(1);if(n==="6"&&!BAU[a]){BAU[a]=1;show()}else if(n==="2"){CF[a+n]=true;drawCic()}$(d.ir).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});return}
  const k=d.cf||x.querySelector("[data-cf]")?.dataset.cf;if(!k||e.target.closest("button:not(.rb),select,input,a"))return;
@@ -1893,7 +1898,7 @@ function drawHoje(){const E=window.EST,t=today();
  document.querySelectorAll("#nav a:not(.hjm)").forEach(a=>a.classList.toggle("feito",!!nd(a.dataset.a)));
  $("mar").innerHTML=MAR.map(([d,x,a,n])=>`<li class="${d<t?"ok":""}" style="--c:var(--${HA.find(h=>h[0]===a)[2]})"><time datetime="${d}">${fd(d)}</time><span>${x}${n?`<small>${n}</small>`:""}</span></li>`).join("");
  if(document.body.dataset.t==="revisao"&&!RVQ)drawRev();
- $("dlh").innerHTML=linH(linha("").slice(0,10),1);drawRadG();drawCic();drawHor();
+ const LH=linha("");$("dlh").innerHTML=linH(LH.slice(0,dH),1)+(LH.length>dH?`<button type="button" class="sm" id="dhm" style="margin-top:10px">Ver mais ${Math.min(10,LH.length-dH)}</button>`:"");if($("dhm"))$("dhm").onclick=()=>{dH+=10;render()};drawRadG();drawCic();drawHor();
  numL();$("bk").value=full()}
 function drawTrab(){const t=today(),dc=S.ctf?days(t,S.ctf):null,R=S.ct;
  $("ctS").value=R;$("ctF").value=S.ctf||"";
@@ -1902,7 +1907,7 @@ function drawTrab(){const t=today(),dc=S.ctf?days(t,S.ctf):null,R=S.ct;
  const g=S.gu.reduce((s,x)=>s+ +x.v,0),M=6e3;$("guB").textContent=brl(g);$("guP").style.width=Math.max(0,Math.min(100,g/M*100))+"%";
  $("guM").textContent=g>=M?"Meta do ano alcançada. Próxima: R$ 10 mil, cerca de 3 meses de gastos.":`Meta de 2027: ${brl(M)}. Guardando R$ 500 por mês, faltam ${Math.ceil((M-g)/500)} meses.`;
  $("gul").innerHTML=[...S.gu].sort((a,b)=>a.d<b.d?1:-1).map(x=>`<div class="dec"><span class="mut">${fdl(x.d)}</span><span>${brl(x.v)}</span><button class="x" data-dgu="${esc(x.id)}" aria-label="Excluir lançamento">×</button></div>`).join("")||'<p class="mut">Nenhum ainda.</p>';
- $("cql").innerHTML=[...S.cq].sort((a,b)=>a.d<b.d?1:-1).slice(0,30).map(x=>`<div class="dec"><span class="mut">${fdl(x.d)}</span><span>${esc(x.t)}</span><button class="x" data-dcq="${esc(x.id)}" aria-label="Excluir conquista">×</button></div>`).join("")||'<p class="mut" style="margin:12px 0 0">Nenhuma registrada ainda.</p>'}
+ $("cql").innerHTML=[...S.cq].sort((a,b)=>a.d<b.d?1:-1).map(x=>`<div class="dec"><span class="mut">${fdl(x.d)}</span><span>${esc(x.t)}</span><button class="x" data-dcq="${esc(x.id)}" aria-label="Excluir conquista">×</button></div>`).join("")||'<p class="mut" style="margin:12px 0 0">Nenhuma registrada ainda.</p>'}
 const addCq=(t,d)=>{change(()=>S.cq.push({id:uid("q"),d:d||today(),t}));toast("Registrado em Trabalho",1)};
 $("ctS").onchange=()=>change(()=>S.ct=$("ctS").value);$("ctF").onchange=()=>change(()=>S.ctf=$("ctF").value);
 $("guf").onsubmit=e=>{e.preventDefault();const v=+$("guv").value;if(!v)return;change(()=>S.gu.push({id:uid("u"),d:$("gud").value||today(),v}));toast(v>0?"Guardado":"Retirada registrada",1)};
@@ -2095,9 +2100,9 @@ function plano(){chips();$("vg").classList.toggle("on",view==="g");$("vk").class
   out+=`<div class="ph"><b>${esc(f.nome)}</b><div class="pf"><span><strong>${nC(cr)}</strong> cursos</span><span><strong>${fmtH(sumH(cr))} h</strong></span><span>${range(f.ini,f.dias)}</span><span>${Math.round(prog(L)*100)}% feito</span></div></div>`;
   out+=L.map(x=>{const left=(x.ini-lo)/sp*100,w=Math.max(2,Math.min(100-left,x.dias/sp*100)),now=n>=lo&&n<lo+sp?`<span class="now" style="left:${(n-lo)/sp*100}%"></span>`:"";return `<div class="gr">${sb(x)}<span class="nm" data-op="${x.id}" role="button" tabindex="0">${esc(x.t)}<small><span class="tag t-${esc(x.ty)}">${esc(x.ty)}</span> ${esc(x.p||"")}${x.opc?" · opcional":""}${late(x)?' · <span class="late">atrasado</span>':""}</small></span><div class="bw"><div class="bar" style="--c:${cv(x)}"><i class="${esc(x.s)} ${x.opc?"opc":""}" style="left:${left}%;width:${w}%"></i>${now}</div></div><span class="dt">${range(x.ini,x.dias)}</span><span class="hr">${hrsLog(x.id)?fmtH(hrsLog(x.id))+"/":""}${x.h} h</span></div>`}).join("")}
   $("gantt").innerHTML=out||'<p class="mut">Nada nesta fase.</p>'}
- else{const doing=S.itens.filter(x=>x.s==="Fazendo"),pm=doing.filter(x=>x.ty==="PM"||x.ty==="Portão").length,dd=doing.filter(x=>x.ty==="Dados"||x.ty==="IA").length,over=pm>1||dd>1;
-  $("wip").textContent=over?`Atenção: ${pm} de PM e ${dd} de dados/IA em andamento. Limite: 1 por frente.`:"Use as setas ou, no computador, arraste os cartões. Limite: 1 em andamento por frente (PM e dados/IA).";
-  $("kb").innerHTML=ST.map((c,ci)=>{const L=its.filter(x=>x.s===c).sort((a,b)=>a.ini-b.ini);return `<div class="col ${c==="Fazendo"&&over?"warn":""}" data-col="${c}"><h3><span>${c}</span><span class="mut">${L.length}</span></h3>${c==="Em espera"?'<p class="mut" style="font-size:12px;margin:0 4px 6px">Depende de terceiros (ex.: FGV aprovar o pagamento da prova)</p>':""}${L.map(x=>`<div class="card" draggable="true" data-id="${x.id}" style="--c:${cv(x)}"><p data-op="${x.id}">${esc(x.t)}</p><div class="ac"><span>${range(x.ini,x.dias)} · ${x.h} h${late(x)?' · <span class="late">atrasado</span>':soon(x)?' · <span class="soon">esta semana</span>':""}</span><span><button class="sm" data-mv="${x.id}" data-d="-1" ${ci===0?"disabled":""} aria-label="Voltar">◀</button> <button class="sm" data-mv="${x.id}" data-d="1" ${ci===ST.length-1?"disabled":""} aria-label="Avançar">▶</button></span></div></div>`).join("")||'<p class="mut" style="padding:4px">Vazio</p>'}</div>`}).join("");
+ else{
+  $("wip").textContent="Use as setas ou, no computador, arraste os cartões.";
+  $("kb").innerHTML=ST.map((c,ci)=>{const L=its.filter(x=>x.s===c).sort((a,b)=>a.ini-b.ini);return `<div class="col" data-col="${c}"><h3><span>${c}</span><span class="mut">${L.length}</span></h3>${c==="Em espera"?'<p class="mut" style="font-size:12px;margin:0 4px 6px">Depende de terceiros (ex.: FGV aprovar o pagamento da prova)</p>':""}${L.map(x=>`<div class="card" draggable="true" data-id="${x.id}" style="--c:${cv(x)}"><p data-op="${x.id}">${esc(x.t)}</p><div class="ac"><span>${range(x.ini,x.dias)} · ${x.h} h${late(x)?' · <span class="late">atrasado</span>':soon(x)?' · <span class="soon">esta semana</span>':""}</span><span><button class="sm" data-mv="${x.id}" data-d="-1" ${ci===0?"disabled":""} aria-label="Voltar">◀</button> <button class="sm" data-mv="${x.id}" data-d="1" ${ci===ST.length-1?"disabled":""} aria-label="Avançar">▶</button></span></div></div>`).join("")||'<p class="mut" style="padding:4px">Vazio</p>'}</div>`}).join("");
   document.querySelectorAll(".card").forEach(c=>c.ondragstart=e=>e.dataTransfer.setData("text/plain",c.dataset.id));
   document.querySelectorAll(".col").forEach(c=>{c.ondragover=e=>e.preventDefault();c.ondrop=e=>{e.preventDefault();setS(e.dataTransfer.getData("text/plain"),c.dataset.col)}})}}
 $("vg").onclick=()=>{view="g";plano()};$("vk").onclick=()=>{view="k";plano()};
@@ -2111,7 +2116,7 @@ function diario(){const sel=$("li"),cur=sel.value,o=S.itens.filter(x=>x.s!=="Fei
  $("weeks").innerHTML=W.map((w,i)=>`<div class="wk"><span>${w.getDate()} ${MES[w.getMonth()]}</span><div class="b"><i class="${h[i]>=S.meta?"ok":""}" style="width:${h[i]/mx*100}%"></i><em style="left:${S.meta/mx*100}%"></em></div><span class="num">${fmtH(h[i])} h</span></div>`).join("");
  let st=0;for(let i=h.length-1;i>=0;i--){if(h[i]>0)st++;else if(i===h.length-1)continue;else break}
  $("streak").textContent=st?`${st} semana(s) seguida(s) com estudo.`:(S.log.length&&h.slice(-3).every(v=>!v)?"Três semanas zeradas: replanejar na retrospectiva.":"");
- const L=[...S.log].sort((a,b)=>b.d.localeCompare(a.d)||b.at-a.at).slice(0,60);
+ const L=[...S.log].sort((a,b)=>b.d.localeCompare(a.d)||b.at-a.at);
  $("logs").innerHTML=L.map(l=>{const x=S.itens.find(y=>y.id===l.item);return `<tr><td>${pd(l.d).toLocaleDateString("pt-BR")}</td><td class="num">${l.m}</td><td>${esc(x?x.t:"Geral")}</td><td>${esc(l.n)}</td><td><button class="sm" data-dl="${l.id}" aria-label="Apagar">✕</button></td></tr>`}).join("")||'<tr><td colspan="5" class="mut">Nenhuma sessão ainda.</td></tr>'}
 function addLog(item,m,n){change(()=>{S.log.push({id:"l"+Date.now(),d:$("ld").value||today(),m,item,n,at:Date.now()});const x=S.itens.find(y=>y.id===item);if(x&&x.s==="A fazer")x.s="Fazendo"});toast("Sessão registrada")}
 $("logf").onsubmit=e=>{e.preventDefault();const m=Math.round(+$("lm").value);if(m){addLog($("li").value,m,$("ln").value.trim());$("ln").value=""}};
