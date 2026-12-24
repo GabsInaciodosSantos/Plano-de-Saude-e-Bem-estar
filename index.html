@@ -473,6 +473,7 @@ body.ro :is(.lat,.cobw){display:none!important}body.ro .cab .cin,body.ro .corpo{
 @media(max-width:900px){.g2:has(>.pan td select){grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.pan>.hrow:first-child:has(.row){flex-wrap:wrap}.pan>.hrow:first-child:has(.row) h2{flex:1 1 auto}td select{min-width:0}}
 @media(max-width:375px){.subn a{font-size:12px;letter-spacing:-.03em}}@media print{.rel,.pan{background:#fff!important}}
+.form :is(input:not([type=checkbox]),select),.gr2 :is(input,select),.cqf :is(input,button){height:44px;min-height:44px}
 .radc{max-width:350px}.fg small{display:block;line-height:1.35;margin-top:4px}
 :is([data-acts] .gr,#now .nx,.list .it,.att a):first-child{padding-top:0}:is([data-acts] .gr,#now .nx,.list .it,.att a):last-child{border-bottom:0;padding-bottom:0}
 #v-estudos .route{margin:0 0 20px}#v-estudos .ruler{margin:20px 0 4px}#v-estudos .att{margin:0 0 16px}.ev>.pan+.pan,.ev>.pan+.g2,.ev>.g2+.pan{margin-top:16px}
@@ -860,6 +861,7 @@ body.ro :is(.lat,.cobw){display:none!important}body.ro .cab .cin,body.ro .corpo{
   
   <div class="pan"><div class="hrow"><h2>Ações</h2><button class="sm" data-adda="Lazer">+ Ação</button></div><div data-acts="Lazer"></div></div>
   </div>
+  <div class="pan mt"><h2 id="h-inst">Instrumentos musicais</h2><p class="mut" style="margin:0 0 10px">Comece por um só. Em apartamento pequeno, os que tocam com fone não incomodam os vizinhos; ukulele e kalimba ocupam pouco espaço.</p><div class="expg" id="insl"></div></div>
 </section>
 <section class="view" id="v-relacoes">
   <div class="g2">
@@ -993,7 +995,7 @@ body.ro :is(.lat,.cobw){display:none!important}body.ro .cab .cin,body.ro .corpo{
   </div>
 </section>
 
-<footer class="foot">v4 · 24/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
+<footer class="foot">v5 · 24/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
 </div>
 </div></div>
 
@@ -1319,7 +1321,8 @@ $("mdel").onclick=()=>{change(()=>S.acoes=S.acoes.filter(y=>y.id!==editId));clos
 
 // área: [telas da área], cada tela = [hash, rótulo, título, descrição, seções visíveis]
 const PROF=[["psi","Psicoterapia",""],["nut","Nutricionista","Júlia Bogater"],["edu","Educador físico ou personal",""],["oft","Oftalmologista",""],["cli","Clínico geral ou médico da família",""],["den","Dentista",""]];
-function drawExpl(){$("expl").innerHTML=EXPL.map(([k,t,i,d])=>`<div><label for="xp-${k}">${t}<small>${d?d+" · ":""}${i}</small></label><select id="xp-${k}" data-xp="${k}">${["–",...EXPS].map(o=>`<option ${((S.expl||{})[k]||"–")===o?"selected":""}>${o}</option>`).join("")}</select></div>`).join("")}
+const INST=[["uku","Ukulele","cordas","Soprano, concert, tenor ou barítono"],["vio","Violão","cordas"],["gui","Guitarra","cordas · com fone"],["bai","Baixo elétrico","cordas · com fone"],["ube","Ukulele baixo (microbass, U-bass)","cordas"],["cel","Violoncelo","cordas com arco"],["lir","Lira","cordas"],["har","Harpa","cordas"],["kal","Kalimba","teclas de metal"],["fla","Flauta transversal","sopro"],["obo","Oboé","sopro"],["cla","Clarinete","sopro"],["pia","Piano","teclas"],["tec","Teclado","teclas · com fone"],["sin","Sintetizador","teclas · com fone"]];
+function drawExpl(){[["expl",EXPL],["insl",INST]].forEach(([q,l])=>$(q).innerHTML=l.map(([k,t,i,d])=>`<div><label for="xp-${k}">${t}<small>${d?d+" · ":""}${i}</small></label><select id="xp-${k}" data-xp="${k}">${["–",...EXPS].map(o=>`<option ${((S.expl||{})[k]||"–")===o?"selected":""}>${o}</option>`).join("")}</select></div>`).join(""))}
 document.addEventListener("change",e=>{const k=e.target.dataset?.xp;if(k){change(()=>S.expl=Object.assign({},S.expl,{[k]:e.target.value==="–"?"":e.target.value}));$("xp-"+k).focus()}});
 function drawProf(){if($("prof").contains(document.activeElement))return;$("prof").innerHTML=PROF.map(([k,t,d])=>`<div><label for="pf-${k}">${t}</label><input id="pf-${k}" data-pf="${k}" maxlength="80" placeholder="A definir" value="${esc((S.prof||{})[k]??d)}"></div>`).join("")}
 document.addEventListener("change",e=>{const k=e.target.dataset?.pf;if(k)change(()=>S.prof=Object.assign({},S.prof,{[k]:e.target.value.trim()}))});
@@ -1435,7 +1438,7 @@ function show(sc){const h=RO?"relatorio":location.hash.slice(1),k=ALIAS[h]||h;le
  $("sub").style.setProperty("--n",LA.length>5?4:3);
  $("sub").innerHTML=LA.length>1?LA.map((x,i)=>`<a href="#${x[0]}" ${on(x)}><b>${NA}.${i+1}</b>${x[1]}</a>`).join(""):"";
  // menu lateral: telas da área ou, quando a área tem uma tela só, os blocos dela
- const SC=A==="vida"?[["v-lazer","Hobbies e lazer"],["v-relacoes","Relações"]]:LA.length>1?[]:[...document.querySelectorAll(".view.on .pan>h2:first-child,.view.on .pan>.hrow:first-child h2")].map((h,i)=>{h.id=h.id||"sc-"+A+i;return[h.id,h.textContent]});
+ const SC=A==="vida"?[["v-lazer","Hobbies e lazer"],["h-inst","Instrumentos musicais"],["v-relacoes","Relações"]]:LA.length>1?[]:[...document.querySelectorAll(".view.on .pan>h2:first-child,.view.on .pan>.hrow:first-child h2")].map((h,i)=>{h.id=h.id||"sc-"+A+i;return[h.id,h.textContent]});
  $("lat").innerHTML=`<p>${NA} · ${NM}</p>`+(LA.length>1?LA.map((x,i)=>`<a href="#${x[0]}" ${on(x)}><b>${NA}.${i+1}</b>${x[1]}</a>`):SC.map(([id,t],i)=>`<a href="#${T[0]}" data-sc="${id}"><b>${NA}.${i+1}</b>${esc(t)}</a>`)).join("");
  $("he").textContent=LA.length>1?`${NA}.${LA.indexOf(T)+1} · ${NM}`:`${NA} · ${NM}`;
  $("ht").innerHTML=(A==="hoje"?heroTit():esc(T[2])).replace(/\*(.+?)\*/g,"<em>$1</em>");$("hs").innerHTML=A==="hoje"?heroSub():esc(T[3]);
