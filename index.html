@@ -508,7 +508,13 @@ h1,h2,.fg strong,.ph b,.sec{font-weight:600;letter-spacing:0}.pan h2{font-size:1
 button,.btn,.sm{border-radius:999px}.rb,.x,.lgs .est{border-radius:10px}.sb{border-radius:50%}
 .qk button{border-radius:18px;font-family:"Fredoka","Instrument Sans",sans-serif;font-weight:500;font-size:16px;min-height:60px;transition:transform .12s}.qk button:hover{transform:translateY(-2px) rotate(-1deg)}.qk button:active{transform:scale(.96)}
 .porta{font-family:"Fredoka","Instrument Sans",sans-serif;font-weight:600;font-size:17px;background:var(--pan)}.porta small{font-family:"Instrument Sans",sans-serif}.porta .ej{font-size:24px;margin-right:10px;font-style:normal}.porta>span{display:flex;align-items:center;min-width:0}.porta.larga>span{display:block}
-@media(max-width:600px){#undo:disabled{display:none}}
+@media(max-width:600px){#undo{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;font-size:0;border-radius:10px}#undo::before{content:"↶";font-size:20px}}
+.pss{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.pss a{display:grid;justify-items:center;gap:4px;padding:8px 4px;border-radius:16px;text-decoration:none;color:var(--ink);text-align:center}.pss a:hover{background:color-mix(in srgb,var(--c) 10%,var(--pan))}
+.pss i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;font-size:30px;font-style:normal;border:3px dashed color-mix(in srgb,var(--c) 45%,var(--pan));transition:transform .15s}.pss i{filter:grayscale(.75)}.pss .ok i{filter:none;border:3px solid var(--c);background:color-mix(in srgb,var(--c) 20%,var(--pan))}.pss a:hover i{transform:rotate(-6deg) scale(1.06)}
+.pss b{font-family:"Fredoka","Instrument Sans",sans-serif;font-weight:600;font-size:16px}.pss span{font-size:13px;color:var(--mut)}.pss .ok span{color:var(--c);font-weight:700}
+#pssM{margin:12px auto;max-width:none;text-align:center;font-size:16px}#v-hoje details .sem{margin-top:12px}
+nav a.feito::after{content:"✓";font-size:14px;font-weight:700}
+@media(max-width:600px){.pss{gap:2px}.pss a{padding:4px 0}.pss i{width:48px;height:48px;font-size:22px}.pss b{font-size:13px}.pss span{font-size:12px}nav a.feito::after{position:absolute;top:4px;left:calc(50% + 14px);font-size:12px}}
 .cf{position:fixed;z-index:20;width:10px;height:10px;border-radius:3px;pointer-events:none}
 @media(max-width:600px){nav a{background:none;border:0;font-size:12px;color:var(--mut)}nav a svg{width:22px;height:22px}nav a:hover{background:none}nav a.on{background:color-mix(in srgb,var(--c) 16%,var(--pan));color:color-mix(in srgb,var(--c) 85%,var(--ink))}
  .hero{background-image:none}.hero .hin{padding:18px 92px 34px 16px}#emo{font-size:58px;right:18px}.brand{font-size:18px}.pan>.ph0,.pan>h2:first-child,.pan>.hrow:first-child,.pan>.eb:first-child+h2,.pan>.eb:first-child+.hrow{padding-left:16px}.pan h2{font-size:18px}.porta .ej{font-size:20px;margin-right:8px}}
@@ -529,12 +535,12 @@ button,.btn,.sm{border-radius:999px}.rb,.x,.lgs .est{border-radius:10px}.sb{bord
   <span class="eb" id="he"></span>
   <h1 id="ht">Hoje</h1>
   <p class="sub" id="hs"></p>
-  <p class="obj onlyp">Um passo por área já é uma boa semana. Em semana ruim, um passo em qualquer área conta.</p>
 <span id="emo" aria-hidden="true">👋</span></div></div>
 <div class="wrap">
 <div class="subn" id="sub" role="navigation" aria-label="Telas da área"></div>
 
 <section class="view" id="v-hoje">
+  <div class="pan" style="margin-bottom:16px"><div class="hrow"><h2>Minha semana</h2><span class="mut" id="semT"></span></div><div class="pss" id="pss"></div><p id="pssM" role="status"></p><details><summary>Ver dia a dia</summary><div class="sem" id="sem"></div></details></div>
   <div class="g2">
     <div class="pan"><h2>Próximo passo de cada área</h2><div id="now"></div></div>
     <div class="pan attw" id="attw"><h2>Precisa de atenção</h2><div class="att" id="att"></div></div>
@@ -542,7 +548,6 @@ button,.btn,.sm{border-radius:999px}.rb,.x,.lgs .est{border-radius:10px}.sb{bord
   <div class="pan mt"><h2>Registrar em um toque</h2>
     <div class="qk" id="qk"><button type="button" data-q="est" style="--c:var(--men)">Estudei 45 min</button><button type="button" data-q="cam" style="--c:var(--mov)">Caminhei 30 min</button><button type="button" data-q="rel" style="--c:var(--rel)">Falei com alguém</button><button type="button" data-q="laz" style="--c:var(--laz)">Tempo para um hobby</button><button type="button" data-q="cq" style="--c:var(--tra)" aria-expanded="false">Avancei no trabalho</button></div>
     <form class="cqf" id="cqq" hidden><input id="cqqt" maxlength="160" aria-label="O que avancei no trabalho" placeholder="O que você entregou ou resolveu?"><button class="pri" type="submit">Registrar</button></form></div>
-  <div class="pan mt"><div class="hrow"><h2>Minha semana</h2><span class="mut" id="semT"></span></div><div class="sem" id="sem"></div><p class="mut" style="margin:12px 0 0">Preenche sozinha com o que você registra ou conclui em cada área.</p></div>
   <div class="pan mt"><h2>Marcos até o fim de 2027</h2><ul class="mar" id="mar"></ul></div>
 </section>
 
@@ -1034,7 +1039,7 @@ button,.btn,.sm{border-radius:999px}.rb,.x,.lgs .est{border-radius:10px}.sb{bord
   </div>
 </section>
 
-<footer class="foot">v8 · 24/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
+<footer class="foot">v9 · 24/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
 </div>
 </div></div>
 
@@ -1491,6 +1496,7 @@ document.querySelectorAll(".view:not(#v-relatorio) .pan").forEach(p=>{let c=p.fi
  const t=h.textContent.trim(),k=p.closest(".view").id+"|"+t;c.classList.add("ph0");p.dataset.rk=k;const b=document.createElement("button");b.type="button";b.className="rb";b.append(...h.childNodes);h.append(b);
  marca(p,AB[k]??ABERTOS.some(x=>x===t||t.startsWith(x+" ·")));
  c.addEventListener("click",e=>{if(e.target.closest("button:not(.rb),select,input,a"))return;const on=p.classList.contains("fec");marca(p,on);AB[k]=on;try{localStorage.setItem("vida-abertos",JSON.stringify(AB))}catch(x){}if(on&&t==="Minha saúde agora")drawRad()})});
+const EMO={hoje:"👋",trabalho:"💼",estudos:"📚",saude:"🌱",hobbies:"🎸",relacoes:"💛",gestao:"🔧"};
 const EJ={"est-plano":"🗓️","est-diario":"✍️",mestrado:"🎓",alimentacao:"🍲",exercicio:"🚶",sono:"🌙",cuidados:"🩺"};
 // confete quando registra algo ou conclui uma ação
 function confete(x,y){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const C=["#2461cc","#e8590c","#1fa574","#a44bd8","#e8447a","#ffc83d"];for(let i=0;i<18;i++){const e=document.createElement("i");e.className="cf";e.style.cssText=`left:${x}px;top:${y}px;background:${C[i%6]}`;document.body.append(e);const a=Math.random()*6.28,d=50+Math.random()*80;e.animate([{transform:"none",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+50}px) rotate(${Math.random()*540}deg)`,opacity:0}],{duration:900,easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish=()=>e.remove()}}
@@ -1502,7 +1508,7 @@ function show(sc){const h=RO?"relatorio":location.hash.slice(1),k=ALIAS[h]||h;le
  // na tela principal da área, poucas portas; nas internas, só o caminho de volta
  $("sub").className=P?"portas":"volta";$("sub").innerHTML=P?LA.slice(1).filter(x=>!x[5]).map(x=>`<a class="porta" href="#${x[0]}"><span><i class="ej" aria-hidden="true">${EJ[x[0]]||""}</i>${x[1]}</span></a>`).join(""):`<a href="#${pai[0]}">‹ Voltar para ${pai[1]}</a>`;
  $("he").textContent=A==="hoje"?"Início":A==="gestao"?"Ajustes":`${NA} · ${LA[0][1]}`;
- const em={hoje:"👋",trabalho:"💼",estudos:"📚",saude:"🌱",hobbies:"🎸",relacoes:"💛",gestao:"🔧"}[A],eo=$("emo");if(eo.textContent!==em){const n=eo.cloneNode();n.textContent=em;eo.replaceWith(n)}
+ const em=EMO[A],eo=$("emo");if(eo.textContent!==em){const n=eo.cloneNode();n.textContent=em;eo.replaceWith(n)}
  $("ht").innerHTML=(A==="hoje"?heroTit():esc(T[2])).replace(/\*(.+?)\*/g,"<em>$1</em>");$("hs").innerHTML=A==="hoje"?heroSub():esc(T[3]);
  if(A==="estudos")window.EST?.show(k);
  const alvo=h==="genetica"?"v-genetica":h==="mente"?"v-mente":h==="sonhos"?"v-sonhos":"";if(alvo&&alvo!=="v-mente")abre($(alvo).querySelector(".pan"));if(alvo)setTimeout(()=>$(alvo).scrollIntoView(),0);else if(sc)scrollTo(0,0);if(k==="saude")drawRad()}
@@ -1589,7 +1595,11 @@ function drawHoje(){const E=window.EST,t=today();
  S.acoes.forEach(x=>{if(x.s==="Feito"&&x.fe)D[area(x)].add(x.fe)});
  const ds=[...Array(7)].map((_,i)=>{const d=pd(wk);d.setDate(d.getDate()+i);return iso(d)}),nm=["seg","ter","qua","qui","sex","sáb","dom"];
  $("sem").innerHTML='<span class="c0"></span>'+ds.map((d,i)=>`<span class="hd ${d===t?"t":""}">${nm[i]}</span>`).join("")+"<span></span>"+HA.map(([k,n,c])=>`<span class="nm0">${n}</span>`+ds.map(d=>{const on=D[k].has(d);return`<i class="${on?"on":d>t?"fu":""}" style="--c:var(--${c})" title="${n}, ${fdl(d)}: ${on?"com registro":"sem registro"}">${on?"✓":""}</i>`}).join("")+`<b class="n">${ds.filter(d=>D[k].has(d)).length}</b>`).join("");
- const na=HA.filter(([k])=>ds.some(d=>D[k].has(d))).length;$("semT").textContent=`${na} de 5 áreas com registro`;
+ const nd=k=>ds.filter(d=>D[k].has(d)).length,na=HA.filter(([k])=>nd(k)).length,fal=HA.filter(([k])=>!nd(k)).map(x=>x[1]);
+ $("semT").textContent=`${na} de 5 áreas`;
+ $("pss").innerHTML=HA.map(([k,n,c])=>{const q=nd(k);return`<a href="#${k}" class="${q?"ok":""}" style="--c:var(--${c})" aria-label="${n}: ${q?q+pl(q," dia com registro"," dias com registro"):"nenhum passo ainda"}"><i aria-hidden="true">${EMO[k]}</i><b>${n}</b><span>${q?"✓ "+q+pl(q," dia"," dias"):"ainda não"}</span></a>`}).join("");
+ $("pssM").textContent=na===5?"Semana completa: um passo em cada área. 🎉":na===0?"Um passo em cada área já faz uma boa semana. Em semana ruim, qualquer um já conta.":`Boa! Ainda dá para dar um passo em ${fal.length>1?fal.slice(0,-1).join(", ")+" ou "+fal.at(-1):fal[0]}.`;
+ document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("feito",!!nd(a.dataset.a)));
  $("mar").innerHTML=MAR.map(([d,x,a,n])=>`<li class="${d<t?"ok":""}" style="--c:var(--${HA.find(h=>h[0]===a)[2]})"><time datetime="${d}">${fd(d)}</time><span>${x}${n?`<small>${n}</small>`:""}</span></li>`).join("");
  $("bk").value=full()}
 function drawTrab(){const t=today(),dc=S.ctf?days(t,S.ctf):null,R=S.ct;
