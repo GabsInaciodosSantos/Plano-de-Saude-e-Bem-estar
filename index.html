@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Painel de Vida</title>
-<meta name="claude:search" content="Painel pessoal com cinco áreas: Hoje, Trabalho, Estudos, Saúde, Hobbies e relações. A pessoa vê o próximo passo de cada área, registra em um toque o que fez e acompanha a semana, os cursos, as consultas, a reserva e os marcos do ano. Visual verde-escuro com cartões brancos; também serve como planner, rastreador de hábitos e plano anual.">
+<meta name="claude:search" content="Painel pessoal com cinco áreas: Hoje, Trabalho, Estudos, Saúde, Hobbies e relações. A pessoa vê o próximo passo de cada área, registra em um toque o que fez e acompanha a semana, os cursos, as consultas, a reserva e os marcos do ano. Visual vinho e damasco, com abas numeradas.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#2b2aa6">
+<meta name="theme-color" content="#541433">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* Base do Plano de Capacitação v10; cores e grade finais no bloco v4, no fim.
    v11: 8 abas numeradas = 1 Plano + 7 dimensões do radar (ACLM + WHO-5), mais Gestão */
@@ -182,12 +182,12 @@ nav a{flex:none}
 @media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{border-left:0!important;border-top:1px solid var(--line)}.fg:nth-child(-n+2){border-top:0}.fg:nth-child(even){border-left:1px solid var(--line)!important}.route{grid-template-columns:minmax(0,1fr)}.st{padding:4px 0 14px 44px;min-height:60px}.st .trk,.st .fill{top:0;left:12px;width:6px!important;height:100%}.st .fill{height:var(--p)}.st .dot{top:2px;left:1px}.gr{grid-template-columns:30px minmax(0,1fr) 6.5em}.gr .dt{display:none}nav{flex-wrap:nowrap;overflow-x:auto;gap:4px}nav a{padding:7px 13px;white-space:nowrap;font-size:15px}}
 @media(prefers-reduced-motion:reduce){.st .fill{transition:none}}
 /* ===================== v10: sistema visual =====================
-   Tipografia igual à "casa" do Cidade em Dados: Sora nos títulos e números, Instrument Sans no texto
+   Tipografia: Bricolage Grotesque nos títulos e números, Instrument Sans no texto
    Espaço: 4·8·12·16·24·32 | Tipo: 12·13·15·16·21·28·52 | Raios: cartão 16, controle 10, etiqueta 6, filtro/aba pílula
    Cor: verde-floresta = marca e ação; framboesa = atenção; 5 cores de frente só em etiquetas suaves e pontos */
 :root{--acc:light-dark(#c2365f,#ff7d9c);--pri:light-dark(#0b3a2f,#3fd19c);--pri-ink:light-dark(#fff,#06120e);--r:10px;--pan:light-dark(#fff,#13201c);--line2:light-dark(#c7d5cf,#36493f)}
 h1,h2,h3{text-wrap:balance}
-h1,h2,.fg strong,.ph b,.sec,.brand span{font-family:"Sora","Instrument Sans",system-ui,sans-serif;font-weight:700}
+h1,h2,.fg strong,.ph b,.sec,.brand span{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;font-weight:700}
 h2{letter-spacing:-.02em}
 .hero h1 em{font-style:normal;color:#9df2cf}
 .eb{display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);margin:0 0 4px}p,li{text-wrap:pretty}
@@ -307,7 +307,7 @@ nav a .s{display:none}
 .dim{display:block;text-decoration:none;background:var(--soft);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:10px 12px;color:var(--ink)}
 .dim:hover{border-color:var(--c)}
 .dim b{font-size:15px}.dim small{display:block;color:var(--mut);font-size:13px;line-height:1.35;margin-top:2px}.dim small.sr{font-size:12px;font-weight:600;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
-.dim .sc{float:right;font:700 22px/1 Sora,sans-serif;color:var(--num);margin-left:8px}
+.dim .sc{float:right;font:700 22px/1 "Bricolage Grotesque",sans-serif;color:var(--num);margin-left:8px}
 .src{font-size:13px;margin:10px 0 0}ul.src li{font-size:13px}
 .mo{display:grid;gap:6px}
 .mo button{justify-content:flex-start;text-align:left;border-radius:12px;min-height:44px;font-weight:500;font-size:15px;line-height:1.25;white-space:normal;padding:8px 12px}
@@ -344,7 +344,7 @@ body.ro form:not(#comf),body.ro #addA,body.ro [data-adda],body.ro #undo,body.ro 
 .sem b.n{text-align:right;font-variant-numeric:tabular-nums}
 .mar{list-style:none;margin:0;padding:0;columns:2 20em;column-gap:32px}.mar li{break-inside:avoid;display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .mar time{font-weight:700;color:color-mix(in srgb,var(--c) 70%,var(--ink));white-space:nowrap}.mar li.ok{opacity:.55}.mar small{display:block;color:var(--mut)}
-.big{font:700 40px/1.05 Sora,sans-serif;color:var(--num);letter-spacing:-.02em;margin:0 0 6px}
+.big{font:700 40px/1.05 "Bricolage Grotesque",sans-serif;color:var(--num);letter-spacing:-.02em;margin:0 0 6px}
 .pb{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0}.pb i{display:block;height:100%;background:var(--mov);border-radius:99px}
 [data-acts] .gr{grid-template-columns:30px minmax(0,1fr) auto}[data-acts] .gr>span:nth-of-type(1){display:none}[data-acts] .gr .dt{display:block}
 #v-relacoes.on{margin-top:16px}
@@ -403,12 +403,12 @@ body.ro form:not(#comf),body.ro #addA,body.ro [data-adda],body.ro #undo,body.ro 
 body.ro nav,body.ro .save,body.ro .subn,body.ro .soeu,body.ro .hero .obj{display:none!important}body.ro{padding-bottom:0}
 @media(max-width:600px){.rl0{grid-template-columns:minmax(0,1fr)}.rel{padding:16px 14px}.rel td,.rel th,.rel li{font-size:14px}}
 @media print{@page{margin:14mm}:root{color-scheme:light!important}body[data-t=relatorio] :is(.hero,.subn,.foot,.toast,.ferr,#comw){display:none!important}body[data-t=relatorio] .wrap{padding:0}body{padding:0!important}.rel{max-width:none;margin:0}}
-/* ===================== v4: linguagem visual do Cidade em Dados =====================
-   Índigo + lavanda + limão; malha de hexágonos; abas e telas numeradas; menu lateral; faixa no topo de cada cartão.
+/* ===================== v7: identidade própria =====================
+   Vinho + damasco sobre fundo claro quente; arcos de sol nascente só na abertura; abas e telas numeradas; menu lateral; faixa no topo de cada cartão.
    Grade única: 16 px entre cartões, 20 px dentro, cabeçalho de cartão com 52 px. */
-:root{--bg:light-dark(#dfdaf5,#0e0c26);--ink:light-dark(#120f33,#eceafd);--mut:light-dark(#4d4885,#aca7da);--pan:light-dark(#f6f4fe,#191641);--soft:light-dark(#eae5fc,#211d50);--line:light-dark(#cfc8ef,#353070);--line2:light-dark(#b2a8e4,#4a4490);
---h1:#2b2aa6;--h2:#4a32d4;--gold:#b9f03c;--num:light-dark(#4a32d4,#b7abff);--pri:light-dark(#4a32d4,#b9f03c);--pri-ink:light-dark(#fff,#120f33);--band:light-dark(#dcd5fb,#2a2560);--lat:#1b2a8a;--cabh:120px}
-body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='78' height='135'%3E%3Cpath d='M0 22.5L39 0 78 22.5V67.5L39 90 0 67.5ZM39 90V135' fill='none' stroke='%237a68e0' stroke-opacity='.2' stroke-width='1.5'/%3E%3C/svg%3E") 0 0/78px 135px}
+:root{--bg:light-dark(#f6f0ee,#170c12);--ink:light-dark(#2a1019,#f7ebee);--mut:light-dark(#6e4e59,#c9a9b4);--pan:light-dark(#fffcfb,#25151d);--soft:light-dark(#f8efed,#2e1b25);--line:light-dark(#e8d9d6,#45293a);--line2:light-dark(#cfb5b4,#5f3c4d);
+--h1:#541433;--h2:#e2703a;--gold:#ffb56b;--num:light-dark(#8c2350,#ffb7a0);--pri:light-dark(#8c2350,#ffb56b);--pri-ink:light-dark(#fff,#2a1019);--band:light-dark(#f5e2dc,#3a1f2c);--lat:#430f28;--acc:light-dark(#b93815,#ff8f6b);--cabh:120px}
+body{background:var(--bg)}
 .cab{position:sticky;top:0;z-index:7;background:var(--h1);color:#fff}
 .cab .cin{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:var(--cabh)}
 .cobw{padding:12px 16px;display:grid;align-items:center}
@@ -419,15 +419,15 @@ body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
 .top{flex-wrap:nowrap}.brand{font-size:19px;gap:10px}.brand svg{width:32px;height:32px}.brand span{white-space:nowrap}.brand span em{font-style:normal;font-weight:400;font-family:"Instrument Sans",system-ui,sans-serif}
 nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0}
 nav a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:4px 8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font-weight:600;font-size:15px;line-height:1.15;letter-spacing:-.01em;white-space:nowrap}
-nav a:hover{background:rgba(255,255,255,.16)}nav a.on{background:#f4f3fb;border-color:#f4f3fb;color:var(--h1)}
+nav a:hover{background:rgba(255,255,255,.16)}nav a.on{background:#fff6f1;border-color:#fff6f1;color:var(--h1)}
 nav a b{font-size:13px;font-weight:600;opacity:.72;font-variant-numeric:tabular-nums}
 .corpo{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start}
 .lat{position:sticky;top:var(--cabh);height:calc(100vh - var(--cabh));overflow:auto;background:var(--lat);color:#fff;padding:24px 16px}
 .lat p{margin:0 0 12px;padding:0 10px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.72)}
 .lat a{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:center;min-height:48px;padding:6px 10px;margin:0 0 4px;border-radius:12px;color:#fff;text-decoration:none;font-size:15px;font-weight:500;line-height:1.25}
 .lat a b{font-size:12px;font-weight:600;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums}
-.lat a:hover{background:rgba(255,255,255,.1)}.lat a.on{background:#eeeafd;color:var(--h1);font-weight:600}.lat a.on b{color:var(--h1)}
-.hero{background:#3a2fc0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='78' height='135'%3E%3Cpath d='M0 22.5L39 0 78 22.5V67.5L39 90 0 67.5ZM39 90V135' fill='none' stroke='%23ffffff' stroke-opacity='.17' stroke-width='1.5'/%3E%3C/svg%3E") 0 0/78px 135px}
+.lat a:hover{background:rgba(255,255,255,.1)}.lat a.on{background:#fbe6dc;color:var(--h1);font-weight:600}.lat a.on b{color:var(--h1)}
+.hero{background:#6e1b42 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='210'%3E%3Cg fill='none' stroke='%23ffb56b' stroke-width='14'%3E%3Ccircle cx='210' cy='210' r='50' stroke-opacity='.5'/%3E%3Ccircle cx='210' cy='210' r='85' stroke-opacity='.32'/%3E%3Ccircle cx='210' cy='210' r='120' stroke-opacity='.2'/%3E%3Ccircle cx='210' cy='210' r='155' stroke-opacity='.12'/%3E%3Ccircle cx='210' cy='210' r='190' stroke-opacity='.07'/%3E%3C/g%3E%3C/svg%3E") no-repeat right 24px bottom/auto min(100%,210px)}
 .hero .hin,.wrap{max-width:1160px;margin:0;padding-inline:24px}
 .hero .hin{padding-block:28px}.hero .eb{color:rgba(255,255,255,.78);margin:0 0 6px;font-size:13px}
 .hero h1,body:not([data-v=hoje]) .hero h1{font-size:clamp(28px,3.2vw,38px);line-height:1.1;letter-spacing:-.025em}.hero h1 em{color:var(--gold)}
@@ -446,11 +446,11 @@ nav a b{font-size:13px;font-weight:600;opacity:.72;font-variant-numeric:tabular-
 .sec{font-size:22px;margin:32px 0 12px}
 .form{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}#prof{grid-template-columns:repeat(3,minmax(0,1fr))}
 .rad>div>.row{margin-top:12px}
-input,select,textarea{border-color:var(--line2);background:light-dark(#fff,#120f33)}
+input,select,textarea{border-color:var(--line2);background:light-dark(#fff,#1c0f16)}
 button,.btn{border-color:var(--line2)}.sb{border-color:var(--c,var(--ink))}.pri{border-color:var(--pri)}
 .fg{padding:16px 20px}.fg strong{font-size:clamp(24px,2.4vw,30px)}
 .big{font-size:34px}.dims{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.toast{background:var(--h1)}dialog.box::backdrop,.modal{background:rgba(18,15,51,.55)}
+.toast{background:var(--h1)}dialog.box::backdrop,.modal{background:rgba(42,16,25,.55)}
 [id^=v-] :is(h2,.sec){scroll-margin-top:calc(var(--cabh) + 16px)}.view,.ev{scroll-margin-top:calc(var(--cabh) + 16px)}
 .foot{margin-top:24px}
 #v-relacoes.on{margin-top:16px}#v-lazer.on{margin-top:0}
@@ -463,6 +463,8 @@ button,.btn{border-color:var(--line2)}.sb{border-color:var(--c,var(--ink))}.pri{
  .subn a b{font-size:12px;font-weight:600;color:var(--mut)}.subn a.on b{color:inherit;opacity:.8}
  .dims{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media(max-width:1099px){.hero{background-position:right -110px bottom}}
+@media(max-width:600px){.hero{background-image:none}}
 @media(max-width:900px){.g2,.g2.eq,.g3.tr{grid-template-columns:minmax(0,1fr)}.g3.tr>.pan:first-child{grid-row:auto}#prof{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
  .cmi{padding:12px 16px}.hero .hin{padding:20px 16px}.wrap{padding:16px 16px 32px}.subn:not(:empty){margin-inline:0}
@@ -485,14 +487,14 @@ body.ro :is(.lat,.cobw){display:none!important}body.ro .cab .cin,body.ro .corpo{
 :is([data-acts] .gr,#now .nx,.list .it,.att a):first-child{padding-top:0}:is([data-acts] .gr,#now .nx,.list .it,.att a):last-child{border-bottom:0;padding-bottom:0}
 #v-estudos .route{margin:0 0 20px}#v-estudos .ruler{margin:20px 0 4px}#v-estudos .att{margin:0 0 16px}.ev>.pan+.pan,.ev>.pan+.g2,.ev>.g2+.pan{margin-top:16px}
 .lista{padding-top:4px}.lista>:first-child .ph:first-child,.lista .ph:first-child{padding-top:14px}
-.ph b{font-size:17px;font-family:"Sora",system-ui,sans-serif}
+.ph b{font-size:17px;font-family:"Bricolage Grotesque",system-ui,sans-serif}
 @media(max-width:600px){.brand{font-size:17px;flex:none}.save{min-width:0;justify-content:flex-end}#sv{font-size:12px;line-height:1.25;text-align:right}.subn a{font-size:13px;letter-spacing:-.01em;padding-inline:2px}.pan>.hrow:first-child h2{flex:none}.pan .hrow .mut{font-size:12px;line-height:1.3}}
 </style>
 </head>
 <body>
 <div class="cab"><div class="cin"><div class="cobw"><div class="cob" id="cob"></div></div><div class="cmi">
   <div class="top">
-    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1l13 7.500v15L16 31 3 23.500v-15z" fill="#b9f03c"/><path d="M16 24s-8-4.700-8-10a4.200 4.200 0 0 1 8-1.900A4.200 4.200 0 0 1 24 14c0 5.300-8 10-8 10z" fill="#2b2aa6"/></svg><span>Painel <em>de Vida</em></span></div>
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#ffb56b"><ellipse cx="16" cy="8" rx="5.200" ry="7" transform="rotate(0 16 16)"/><ellipse cx="16" cy="8" rx="5.200" ry="7" transform="rotate(72 16 16)"/><ellipse cx="16" cy="8" rx="5.200" ry="7" transform="rotate(144 16 16)"/><ellipse cx="16" cy="8" rx="5.200" ry="7" transform="rotate(216 16 16)"/><ellipse cx="16" cy="8" rx="5.200" ry="7" transform="rotate(288 16 16)"/></g><circle cx="16" cy="16" r="4.200" fill="#541433"/></svg><span>Painel <em>de Vida</em></span></div>
     <div class="save"><span id="sv">Carregando…</span><button class="sm" id="undo" disabled>Desfazer</button></div>
   </div>
   <nav id="nav" aria-label="Áreas"><a href="#hoje" data-a="hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><b>1</b><span class="l">Hoje</span><span class="s">Hoje</span></a><a href="#trabalho" data-a="trabalho"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg><b>2</b><span class="l">Trabalho</span><span class="s">Trabalho</span></a><a href="#estudos" data-a="estudos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.5V17c3 2.5 9 2.5 12 0v-5.5"/></svg><b>3</b><span class="l">Estudos</span><span class="s">Estudos</span></a><a href="#saude" data-a="saude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><b>4</b><span class="l">Saúde</span><span class="s">Saúde</span></a><a href="#vida" data-a="vida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><b>5</b><span class="l">Hobbies e relações</span><span class="s">Vida</span></a><a href="#gestao" data-a="gestao"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.500" cy="12" r="1.3"/></svg><b>6</b><span class="l">Mais</span><span class="s">Mais</span></a></nav>
@@ -1006,7 +1008,7 @@ body.ro :is(.lat,.cobw){display:none!important}body.ro .cab .cin,body.ro .corpo{
   </div>
 </section>
 
-<footer class="foot">v6 · 24/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
+<footer class="foot">v7 · 24/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
 </div>
 </div></div>
 
