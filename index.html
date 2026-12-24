@@ -384,6 +384,13 @@ body.ro form:not(#comf),body.ro #addA,body.ro [data-adda],body.ro #undo,body.ro 
 #v-relacoes.on{margin-top:0}#v-lazer.on{margin-top:16px}
 @media(max-width:600px){#cqf,#guf{grid-template-columns:minmax(0,1fr) auto!important}#cqt{grid-column:1/-1}#guf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}#guf button{grid-column:1/-1;justify-content:center}#v-trabalho .gr2{grid-template-columns:minmax(0,1fr)}}
 /* v3: atividades para experimentar */
+#v-sonhos.on{margin-top:16px}
+.lst+.lst{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.lst .lh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.lst h3{margin:0}
+.lgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 24px}.lgs h4{margin:0 0 6px;font-size:15px}
+.lgs ul{list-style:none;margin:0;padding:0}.lgs li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:48px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.lgs .est{width:44px;height:44px;min-height:44px;padding:0;border:0;background:none;color:var(--mut);font-size:22px;line-height:1}.lgs .est[aria-pressed=true]{color:#c98a00}
+.lad,.lnew>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}.lnew{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.lnew>div{margin-top:6px;max-width:480px}
+.lad input,.lnew input,.lad button,.lnew button{height:44px;min-height:44px;margin:0}
 .expg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 24px}.expg>div{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.expg label{margin:0;font-size:15px;color:var(--ink);font-weight:600}.expg small{display:block;color:var(--mut);font-size:13px;font-weight:400;line-height:1.35}
 /* v2: relatório mensal */
 .rl0{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px}.rl0 .full{grid-column:1/-1}
@@ -873,6 +880,10 @@ body.ro :is(.lat,.cobw){display:none!important}body.ro .cab .cin,body.ro .corpo{
   <div class="pan"><div class="hrow"><h2>Ações</h2><button class="sm" data-adda="Relacionamentos">+ Ação</button></div><div data-acts="Relacionamentos"></div></div>
   </div>
 </section>
+<section class="view" id="v-sonhos">
+  <div class="pan"><h2>Sonhos e listas</h2><p class="mut" style="margin:0 0 10px">Ideias soltas para guardar. Toque na estrela para marcar as preferidas. Só aparece para você: não entra no relatório nem no link dos profissionais.</p><div id="lsts"></div>
+  <form class="lnew" id="lsnova"><label for="lsn">Nova lista</label><div><input id="lsn" maxlength="60" placeholder="Ex.: Lugares para conhecer" required><button class="pri" type="submit">Criar</button></div></form></div>
+</section>
 
 
 <section class="view" id="v-cuidados">
@@ -995,7 +1006,7 @@ body.ro :is(.lat,.cobw){display:none!important}body.ro .cab .cin,body.ro .corpo{
   </div>
 </section>
 
-<footer class="foot">v5 · 24/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
+<footer class="foot">v6 · 24/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
 </div>
 </div></div>
 
@@ -1189,7 +1200,7 @@ function render(){
  const sel=(id,k,arr,v)=>`<select data-rk="${esc(id)}" data-k="${k}" aria-label="${{p:"Probabilidade",i:"Impacto",s:"Status"}[k]}">${arr.map(o=>`<option ${o===v?"selected":""}>${o}</option>`).join("")}</select>`;
  $("rk").innerHTML=S.riscos.map(r=>`<tr><td class="c1" style="padding-right:0"><b style="font-weight:600">${esc(r.t)}</b><small class="mut" style="display:block">${esc(r.r)}</small></td><td data-th="Prob.">${sel(r.id,"p",PR,r.p)}</td><td data-th="Impacto">${sel(r.id,"i",IM,r.i)}</td><td data-th="Status">${sel(r.id,"s",RS,r.s)}</td></tr>`).join("");
  $("decs").innerHTML=S.decs.map(d=>`<div class="dec"><span class="mut">${fdl(d.d)}</span><span><b style="font-weight:600">${esc(d.t)}</b><small>${esc(d.w)}</small></span><button class="x" data-ddc="${esc(d.id)}" aria-label="Excluir decisão">×</button></div>`).join("");
- $("spz").checked=!!S.pz;drawComb();drawRad();drawExtra();drawRel();drawProf();drawExpl();
+ $("spz").checked=!!S.pz;drawComb();drawRad();drawExtra();drawRel();drawProf();drawExpl();drawLst();
  {const d30=pd(today());d30.setDate(d30.getDate()-29);const a30=iso(d30),c30=g=>S.gt.filter(x=>x.g===g&&x.d>=a30).length;
   $("gat").innerHTML=GAT.map(([a,b])=>`<div class="gat"><b>${a}${c30(a)?`<span class="gn">${c30(a)}x</span>`:""}</b><span>${b}</span></div>`).join("");
   const last=[...S.gt].sort((x,y)=>(x.d+x.h)<(y.d+y.h)?1:-1).slice(0,5);
@@ -1326,14 +1337,27 @@ function drawExpl(){[["expl",EXPL],["insl",INST]].forEach(([q,l])=>$(q).innerHTM
 document.addEventListener("change",e=>{const k=e.target.dataset?.xp;if(k){change(()=>S.expl=Object.assign({},S.expl,{[k]:e.target.value==="–"?"":e.target.value}));$("xp-"+k).focus()}});
 function drawProf(){if($("prof").contains(document.activeElement))return;$("prof").innerHTML=PROF.map(([k,t,d])=>`<div><label for="pf-${k}">${t}</label><input id="pf-${k}" data-pf="${k}" maxlength="80" placeholder="A definir" value="${esc((S.prof||{})[k]??d)}"></div>`).join("")}
 document.addEventListener("change",e=>{const k=e.target.dataset?.pf;if(k)change(()=>S.prof=Object.assign({},S.prof,{[k]:e.target.value.trim()}))});
+// listas pessoais: ficam só nos dados dele (nuvem), nunca no código do GitHub nem no espelho dos profissionais
+const LST0=[];
+const listas=()=>JSON.parse(JSON.stringify(S.lst||LST0));
+function drawLst(){const x=document.activeElement;if($("lsts").contains(x)&&x.tagName==="INPUT"&&x.value)return;
+ $("lsts").innerHTML=listas().map((l,a)=>`<div class="lst"><div class="lh"><h3>${esc(l.n)}</h3><button class="sm" type="button" data-ldl="${a}">Excluir lista</button></div><div class="lgs">${l.g.map((g,b)=>`<div>${g.n?`<h4>${esc(g.n)}</h4>`:""}<ul>${g.i.map((o,c)=>`<li><button type="button" class="est" id="le-${a}-${b}-${c}" data-lf="${a},${b},${c}" aria-pressed="${!!o.f}" aria-label="Preferida: ${esc(o.t)}">${o.f?"★":"☆"}</button><span>${esc(o.t)}</span><button type="button" class="sm" data-lr="${a},${b},${c}" aria-label="Tirar ${esc(o.t)}">Tirar</button></li>`).join("")}</ul><form class="lad" data-la="${a},${b}"><input id="la-${a}-${b}" maxlength="80" aria-label="Incluir em ${esc(l.n)}${g.n?", "+esc(g.n):""}" placeholder="Incluir" required><button type="submit">Incluir</button></form></div>`).join("")}</div></div>`).join("")}
+const mudaL=fn=>change(()=>{const l=listas();fn(l);S.lst=l});
+$("v-sonhos").addEventListener("submit",e=>{e.preventDefault();const f=e.target,i=f.querySelector("input"),t=i.value.trim();if(!t)return;i.value="";
+ if(f.id==="lsnova"){mudaL(l=>l.push({id:"l"+Date.now(),n:t,g:[{n:"",i:[]}]}));$("la-"+(S.lst.length-1)+"-0")?.focus();return}
+ const [a,b]=f.dataset.la.split(",");mudaL(l=>l[a].g[b].i.push({t}));$(`la-${a}-${b}`)?.focus()});
+$("v-sonhos").addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;const d=x.dataset;
+ if(d.lf){const [a,b,c]=d.lf.split(",");mudaL(l=>l[a].g[b].i[c].f=l[a].g[b].i[c].f?0:1);$(`le-${a}-${b}-${c}`)?.focus()}
+ if(d.lr){const [a,b,c]=d.lr.split(",");mudaL(l=>l[a].g[b].i.splice(c,1));toast("Tirado da lista.",1)}
+ if(d.ldl)twoStep(x,"Excluir mesmo?",()=>{mudaL(l=>l.splice(d.ldl,1));toast("Lista excluída.",1)})});
 const AREAS={
  hoje:[["hoje","Hoje","Hoje","",["hoje"]]],
  trabalho:[["trabalho","Trabalho","Meu *trabalho*","Contrato, reserva, conquistas e Cidade em Dados",["trabalho"]]],
  estudos:[["estudos","Painel","Meus *estudos*","Cursos e certificações de 2027 em dados, IA e gestão de projetos",["estudos"]],["est-plano","Cronograma","Cronograma de *estudos*","Cada curso com data, horas e situação",["estudos"]],["est-diario","Diário","Diário de *estudos*","Sessões registradas e horas por semana",["estudos"]],["mestrado","Mestrado","*Mestrado* na FGV","FGV EAESP, linha TEPP: o caminho até a inscrição",["mestrado"]],["est-gestao","Gestão","Gestão dos *estudos*","Sprint, riscos, provas pagas e decisões",["estudos"]]],
  saude:[["saude","Visão geral","Minha *saúde*","Radar, fases do ano e check-in semanal",["plano"]],["relatorio","Relatório","Relatório *mensal*","Para imprimir, mandar print ou compartilhar com quem cuida de mim",["relatorio"]],["sono","Sono","Meu *sono*","Horas, regularidade e higiene do sono",["sono"]],["alimentacao","Alimentação","Minha *alimentação*","Plano da Júlia, diário rápido, acordos e gatilhos",["alimentacao"]],["exercicio","Exercício","Meu *exercício*","Minutos ativos, registros e a meta da OMS",["exercicio"]],["mente","Mente","Saúde *mental*","Bem-estar do mês (WHO-5), humor e apoio",["mente"]],["cuidados","Médico","Cuidados *médicos*","Consultas, resumo para levar e teste genético",["cuidados"]]],
- vida:[["vida","Hobbies e relações","Hobbies e *relações*","Tempo para o que dá prazer e para as pessoas",["lazer","relacoes"]]],
+ vida:[["vida","Hobbies e relações","Hobbies e *relações*","Tempo para o que dá prazer e para as pessoas",["lazer","relacoes","sonhos"]]],
  gestao:[["gestao","Mais","Riscos, regras e *ajustes*","Riscos, decisões, regras, ajustes e backup",["gestao"]]]};
-const ALIAS={genetica:"cuidados",painel:"hoje",plano:"saude",registros:"saude",consultas:"cuidados",guia:"alimentacao",relacoes:"vida",lazer:"vida",mais:"gestao"};
+const ALIAS={genetica:"cuidados",painel:"hoje",plano:"saude",registros:"saude",consultas:"cuidados",guia:"alimentacao",relacoes:"vida",sonhos:"vida",lazer:"vida",mais:"gestao"};
 const FX=[["Veio aos poucos","Veio de repente"],["Topo vários alimentos","Quero algo específico"],["Consigo esperar","É urgente, tem que ser agora"],["Faz horas que comi","Veio depois de algo que me incomodou"],["Costuma passar quando como","Costuma continuar depois de comer"]];
 const RF=["Sem fome.","Sem sinais físicos de fome.","Ainda sem sinais físicos de fome.","Neutro: nem com fome, nem saciado.","Dependendo da situação ou do alimento, poderia até comer.","Começando a ter fome: olho o relógio e planejo o que vou comer.","Fome com sinais físicos: estômago roncando baixo, sensação de vazio.","Muita fome: estômago roncando alto, fraqueza, tontura ou dor de cabeça.","Faminto: a fome até parece que passou; mau humor.","MUITA fome: capaz de comer qualquer coisa que passar na frente."];
 const RS2=["Com fome.","Ainda com fome.","Começo a sentir a comida chegando no estômago.","O vazio começa a ser preenchido.","Neutro: nem com fome, nem saciado.","Confortável, mas caberia mais um pouquinho.","Um pouco desconfortável: satisfeito, só comeria um docinho.","Cheio: sensação desagradável no estômago.","Muito cheio: dor abdominal, nenhuma posição fica boa.","Estufado: náusea ou dificuldade para respirar."];
@@ -1438,12 +1462,12 @@ function show(sc){const h=RO?"relatorio":location.hash.slice(1),k=ALIAS[h]||h;le
  $("sub").style.setProperty("--n",LA.length>5?4:3);
  $("sub").innerHTML=LA.length>1?LA.map((x,i)=>`<a href="#${x[0]}" ${on(x)}><b>${NA}.${i+1}</b>${x[1]}</a>`).join(""):"";
  // menu lateral: telas da área ou, quando a área tem uma tela só, os blocos dela
- const SC=A==="vida"?[["v-lazer","Hobbies e lazer"],["h-inst","Instrumentos musicais"],["v-relacoes","Relações"]]:LA.length>1?[]:[...document.querySelectorAll(".view.on .pan>h2:first-child,.view.on .pan>.hrow:first-child h2")].map((h,i)=>{h.id=h.id||"sc-"+A+i;return[h.id,h.textContent]});
+ const SC=A==="vida"?[["v-lazer","Hobbies e lazer"],["h-inst","Instrumentos musicais"],["v-relacoes","Relações"],["v-sonhos","Sonhos e listas"]]:LA.length>1?[]:[...document.querySelectorAll(".view.on .pan>h2:first-child,.view.on .pan>.hrow:first-child h2")].map((h,i)=>{h.id=h.id||"sc-"+A+i;return[h.id,h.textContent]});
  $("lat").innerHTML=`<p>${NA} · ${NM}</p>`+(LA.length>1?LA.map((x,i)=>`<a href="#${x[0]}" ${on(x)}><b>${NA}.${i+1}</b>${x[1]}</a>`):SC.map(([id,t],i)=>`<a href="#${T[0]}" data-sc="${id}"><b>${NA}.${i+1}</b>${esc(t)}</a>`)).join("");
  $("he").textContent=LA.length>1?`${NA}.${LA.indexOf(T)+1} · ${NM}`:`${NA} · ${NM}`;
  $("ht").innerHTML=(A==="hoje"?heroTit():esc(T[2])).replace(/\*(.+?)\*/g,"<em>$1</em>");$("hs").innerHTML=A==="hoje"?heroSub():esc(T[3]);
  if(A==="estudos")window.EST?.show(k);
- const alvo=h==="genetica"?"v-genetica":h==="relacoes"?"v-relacoes":"";if(alvo)setTimeout(()=>$(alvo).scrollIntoView(),0);else if(sc)scrollTo(0,0);if(k==="saude")drawRad()}
+ const alvo=h==="genetica"?"v-genetica":h==="relacoes"?"v-relacoes":h==="sonhos"?"v-sonhos":"";if(alvo)setTimeout(()=>$(alvo).scrollIntoView(),0);else if(sc)scrollTo(0,0);if(k==="saude")drawRad()}
 window.addEventListener("hashchange",()=>show(1));
 // ---------- v11: abas por dimensão ----------
 let newFr=null,mdD=today();
@@ -1564,7 +1588,7 @@ let COMS=[],TOK=null;const VTOK=RO?new URLSearchParams(location.search).get("v")
 if(!RO&&(/\.github\.io$/.test(location.hostname)||window.TESTE_NUVEM)){const e=new URLSearchParams(location.search).get("e");if(e){try{localStorage.setItem("saude2e",e)}catch(x){}history.replaceState(null,"",location.pathname+location.hash)}TOK=e;if(!e)try{TOK=localStorage.getItem("saude2e")}catch(x){}}
 async function rpc(f,b){const r=await fetch(`${SBU}/rest/v1/rpc/${f}`,{method:"POST",headers:{"Content-Type":"application/json",apikey:SBK},body:JSON.stringify(b)});const t=await r.text();if(!r.ok)throw new Error(t);return t?JSON.parse(t):null}
 // o link dos profissionais lê só esta parte: saúde, hobbies e relações; nada de trabalho, dinheiro ou estudos
-function espelho(){const o=Object.assign({},S,{acoes:S.acoes.filter(x=>["saude","vida"].includes(area(x))),riscos:S.riscos.filter(x=>!x.tb),decs:S.decs.filter(x=>!x.tb)});["cq","gu","ct","ctf","nv1","rn","prof"].forEach(k=>delete o[k]);return o}
+function espelho(){const o=Object.assign({},S,{acoes:S.acoes.filter(x=>["saude","vida"].includes(area(x))),riscos:S.riscos.filter(x=>!x.tb),decs:S.decs.filter(x=>!x.tb)});["cq","gu","ct","ctf","nv1","rn","prof","lst"].forEach(k=>delete o[k]);return o}
 async function nuvemLer(first){try{const d=await rpc("ler_vida",{p_token:TOK});COMS=d.coms||[];
   let sem=null;if(d.json&&first){const o=JSON.parse(d.json);if(o.semente){sem=o.semente;S.prof=Object.assign({},sem,S.prof)}}
   if(d.json&&!sem&&!d.json.startsWith('{"semente"')&&(first||(!saveT&&!saving&&!window.EST.busy()))){const o=JSON.parse(d.json);if(d.json!==full()){S=norm(o.geral);window.EST.put(o.estudos)}}
