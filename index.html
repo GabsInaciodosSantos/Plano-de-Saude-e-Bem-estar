@@ -570,6 +570,17 @@ body[data-t=hoje] .hero .hin{padding-block:12px 28px;display:flex;flex-wrap:wrap
 /* Coração na barra de baixo, só no celular (no computador, a flor do topo já leva) */
 nav a.hjm{display:none}@media(max-width:600px){nav#nav{grid-template-columns:repeat(6,minmax(0,1fr))}nav a.hjm{display:flex}#nav a{font-size:11px;letter-spacing:-.02em}#nav a.hjm svg{width:26px;height:26px;margin-block:-2px}}@media(max-width:374px){#nav a{font-size:10px}}
 @media(min-width:601px) and (max-width:767px){#nav a svg{display:none}#nav a{font-size:12.5px;padding-inline:4px;gap:4px}}@media(max-width:400px){.brand small{font-size:11px;padding-inline:7px}.brand{gap:7px}#sv{font-size:11px;letter-spacing:-.01em}.save{gap:5px}}
+/* novo objetivo */
+#obN{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line2);border-radius:14px;background:var(--soft)}#obN[hidden],#obNq[hidden]{display:none!important}#obNt{width:100%;resize:vertical;padding:10px 12px;box-sizing:border-box}#obN .row{margin:10px 0 0}#obNq{border:0;margin:10px 0 0;padding:0}#obNq legend{font-weight:600;margin-bottom:4px;padding:0}#obNl label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;color:var(--ink);margin:0;cursor:pointer}#obNl input{flex:none;width:20px;height:20px;min-height:0;margin:0}
+.pan.cic.fec>#obN:not([hidden]){display:block!important}#r2{counter-reset:o}#r2 span{counter-increment:o;padding-left:26px!important}#r2 span::before{content:counter(o)"."!important;background:none!important;width:auto!important;height:auto!important;top:3px!important;left:2px!important;border-radius:0!important;font-weight:600;color:var(--ca)}#r2 .obe2{display:none}
+@media(max-width:600px){.pan.cic.fec #obE{display:none}#r2 .obe2{display:inline-flex;margin-top:8px}}
+/* celular: mesma informação do site */
+#hsw{display:none}
+@media(max-width:700px){#hsw{display:inline-flex}.hgr.sm7{--hh:44px;grid-template-columns:38px repeat(7,108px);overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:6px}.hgr.sm7 .hd,.hgr.sm7 .hcol:not(.v){display:block}.hgr.sm7 .hrs,.hgr.sm7>.hd:first-child{position:sticky;left:0;z-index:3;background:var(--pan)}.hgr.sm7 .hbl{font-size:12.5px;padding:2px 5px}.hgr.sm7 .hbl.cu{font-size:12px}.hgr.sm7 .hbl small{font-size:11.5px}.hdc.sm7{display:none}}
+@media(max-width:600px){.gr .dt{display:block;grid-column:2/-1;margin-top:-2px;font-size:13px}#v-estudos .ms{display:block}}
+#obNl label{padding:5px 0;line-height:1.35}
+@media(max-width:600px){#obT{display:none!important}#c2 .ph0{gap:8px}#obA{white-space:nowrap;flex:none}.ct .hp,.ct th:nth-child(1),.ct td:nth-child(1),.ct th:nth-child(3),.ct td:nth-child(3){display:table-cell}.ct{min-width:680px}}
+@media(max-width:400px){#c2 .ph0 .ej{display:none}#c2 .ph0 .rb{font-size:16px}#c2 .ph0 #obA{padding-left:10px;padding-right:10px;font-size:13px}}body.ro #obA,body.ro #obN{display:none!important}
 /* convite para instalar */
 .ins{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:16px}.ins>div{flex:1 1 190px}.ins h2,.ins p{margin:0}.ins-e{font-size:30px;line-height:1}.ins .ins-a{flex-basis:100%}.ins2{margin:0 0 12px}.ins-a{margin:8px 0 0}[data-ins][hidden],.ins-a[hidden]{display:none}@media(max-width:600px){.ins .pri{flex:1 1 100%;justify-content:center;min-height:48px}}
 /* Dormir é bloco cheio, cor de noite; Descansar é dourado calmo */
@@ -621,7 +632,8 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
   <div class="pan cic" id="c1"><div class="hrow ph0"><h2><span>A) Como estou</span><i class="ej" aria-hidden="true">🔍</i></h2><span class="mut" id="radT"></span></div>
     <div class="rad" style="margin:0"><div><div class="radc" id="radc" role="img" aria-label="Radar"></div><div class="leg" style="justify-content:center"><span><i style="--c:var(--num)"></i>agora</span><span id="radLg"><i class="d" style="--c:var(--acc)"></i><span id="radCmpL">ponto de partida</span></span></div></div>
     <div><p class="fra" id="r1"></p><p class="mut" id="radX" style="margin:0 0 12px"></p><div class="row"><a class="btn pri" href="#revisao" id="radM">Dar notas</a><button type="button" data-edx="">Editar pontos</button><button type="button" id="radB">Usar como novo ponto de partida</button></div><div class="mc" id="radH"></div></div></div></div>
-  <div class="pan cic" id="c2"><div class="hrow ph0"><h2><button type="button" class="rb" data-cf="2" aria-expanded="true"><span>B) Aonde quero chegar</span><i class="ej" aria-hidden="true">🎯</i></button></h2><span class="obh"><span class="mut" id="obT"></span><button type="button" class="sm" id="obE">Editar</button></span></div><p class="rsm" id="r2"></p>
+  <div class="pan cic" id="c2"><div class="hrow ph0"><h2><button type="button" class="rb" data-cf="2" aria-expanded="true"><span>B) Aonde quero chegar</span><i class="ej" aria-hidden="true">🎯</i></button></h2><span class="obh"><span class="mut" id="obT"></span><button type="button" class="sm" id="obE" data-obe>Editar</button><button type="button" class="sm" id="obA">+ Objetivo</button></span></div>
+    <div id="obN" hidden><label for="obNt">Novo objetivo</label><textarea id="obNt" rows="2" maxlength="120" placeholder="Aonde você quer chegar?"></textarea><fieldset id="obNq"><legend>Você já tem 3 objetivos. Qual sai para este entrar?</legend><div id="obNl"></div></fieldset><div class="row"><button type="button" class="pri" id="obNs">Adicionar</button><button type="button" id="obNc">Cancelar</button></div></div><p class="rsm" id="r2"></p>
     <p class="mut" id="obX" style="margin:0 0 10px"></p><form id="obf"><ol class="obs"><li><textarea id="ob0" data-ob="0" rows="1" maxlength="120" aria-label="Objetivo 1" placeholder="Objetivo 1 (opcional)"></textarea><span class="oba"><button type="button" class="sm" data-oa="0">✓ Alcancei</button><button type="button" class="sm" data-ox="0">Tirar</button></span></li><li><textarea id="ob1" data-ob="1" rows="1" maxlength="120" aria-label="Objetivo 2" placeholder="Objetivo 2 (opcional)"></textarea><span class="oba"><button type="button" class="sm" data-oa="1">✓ Alcancei</button><button type="button" class="sm" data-ox="1">Tirar</button></span></li><li><textarea id="ob2" data-ob="2" rows="1" maxlength="120" aria-label="Objetivo 3" placeholder="Objetivo 3 (opcional)"></textarea><span class="oba"><button type="button" class="sm" data-oa="2">✓ Alcancei</button><button type="button" class="sm" data-ox="2">Tirar</button></span></li></ol><button class="sm pri" type="submit">Está bom por este mês</button></form></div>
   <div class="pan cic" id="c3"><div class="hrow ph0"><h2><span>C) Próximos passos</span><i class="ej" aria-hidden="true">🗺️</i></h2><button type="button" class="sm" id="pas" data-adda="Plano">+ Passo</button></div><div id="psl"></div></div>
   <div class="pan cic" id="c4"><div class="hrow ph0"><h2><span>D) Como estou indo</span><i class="ej" aria-hidden="true">📈</i></h2><span class="mut" id="evT"></span></div><div class="ev3" id="ev3"></div><div class="ev8" id="ev8" role="img"></div><p class="mut" id="evN" style="margin:10px 0 0;font-size:13px"></p></div>
@@ -644,7 +656,7 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
     <div class="pan"><div class="hrow"><h2>Minha semana</h2><span class="mut" id="semT"></span></div><div class="pss" id="pss"></div><p id="pssM" role="status"></p><details><summary>Ver dia a dia</summary><div class="sem" id="sem"></div></details></div>
     <div class="pan"><div class="hrow"><h2>Como estou</h2><span class="mut" id="radGT"></span></div><div class="radc" id="radG" role="img"></div><p class="mut" id="radGX" style="margin:8px 0 12px;text-align:center"></p><div style="text-align:center"><a class="btn" href="#revisao" id="rvG">Fazer a revisão do mês</a></div></div>
   </div>
-  <div class="pan mt" id="horP"><div class="hrow"><h2>Meus horários</h2><button type="button" class="sm" data-hn="">+ Bloco</button></div>
+  <div class="pan mt" id="horP"><div class="hrow"><h2>Meus horários</h2><span class="obh"><button type="button" class="sm" id="hsw" aria-pressed="false">Semana</button><button type="button" class="sm" data-hn="">+ Bloco</button></span></div>
     <div class="hdc" id="hdc" role="group" aria-label="Dia da semana"></div>
     <div class="hgr" id="hgr"></div>
     <div id="hsem"></div><p class="mut hle" id="hle"></p></div>
@@ -1143,7 +1155,7 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
   </div>
 </section>
 
-<footer class="foot">v22 · 24/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
+<footer class="foot">v23 · 24/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
 </div>
 </div></div>
 
@@ -1441,6 +1453,8 @@ const HOR0=[];
 const DS=["seg","ter","qua","qui","sex","sáb","dom"],DSL=["segunda","terça","quarta","quinta","sexta","sábado","domingo"],HAO=()=>[...HA,["dormir","Dormir","dor"],["descansar","Descansar","des"],["outro","Casa e outros","mut"]],hr0=()=>S.hor||HOR0,
  hmin=h=>{const[a,b]=String(h).split(":").map(Number);return a*60+(b||0)},hfm=m=>`${Math.floor(m/60)}h${m%60?String(m%60).padStart(2,"0"):""}`,mudaH=fn=>change(()=>{const l=JSON.parse(JSON.stringify(hr0()));S.hor=fn(l)||l}),wd=()=>(new Date().getDay()+6)%7;
 let hDia=null;
+// no celular: um dia por vez ou a semana inteira, deslizando para o lado
+$("hsw").onclick=()=>{const on=$("hgr").classList.toggle("sm7");$("hdc").classList.toggle("sm7",on);$("hsw").textContent=on?"Um dia":"Semana";$("hsw").setAttribute("aria-pressed",on);if(on)$("hgr").scrollLeft=Math.max(0,wd()*113-20)};
 // quem passa da meia-noite continua no dia seguinte
 const hPar=d=>hr0().flatMap(b=>{const i=hmin(b.i),f=hmin(b.f),o=[];if(f>i){if(b.d.includes(d))o.push([b,i,f])}else{if(b.d.includes(d))o.push([b,i,1440]);if(f&&b.d.includes((d+6)%7))o.push([b,0,f])}return o}).sort((x,y)=>x[1]-y[1]||y[2]-x[2]);
 // total de itens ao lado do título de cada lista
@@ -1808,9 +1822,10 @@ function drawCic(){const a=document.body.dataset.v;if(!OBJ[a]||RO)return;const c
  // 1 diagnóstico
  drawPl();drawRad();$("r1").textContent=c.f?`“${c.f}”`:"";$("radM").textContent=R.h.some(h=>h.m===m)?"Rever notas":a==="saude"||c.v?"Fazer a revisão do mês":"Dar notas";$("radB").hidden=!R.v.some(k=>k!=null);
  // 2 objetivos
+ if($("obN").dataset.a!==a)$("obN").hidden=true;
  const ob=c.ob||OBJ[a];[0,1,2].forEach(i=>{if(!foco("ob"+i))$("ob"+i).value=ob[i]||""});
  if(o2)[0,1,2].forEach(i=>altO($("ob"+i)));$("obT").textContent=feito2?"revisado em "+MESL(m):"até 3";$("obE").hidden=o2;$("obX").textContent=c.ob?"Continuam valendo? Ajuste o que mudou.":"Sugestões minhas para começar. Troque, apague ou confirme.";
- $("r2").innerHTML=o2?"":ob.filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("");
+ $("r2").innerHTML=o2?"":ob.filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")+'<button type="button" class="sm obe2" data-obe>Editar</button>';
  // 3 passos
  const TF=fila(a),lim=fimTri(),Q=TF.filter(x=>!x.dt||x.dt<=lim),F=Q.length?Q:TF.slice(0,1),gd=TF.length-F.length;$("pas").dataset.adda=PAS[a];
  $("psl").innerHTML=F.slice(0,3).map(x=>`<div class="nx">${x.b}<button type="button" class="nm" ${x.op}>${esc(x.t)}<small>${esc(x.q)}${x.l?' · <span class="late">prazo passou: remarcar?</span>':""}</small></button>${F.length>3?`<button type="button" class="sm" data-dep="${esc(x.id)}">Depois</button>`:"<span></span>"}</div>`).join("")+(F.length>3||gd?`<p class="mut" style="margin:10px 0 0;font-size:14px">${[F.length>3?`Mais ${F.length-3} na fila até ${fd(lim)}`:"",gd?`${gd} ${pl(gd,"guardado","guardados")} para depois`:""].filter(Boolean).join(" · ")}.</p>`:F.length?"":'<p class="mut" style="margin:0">Nenhum passo na fila. Que tal criar um?</p>');
@@ -1836,10 +1851,16 @@ document.querySelectorAll("form.dia").forEach(f=>{let h=0;const pinta=()=>f.quer
 $("obf").onsubmit=e=>{e.preventDefault();const a=document.body.dataset.v;document.activeElement?.blur();const v=[0,1,2].map(i=>$("ob"+i).value.trim());CF[a+2]=false;change(()=>{const c=cicW(a);c.ob=v;c.om=today().slice(0,7)});toast("Objetivos guardados",1)};
 $("obf").addEventListener("change",e=>{const a=document.body.dataset.v;if(e.target.dataset.ob!==undefined){const v=[0,1,2].map(i=>$("ob"+i).value.trim());change(()=>cicW(a).ob=v)}});
 
-document.addEventListener("click",e=>{const x=e.target.closest("[data-cf],[data-ir],[data-dep],#dmais,#obE,[data-oa],[data-ox],[data-dcon],.cic>.ph0");if(!x)return;const a=document.body.dataset.v,d=x.dataset;
+document.addEventListener("click",e=>{const x=e.target.closest("[data-cf],[data-ir],[data-dep],#dmais,[data-obe],#obA,#obNs,#obNc,[data-oa],[data-ox],[data-dcon],.cic>.ph0");if(!x)return;const a=document.body.dataset.v,d=x.dataset;
  if(d.dep){change(()=>{const c=cicW(a);c.dep=(c.dep||[]).filter(i=>i!==d.dep);c.dep.push(d.dep)});return}
  if(d.dcon){const i=$("c5").querySelector("input"),v=i.value.trim();if(!v){i.focus();toast("Escreva a conquista na linha e toque de novo");return}i.value="";change(()=>S.cq.push({id:uid("q"),d:today(),t:v}));confete(e.clientX||innerWidth/2,e.clientY||innerHeight/2);toast("Conquista guardada",1);return}
- if(x.id==="obE"){CF[a+2]=true;drawCic();$("ob0").focus();return}
+ if(x.id==="obA"){const L=(cicR(a).ob||OBJ[a]),cheio=[0,1,2].every(i=>L[i]);$("obN").dataset.a=a;$("obN").hidden=false;$("obNt").value="";$("obNq").hidden=!cheio;
+  $("obNl").innerHTML=cheio?L.map((t,i)=>`<label><input type="radio" name="obq" value="${i}"><span>${i+1}. ${esc(t)}</span></label>`).join(""):"";$("obNt").focus();return}
+ if(x.id==="obNc"){$("obN").hidden=true;$("obA").focus();return}
+ if(x.id==="obNs"){const v=$("obNt").value.trim(),L=[0,1,2].map(i=>(cicR(a).ob||OBJ[a])[i]||""),vz=L.findIndex(t=>!t),q=$("obNl").querySelector("input:checked"),i=vz>=0?vz:q?+q.value:-1;
+  if(!v){$("obNt").focus();toast("Escreva o objetivo primeiro");return}if(i<0){toast("Escolha qual objetivo sai");return}
+  L[i]=v;$("obN").hidden=true;change(()=>cicW(a).ob=L);toast(vz>=0?"Objetivo adicionado":"Objetivo trocado",1);return}
+ if(d.obe!==undefined){CF[a+2]=true;drawCic();$("ob0").focus();return}
  if(d.oa||d.ox){const i=+(d.oa||d.ox),v=$("ob"+i).value.trim();if(!v)return;const f=()=>{change(()=>{const c=cicW(a);c.ob=[0,1,2].map(j=>j===i?"":$("ob"+j).value.trim());if(d.oa){S.db=S.db||[];S.db.push({id:uid("b"),d:today(),hr:agora(),a,t:"🎯 Alcancei: "+v,h:0})}})};
   if(d.oa){f();confete(e.clientX||innerWidth/2,e.clientY||innerHeight/2);toast("Parabéns! Foi para o diário",1)}else twoStep(x,"Tirar mesmo?",()=>{f();toast("Objetivo tirado",1)});return}
  if(x.id==="dmais"){dN+=10;drawCic();return}
@@ -2075,7 +2096,7 @@ function plano(){chips();$("vg").classList.toggle("on",view==="g");$("vk").class
   out+=L.map(x=>{const left=(x.ini-lo)/sp*100,w=Math.max(2,Math.min(100-left,x.dias/sp*100)),now=n>=lo&&n<lo+sp?`<span class="now" style="left:${(n-lo)/sp*100}%"></span>`:"";return `<div class="gr">${sb(x)}<span class="nm" data-op="${x.id}" role="button" tabindex="0">${esc(x.t)}<small><span class="tag t-${esc(x.ty)}">${esc(x.ty)}</span> ${esc(x.p||"")}${x.opc?" · opcional":""}${late(x)?' · <span class="late">atrasado</span>':""}</small></span><div class="bw"><div class="bar" style="--c:${cv(x)}"><i class="${esc(x.s)} ${x.opc?"opc":""}" style="left:${left}%;width:${w}%"></i>${now}</div></div><span class="dt">${range(x.ini,x.dias)}</span><span class="hr">${hrsLog(x.id)?fmtH(hrsLog(x.id))+"/":""}${x.h} h</span></div>`}).join("")}
   $("gantt").innerHTML=out||'<p class="mut">Nada nesta fase.</p>'}
  else{const doing=S.itens.filter(x=>x.s==="Fazendo"),pm=doing.filter(x=>x.ty==="PM"||x.ty==="Portão").length,dd=doing.filter(x=>x.ty==="Dados"||x.ty==="IA").length,over=pm>1||dd>1;
-  $("wip").textContent=over?`Atenção: ${pm} de PM e ${dd} de dados/IA em andamento. Limite: 1 por frente.`:"Arraste os cartões ou use as setas. Limite: 1 em andamento por frente (PM e dados/IA).";
+  $("wip").textContent=over?`Atenção: ${pm} de PM e ${dd} de dados/IA em andamento. Limite: 1 por frente.`:"Use as setas ou, no computador, arraste os cartões. Limite: 1 em andamento por frente (PM e dados/IA).";
   $("kb").innerHTML=ST.map((c,ci)=>{const L=its.filter(x=>x.s===c).sort((a,b)=>a.ini-b.ini);return `<div class="col ${c==="Fazendo"&&over?"warn":""}" data-col="${c}"><h3><span>${c}</span><span class="mut">${L.length}</span></h3>${c==="Em espera"?'<p class="mut" style="font-size:12px;margin:0 4px 6px">Depende de terceiros (ex.: FGV aprovar o pagamento da prova)</p>':""}${L.map(x=>`<div class="card" draggable="true" data-id="${x.id}" style="--c:${cv(x)}"><p data-op="${x.id}">${esc(x.t)}</p><div class="ac"><span>${range(x.ini,x.dias)} · ${x.h} h${late(x)?' · <span class="late">atrasado</span>':soon(x)?' · <span class="soon">esta semana</span>':""}</span><span><button class="sm" data-mv="${x.id}" data-d="-1" ${ci===0?"disabled":""} aria-label="Voltar">◀</button> <button class="sm" data-mv="${x.id}" data-d="1" ${ci===ST.length-1?"disabled":""} aria-label="Avançar">▶</button></span></div></div>`).join("")||'<p class="mut" style="padding:4px">Vazio</p>'}</div>`}).join("");
   document.querySelectorAll(".card").forEach(c=>c.ondragstart=e=>e.dataTransfer.setData("text/plain",c.dataset.id));
   document.querySelectorAll(".col").forEach(c=>{c.ondragover=e=>e.preventDefault();c.ondrop=e=>{e.preventDefault();setS(e.dataTransfer.getData("text/plain"),c.dataset.col)}})}}
