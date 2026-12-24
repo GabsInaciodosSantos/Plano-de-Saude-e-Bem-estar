@@ -567,6 +567,8 @@ body[data-t=hoje] .hero .hin{padding-block:12px 28px;display:flex;flex-wrap:wrap
 .hrs{position:relative;height:calc(var(--n)*var(--hh))}.hrs span{position:absolute;right:4px;transform:translateY(-50%);color:var(--mut);font-variant-numeric:tabular-nums}.hrs span:first-child{transform:none}
 .hcol{position:relative;height:calc(var(--n)*var(--hh));border-radius:10px;border:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--hh) - 1px),var(--line) calc(var(--hh) - 1px) var(--hh));cursor:copy;overflow:hidden}.hcol.t{background-color:color-mix(in srgb,var(--ca) 9%,transparent)}
 .hbl{position:absolute;display:block;min-height:0;padding:2px 6px;border:0;border-left:4px solid var(--c);border-radius:7px;background:color-mix(in srgb,var(--c) 20%,var(--pan));color:var(--ink);font:600 13px/1.2 "Instrument Sans",system-ui,sans-serif;text-align:left;overflow:hidden;overflow-wrap:break-word;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:1px}
+/* Dormir é bloco cheio, cor de noite; Descansar é dourado calmo */
+:root{--dor:light-dark(#3d4680,#4d5899);--des:light-dark(#b58a00,#f0cf65)}.hbl.dor{background:var(--c);color:#fff}.hbl.dor:hover{background:color-mix(in srgb,var(--c) 85%,#000)}.hbl.des{background:color-mix(in srgb,var(--c) 28%,var(--pan))}
 .hbl:hover{background:color-mix(in srgb,var(--c) 32%,var(--pan))}.hbl.cu{white-space:nowrap;justify-content:center;padding-block:0;font-size:12px}.hbl small{font-weight:400;font-size:12px}.hbl.cu span{overflow:hidden;text-overflow:ellipsis}.hbl.de{z-index:1;box-shadow:0 0 0 2px var(--pan)}
 .hag{position:absolute;left:0;right:0;height:2px;background:var(--acc);pointer-events:none;z-index:2}
 .hdc{display:none;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:10px}.hdc button{padding:0;display:grid;place-items:center;text-align:center;min-height:44px;font-size:14px}.hdc button[aria-pressed=true]{background:var(--ca);color:var(--pri-ink);border-color:var(--ca)}.hdc .t:not([aria-pressed=true]){border-color:var(--ca);border-width:2px}
@@ -701,7 +703,7 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
 <section class="ev" id="e-v-gestao">
   <div class="pan">
     <h2>Sprint de 14 dias</h2>
-    <div class="cyc"><div><b>Planejar</b>Dia 1, 15 min: 1 item de PM e 1 de dados/IA.</div><div><b>Executar</b>3 noites curtas + fim de semana. Registre no Diário.</div><div><b>Revisar</b>Dia 14: o que ficou pronto?</div><div><b>Retrospectiva</b>Dia 14: bom, melhorar, ação.</div></div>
+    <div class="cyc"><div><b>Planejar</b>Dia 1, 15 min: 1 item de PM e 1 de dados/IA.</div><div><b>Executar</b>Só no fim de semana, sem estudo à noite. Registre no Diário.</div><div><b>Revisar</b>Dia 14: o que ficou pronto?</div><div><b>Retrospectiva</b>Dia 14: bom, melhorar, ação.</div></div>
     <div class="g2">
       <div class="form">
         <div><label for="e-sn">Sprint nº</label><input id="e-sn" type="number" min="1"></div>
@@ -1134,7 +1136,7 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
   </div>
 </section>
 
-<footer class="foot">v16 · 24/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
+<footer class="foot">v17 · 24/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
 </div>
 </div></div>
 
@@ -1429,7 +1431,7 @@ addEventListener("scroll",g,{passive:true});addEventListener("resize",g);new Res
 let REVA="hoje",RVQ=0;
 // tabela de horários: S.hor = blocos {id,t,a,d:[0=seg..6=dom],i,f,n}; sem dia = ainda por encaixar
 const HOR0=[];
-const DS=["seg","ter","qua","qui","sex","sáb","dom"],DSL=["segunda","terça","quarta","quinta","sexta","sábado","domingo"],HAO=()=>[...HA,["outro","Casa e outros","mut"]],hr0=()=>S.hor||HOR0,
+const DS=["seg","ter","qua","qui","sex","sáb","dom"],DSL=["segunda","terça","quarta","quinta","sexta","sábado","domingo"],HAO=()=>[...HA,["dormir","Dormir","dor"],["descansar","Descansar","des"],["outro","Casa e outros","mut"]],hr0=()=>S.hor||HOR0,
  hmin=h=>{const[a,b]=String(h).split(":").map(Number);return a*60+(b||0)},hfm=m=>`${Math.floor(m/60)}h${m%60?String(m%60).padStart(2,"0"):""}`,mudaH=fn=>change(()=>{const l=JSON.parse(JSON.stringify(hr0()));S.hor=fn(l)||l}),wd=()=>(new Date().getDay()+6)%7;
 let hDia=null;
 // quem passa da meia-noite continua no dia seguinte
@@ -1446,7 +1448,7 @@ function drawHor(){if(!$("hgr"))return;const L=hr0(),dia=L.filter(b=>b.d.length)
   // blocos no mesmo horário dividem a largura; o curto dentro de um longo fica por cima dele
   let G=[],fim=-1;const out=[];const fecha=()=>{const n=Math.max(0,...G.map(x=>x[3]))+1;G.forEach(x=>out.push([...x,n]));G=[]};
   const de=[];P.forEach(p=>{if(P.some(q=>q!==p&&q[1]<p[1]&&q[2]>=p[2]&&q[2]-q[1]>=2*(p[2]-p[1]))){de.push([...p,.18,1]);return}if(p[1]>=fim){fecha();fim=-1}let c=0;while(G.some(g=>g[3]===c&&g[2]>p[1]))c++;G.push([...p,c]);fim=Math.max(fim,p[2])});fecha();out.push(...de);
-  return`<div class="hcol ${d===t?"t":""} ${d===v?"v":""}" data-hc="${d}" data-h0="${h0}">${out.map(([b,i,f,c,n])=>`<button type="button" class="hbl ${f-i<50?"cu":""} ${c===.18?"de":""}" data-er="hor:${esc(b.id)}" style="--c:${cor(b.a)};top:${y(i)};height:calc(${(f-i)/60}*var(--hh) - 2px);left:${100*c/n}%;width:${c===.18?82:100/n}%" title="${esc(b.t)}, ${hfm(hmin(b.i))} às ${hfm(hmin(b.f))}${b.n?" · "+esc(b.n):""}" aria-label="${DSL[d]}: ${esc(b.t)}, ${hfm(hmin(b.i))} às ${hfm(hmin(b.f))}. Editar"><span>${esc(b.t)}</span>${f-i<50?"":`<small>${hfm(hmin(b.i))} às ${hfm(hmin(b.f))}</small>`}</button>`).join("")}${d===t&&ag>=h0*60&&ag<h1*60?`<i class="hag" style="top:${y(ag)}"></i>`:""}</div>`}).join("");
+  return`<div class="hcol ${d===t?"t":""} ${d===v?"v":""}" data-hc="${d}" data-h0="${h0}">${out.map(([b,i,f,c,n])=>`<button type="button" class="hbl ${b.a==="dormir"?"dor":b.a==="descansar"?"des":""} ${f-i<50?"cu":""} ${c===.18?"de":""}" data-er="hor:${esc(b.id)}" style="--c:${cor(b.a)};top:${y(i)};height:calc(${(f-i)/60}*var(--hh) - 2px);left:${100*c/n}%;width:${c===.18?82:100/n}%" title="${esc(b.t)}, ${hfm(hmin(b.i))} às ${hfm(hmin(b.f))}${b.n?" · "+esc(b.n):""}" aria-label="${DSL[d]}: ${esc(b.t)}, ${hfm(hmin(b.i))} às ${hfm(hmin(b.f))}. Editar"><span>${esc(b.t)}</span>${f-i<50?"":`<small>${hfm(hmin(b.i))} às ${hfm(hmin(b.f))}</small>`}</button>`).join("")}${d===t&&ag>=h0*60&&ag<h1*60?`<i class="hag" style="top:${y(ag)}"></i>`:""}</div>`}).join("");
  const sem=L.filter(b=>!b.d.length);$("hsem").innerHTML=sem.length?`<div class="hsm"><strong>Falta encaixar:</strong>${sem.map(b=>`<button type="button" class="sm" data-er="hor:${esc(b.id)}" style="--c:${cor(b.a)}" title="${esc(b.n||"")}">${esc(b.t)}</button>`).join("")}</div>`:"";
  const tot=a=>L.filter(b=>b.a===a).reduce((s,b)=>s+b.d.length*((hmin(b.f)-hmin(b.i)+1440)%1440||1440)/60,0);
  $("hle").innerHTML=dia.length?HAO().map(([a,n])=>[a,n,tot(a)]).filter(x=>x[2]).map(([a,n,h])=>`<span style="--c:${cor(a)}"><i></i>${n} ${n1(h)} h</span>`).join("")+"<span>Toque num bloco para editar ou num espaço vazio para criar.</span>":"Toque num espaço vazio da tabela para criar o primeiro bloco."}
@@ -1937,7 +1939,7 @@ const I=(f,ty,k,t,ini,dias,h,o)=>Object.assign({f,ty,k,t,ini,dias,h,c:0,cert:0,o
 const BASE=[
  I("F0","PM","curso","PMI Kickoff",0,3,1,{p:"PMI",l:"https://www.pmi.org/kickoff",em:"Curso gratuito de 45 minutos do PMI, a instituição que emite o CAPM e o PMP\nO que é um projeto e o que faz um gerente de projetos\nKit de modelos para começar um projeto",n:"Não dá certificado. Serve de porta de entrada para o vocabulário do PMI."}),
  I("F0","Dados","curso","Databricks Fundamentals (badge oficial)",2,12,3,{p:"Databricks",cert:1,l:"https://www.databricks.com/certification",em:"Curso e avaliação gratuitos, no próprio ritmo\nPlataforma de dados da Databricks e arquitetura lakehouse\nBadge oficial verificável para o LinkedIn",n:"Badges da Databricks são gratuitos e sem fiscal; as certificações completas custam US$ 200. A Databricks está entre as certificações de dados mais citadas pelo mercado em 2026."}),
- I("F0","PM","gestao","Montar o sistema: GitHub 'estudos' + este painel",4,5,1,{p:"GitHub",l:"https://docs.github.com/pt/issues/planning-and-tracking-with-projects",em:"Criar repositório público 'estudos' com README\nUma pasta por fase\nDefinir rotina: 3 noites + fim de semana"}),
+ I("F0","PM","gestao","Montar o sistema: GitHub 'estudos' + este painel",4,5,1,{p:"GitHub",l:"https://docs.github.com/pt/issues/planning-and-tracking-with-projects",em:"Criar repositório público 'estudos' com README\nUma pasta por fase\nDefinir rotina: só no fim de semana"}),
  I("F0","Projeto","projeto","Termo de abertura do Cidade em Dados (1 página)",7,7,2,{p:"Cidade em Dados",l:"https://cidadeemdados.com.br",em:"Objetivo e justificativa\nEscopo e fora do escopo\nPartes interessadas\n5 riscos principais\nMarcos de 2027"}),
  I("F1","Dados","curso","CS50x (Harvard), parte 1: C, algoritmos e memória",14,76,50,{opc:1,g:"cs50",p:"Harvard",l:"https://cs50.harvard.edu/x/",em:"Semana 0: Scratch\nSemana 1: C\nSemana 2: arrays\nSemana 3: algoritmos\nSemana 4: memória\nSemana 5: estruturas de dados",n:"O curso introdutório de computação mais conhecido do mundo. Fins de semana, ~4h. Versão em português: cs50.ly/pt."}),
  I("F1","PM","curso","Enap (EV.G): Gerenciamento de Projetos na Prática",14,60,40,{p:"Escola Virtual de Governo (Enap)",cert:1,l:"https://www.escolavirtual.gov.br/curso/680",em:"Fundamentos de gerenciamento de projetos\nIniciação\nPlanejamento\nExecução\nMonitoramento e controle\nEncerramento\nMetodologias ágeis",n:"Gratuito, 40h, certificado da Enap (escola de governo federal, conhecida no setor público). Cobre as 23h exigidas pelo CAPM: guarde o PDF. Dados conferidos em site agregador; confirme na página ao se inscrever."}),
