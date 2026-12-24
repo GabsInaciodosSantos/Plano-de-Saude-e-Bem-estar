@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Painel pessoal com cinco áreas: Trabalho, Estudos, Saúde, Hobbies e Relações. A pessoa vê o próximo passo de cada área, registra em um toque o que fez e acompanha a semana, os cursos, as consultas, a reserva e os marcos do ano. Visual colorido e descontraído, com uma cor para cada aba numerada.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><meta name="apple-mobile-web-app-title" content="Painel de Vida"><meta name="mobile-web-app-capable" content="yes">
-<script>if(!("standalone" in navigator)){const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.append(l)}</script>
+<script>if(!("standalone" in navigator)){const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.append(l)}addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.BIP=e;dispatchEvent(new Event("vida-instalavel"))})</script>
 <meta name="theme-color" content="#ffc83d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
@@ -567,6 +567,8 @@ body[data-t=hoje] .hero .hin{padding-block:12px 28px;display:flex;flex-wrap:wrap
 .hrs{position:relative;height:calc(var(--n)*var(--hh))}.hrs span{position:absolute;right:4px;transform:translateY(-50%);color:var(--mut);font-variant-numeric:tabular-nums}.hrs span:first-child{transform:none}
 .hcol{position:relative;height:calc(var(--n)*var(--hh));border-radius:10px;border:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--hh) - 1px),var(--line) calc(var(--hh) - 1px) var(--hh));cursor:copy;overflow:hidden}.hcol.t{background-color:color-mix(in srgb,var(--ca) 9%,transparent)}
 .hbl{position:absolute;display:block;min-height:0;padding:2px 6px;border:0;border-left:4px solid var(--c);border-radius:7px;background:color-mix(in srgb,var(--c) 20%,var(--pan));color:var(--ink);font:600 13px/1.2 "Instrument Sans",system-ui,sans-serif;text-align:left;overflow:hidden;overflow-wrap:break-word;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:1px}
+/* convite para instalar */
+.ins{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:16px}.ins>div{flex:1 1 190px}.ins h2,.ins p{margin:0}.ins-e{font-size:30px;line-height:1}.ins .ins-a{flex-basis:100%}.ins2{margin:0 0 12px}.ins-a{margin:8px 0 0}[data-ins][hidden],.ins-a[hidden]{display:none}@media(max-width:600px){.ins .pri{flex:1 1 100%;justify-content:center;min-height:48px}}
 /* Dormir é bloco cheio, cor de noite; Descansar é dourado calmo */
 :root{--dor:light-dark(#3d4680,#4d5899);--des:light-dark(#b58a00,#f0cf65)}.hbl.dor{background:var(--c);color:#fff}.hbl.dor:hover{background:color-mix(in srgb,var(--c) 85%,#000)}.hbl.des{background:color-mix(in srgb,var(--c) 28%,var(--pan))}
 .hbl:hover{background:color-mix(in srgb,var(--c) 32%,var(--pan))}.hbl.cu{white-space:nowrap;justify-content:center;padding-block:0;font-size:12px}.hbl small{font-weight:400;font-size:12px}.hbl.cu span{overflow:hidden;text-overflow:ellipsis}.hbl.de{z-index:1;box-shadow:0 0 0 2px var(--pan)}
@@ -630,6 +632,7 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
   <div class="row rvs"><button type="button" class="pri" id="rvS">Salvar a revisão</button><span class="mut" id="rvN" aria-live="polite"></span></div>
 </section>
 <section class="view" id="v-hoje">
+  <div class="pan ins" data-ins hidden><span class="ins-e" aria-hidden="true">📲</span><div><h2>Leve o painel no celular</h2><p class="mut">Vira um app na tela inicial, já com os seus dados.</p></div><button type="button" class="pri" data-inst>Instalar app</button><p class="ins-a" role="status" hidden></p></div>
   <div class="pan" style="margin-bottom:16px"><h2>Diário de bordo</h2><form class="dia" data-dia="hoje"><div class="hum" role="group" aria-label="Humor (opcional)"><button type="button" data-hu="1" aria-pressed="false" aria-label="Muito mal" title="Muito mal">😞</button><button type="button" data-hu="2" aria-pressed="false" aria-label="Mal" title="Mal">😕</button><button type="button" data-hu="3" aria-pressed="false" aria-label="Mais ou menos" title="Mais ou menos">😐</button><button type="button" data-hu="4" aria-pressed="false" aria-label="Bem" title="Bem">🙂</button><button type="button" data-hu="5" aria-pressed="false" aria-label="Muito bem" title="Muito bem">😄</button></div><select class="dia-a" aria-label="Área"><option value="trabalho">Trabalho</option><option value="estudos">Estudos</option><option value="saude">Saúde</option><option value="hobbies">Hobbies</option><option value="relacoes">Relações</option></select><input maxlength="240" aria-label="O que aconteceu, em uma linha" placeholder="Uma linha já basta" required><button class="pri" type="submit">Anotar</button></form>
     <div class="qk" id="qk"><button type="button" data-q="est" style="--c:var(--men)">Estudei 45 min</button><button type="button" data-q="cam" style="--c:var(--mov)">Caminhei 30 min</button><button type="button" data-q="rel" style="--c:var(--rel)">Falei com alguém</button><button type="button" data-q="laz" style="--c:var(--laz)">Curti um hobby</button><button type="button" data-q="cq" style="--c:var(--tra)" aria-expanded="false">Avancei no trabalho</button></div>
     <form class="cqf" id="cqq" hidden><input id="cqqt" maxlength="160" aria-label="O que avancei no trabalho" placeholder="O que você entregou ou resolveu?"><button class="pri" type="submit">Registrar</button></form>
@@ -1104,7 +1107,8 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
   <div class="g2 mt">
     <div class="pan">
       <h2>Pôr na tela do celular</h2>
-      <ul class="rules"><li><b>Android (Chrome):</b> abra pelo link de edição, menu ⋮, "Adicionar à tela inicial".</li><li><b>iPhone (Safari):</b> abra pelo link de edição, Compartilhar, "Adicionar à Tela de Início".</li></ul>
+      <div class="ins2" data-ins hidden><button type="button" class="pri" data-inst>Instalar app</button><p class="ins-a" role="status" hidden></p></div>
+      <ul class="rules"><li><b>Android (Chrome):</b> abra pelo link de edição e toque em Instalar app. Se não aparecer, menu ⋮, "Adicionar à tela inicial".</li><li><b>iPhone (Safari):</b> abra pelo link de edição, Compartilhar, "Adicionar à Tela de Início".</li></ul>
     </div>
     <div class="pan">
       <h2>Regras da saúde</h2>
@@ -1136,7 +1140,7 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
   </div>
 </section>
 
-<footer class="foot">v18 · 24/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
+<footer class="foot">v19 · 24/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
 </div>
 </div></div>
 
@@ -1894,6 +1898,17 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-q],[data-e
 $("gud").value=$("cqd").value=today();
 // página aberta de um dia para o outro: as datas dos formulários acompanham
 let dia=today();document.addEventListener("visibilitychange",()=>{const n=today();if(document.hidden||n===dia)return;document.querySelectorAll("form input[type=date]").forEach(i=>{if(i.value===dia)i.value=n});if(mdD===dia)mdD=n;dia=n;render()});
+// ---------- instalar como app (só na página do GitHub; o app abre com o código guardado neste navegador) ----------
+{const noSite=/\.github\.io$/.test(location.hostname)||window.TESTE_NUVEM,app=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,feito=v=>{try{if(v===undefined)return localStorage.getItem("vida1-app")==="1";v?localStorage.setItem("vida1-app","1"):localStorage.removeItem("vida1-app")}catch(e){}},
+ ve=()=>{const on=noSite&&!RO&&!app()&&!feito();document.querySelectorAll("[data-ins]").forEach(x=>x.hidden=!on||(x.classList.contains("ins")&&!matchMedia("(pointer:coarse)").matches))},
+ diz=t=>document.querySelectorAll(".ins-a").forEach(x=>{x.textContent=t;x.hidden=!t});
+ // o navegador só oferece a instalação quando o app ainda não está instalado
+ addEventListener("vida-instalavel",()=>{feito(false);ve()});addEventListener("appinstalled",()=>{window.BIP=null;feito(true);ve();toast("Pronto! O painel está na sua tela inicial")});
+ document.addEventListener("click",async e=>{if(!e.target.closest("[data-inst]"))return;
+  if(!TOK){diz("Abra primeiro o painel pelo seu link de edição neste celular. Assim o app já abre com os seus dados.");return}
+  const p=window.BIP;if(p){window.BIP=null;p.prompt();const c=await p.userChoice;if(c.outcome!=="accepted")diz("Sem problema. Para instalar depois, recarregue a página e toque de novo.");return}
+  diz(/iPhone|iPad/.test(navigator.userAgent)?"No Safari, toque em Compartilhar e em Adicionar à Tela de Início.":"No Chrome, toque no menu ⋮ e em Instalar app ou Adicionar à tela inicial.")});
+ ve();if(noSite&&!RO&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}
 // ---------- nuvem (só na página do GitHub, com o link de edição) ----------
 const SBU="https://hbsknidtfeeaplroybku.supabase.co",SBK="sb_publishable_NJeeJbOgV688CrrgBq0CmQ_hOpo5lWE";
 let COMS=[],TOK=null;const VTOK=RO?new URLSearchParams(location.search).get("v"):null;document.body.classList.toggle("ro",RO);
