@@ -383,6 +383,8 @@ body.ro form:not(#comf),body.ro #addA,body.ro [data-adda],body.ro #undo,body.ro 
 .nx .nm small{display:block;color:var(--mut);font-size:13px;font-weight:400;margin-top:2px}
 #v-relacoes.on{margin-top:0}#v-lazer.on{margin-top:16px}
 @media(max-width:600px){#cqf,#guf{grid-template-columns:minmax(0,1fr) auto!important}#cqt{grid-column:1/-1}#guf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}#guf button{grid-column:1/-1;justify-content:center}#v-trabalho .gr2{grid-template-columns:minmax(0,1fr)}}
+/* v3: atividades para experimentar */
+.expg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 24px}.expg>div{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.expg label{margin:0;font-size:15px;color:var(--ink);font-weight:600}.expg small{display:block;color:var(--mut);font-size:13px;font-weight:400;line-height:1.35}
 /* v2: relatório mensal */
 .rl0{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px}.rl0 .full{grid-column:1/-1}
 .rel{max-width:760px;margin:16px auto 0}
@@ -739,7 +741,8 @@ body.ro nav,body.ro .save,body.ro .subn,body.ro .soeu,body.ro .hero .obj{display
     </div>
     <div class="pan"><div class="hrow"><h2>Ações</h2><button class="sm" data-adda="Exercício">+ Ação</button></div><div data-acts="Exercício"></div></div>
   </div>
-  <div class="pan mt"><h2>Atividades</h2><div class="scroll"><table class="cards q3"><thead><tr><th>Data</th><th>Tipo</th><th class="num">Min</th><th>Esforço</th><th>Nota</th><th></th></tr></thead><tbody id="att2"></tbody></table></div></div>
+  <div class="pan mt"><h2>Atividades para experimentar</h2><p class="mut" style="margin:0 0 10px">Escolha pelo prazer, uma de cada vez. Antes das que têm impacto, contato ou força, passe pela avaliação médica e pelo educador físico.</p><div class="expg" id="expl"></div></div>
+  <div class="pan mt"><h2>Registros</h2><div class="scroll"><table class="cards q3"><thead><tr><th>Data</th><th>Tipo</th><th class="num">Min</th><th>Esforço</th><th>Nota</th><th></th></tr></thead><tbody id="att2"></tbody></table></div></div>
 </section>
 
 <section class="view" id="v-mente">
@@ -906,7 +909,7 @@ body.ro nav,body.ro .save,body.ro .subn,body.ro .soeu,body.ro .hero .obj{display
   </div>
 </section>
 
-<footer class="foot">v2 · 24/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
+<footer class="foot">v3 · 24/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
 </div>
 
 <dialog class="box" id="modal" aria-labelledby="mt">
@@ -937,7 +940,9 @@ const CST={"A marcar":"acc","Marcada":"med","Contínua":"mov","Feita":"mov","Se 
 const RAD=[["Sono",3,"Horas, horário regular e acordar descansado.","sono","ACLM · AASM","sono"],["Alimentação",3,"Acordos com a nutri e relação com a comida, não peso.","alimentacao","ACLM · conduzido pela nutri","ali"],["Exercício físico",1,"Minutos ativos e força, rumo a 150 min por semana.","exercicio","ACLM · OMS 2020","mov"],["Saúde mental",2,"Humor, estresse e terapia; a nota pode vir do WHO-5.","mente","ACLM · WHO-5","men"],["Relacionamentos",2,"Contato com amigos e família.","relacoes","ACLM · Holt-Lunstad 2010","rel"],["Hobbies e lazer",2,"Tempo para o que me dá prazer.","lazer","WHO-5 · OMS artes e saúde","laz"],["Cuidados médicos",2,"Consultas, exames, genética e dor nas costas.","cuidados","ACSM · prevenção","med"]];
 const COMB=[{k:"plano",t:"Refeições conforme o plano alimentar"},{k:"diario",t:"Registrar as refeições (diário em Alimentação)"},{k:"lanche",t:"Lanche da tarde (levar na marmita)"},{k:"janta",t:"Jantar, nem que seja pão com ovo"},{k:"atencao",t:"Uma refeição com atenção, sem celular"},{k:"agua",t:"Meta de água do app"},{k:"gentil",t:"Rebater um pensamento autodepreciativo"}];
 const GAT=[["Chegar cansado do trabalho","Lanche da tarde já na marmita e uma janta simples pronta no congelador (ex.: escondidinho do fim de semana)."],["Sentir-se ou estar sozinho em casa","Sair para um café, biblioteca ou parque; mandar mensagem ou ligar para alguém."],["Receber más notícias","Pausa de 10 min: respirar, caminhar, anotar o que sentiu. Levar ao psicólogo."],["Estar entediado","Lista de coisas boas à mão: música, canto, piano, leitura, xadrez, cozinhar algo novo."],["Problemas familiares","Escrever o que sentiu e conversar com o psicólogo antes de decidir algo."],["Culpa por não comer como planejou","Sem pular refeição nem jejuar: a próxima refeição é normal. Contar à nutri."]];
-const TIPOS=["Caminhada casa–trabalho","Caminhada ou corrida no parque","Natação","Força (academia)","Vôlei","Luta / artes marciais","Alongamento / coluna","Outro"];
+const TIPOS=["Caminhada casa–trabalho","Caminhada ou corrida no parque","Natação","Luta / artes marciais","Bicicleta","Patins","Dança","Yoga","Pilates","Calistenia","Força (academia)","Vôlei","Alongamento / coluna","Outro"];
+const EXPS=["Quero testar","Testei","Gostei","Não é para mim"];
+const EXPL=[["cam","Caminhada ao ar livre","baixo impacto"],["cor","Corrida ao ar livre","mais impacto"],["nat","Natação","baixo impacto"],["lut","Artes marciais","contato e impacto","Judô, jiu-jitsu, kung fu/wushu, muay thai"],["bik","Bicicleta","baixo impacto"],["pat","Patins","risco de queda"],["dan","Dança","impacto varia"],["yog","Yoga","baixo impacto"],["pil","Pilates","baixo impacto"],["cal","Calistenia","força"],["mus","Musculação","força"]];
 const A=(id,t,fr,fa,pz,n)=>({id,t,fr,fa,pz,s:"A fazer",n:n||""});
 const BASE=[
  A("a1","Perguntar ao RH se o convênio Amil continua caso o contrato não seja renovado","Cuidados médicos","F0","2026-12-28","Se acabar com o contrato, marcar as consultas até 31/12."),
@@ -955,7 +960,7 @@ const BASE=[
  A("a10","Fazer óculos novos com a receita","Cuidados médicos","F1","2027-02-28","Orçamento em 2 ou 3 óticas."),
  A("b1","Ir a pé ao trabalho 3 a 4 dias por semana","Exercício","F2","2027-06-30","Ida e volta = 60 min/dia. Só isso já passa de 150 min/semana."),
  A("b2","Avaliação física com educador físico","Exercício","F1","2027-03-15","Academia, Sesc ou centro esportivo público. Comparar preço."),
- A("b3","Fazer aula experimental: natação, vôlei ou luta","Exercício","F2","2027-05-31","Escolher pelo prazer, não pela queima de calorias."),
+ A("b3","Fazer aula experimental de 1 ou 2 atividades da lista","Exercício","F2","2027-05-31","Escolher pelo prazer, não pela queima de calorias."),
  A("b4","Ter sempre 2 jantas simples no congelador (escondidinho, patê de frango)","Alimentação","F2","2027-04-30","Para os dias de cansaço. Também ajuda a mapear gastos com comida."),
  A("b5","Exercícios ou fisioterapia para a coluna, se o médico indicar","Cuidados médicos","F2","2027-06-30"),
  A("b6","Horário fixo para deitar nos dias úteis","Sono","F1","2027-03-31"),
@@ -1097,7 +1102,7 @@ function render(){
  const sel=(id,k,arr,v)=>`<select data-rk="${esc(id)}" data-k="${k}" aria-label="${{p:"Probabilidade",i:"Impacto",s:"Status"}[k]}">${arr.map(o=>`<option ${o===v?"selected":""}>${o}</option>`).join("")}</select>`;
  $("rk").innerHTML=S.riscos.map(r=>`<tr><td class="c1" style="padding-right:0"><b style="font-weight:600">${esc(r.t)}</b><small class="mut" style="display:block">${esc(r.r)}</small></td><td data-th="Prob.">${sel(r.id,"p",PR,r.p)}</td><td data-th="Impacto">${sel(r.id,"i",IM,r.i)}</td><td data-th="Status">${sel(r.id,"s",RS,r.s)}</td></tr>`).join("");
  $("decs").innerHTML=S.decs.map(d=>`<div class="dec"><span class="mut">${fdl(d.d)}</span><span><b style="font-weight:600">${esc(d.t)}</b><small>${esc(d.w)}</small></span><button class="x" data-ddc="${esc(d.id)}" aria-label="Excluir decisão">×</button></div>`).join("");
- $("spz").checked=!!S.pz;drawComb();drawRad();drawExtra();drawRel();drawProf();
+ $("spz").checked=!!S.pz;drawComb();drawRad();drawExtra();drawRel();drawProf();drawExpl();
  {const d30=pd(today());d30.setDate(d30.getDate()-29);const a30=iso(d30),c30=g=>S.gt.filter(x=>x.g===g&&x.d>=a30).length;
   $("gat").innerHTML=GAT.map(([a,b])=>`<div class="gat"><b>${a}${c30(a)?`<span class="gn">${c30(a)}x</span>`:""}</b><span>${b}</span></div>`).join("");
   const last=[...S.gt].sort((x,y)=>(x.d+x.h)<(y.d+y.h)?1:-1).slice(0,5);
@@ -1229,6 +1234,8 @@ $("mdel").onclick=()=>{change(()=>S.acoes=S.acoes.filter(y=>y.id!==editId));clos
 
 // área: [telas da área], cada tela = [hash, rótulo, título, descrição, seções visíveis]
 const PROF=[["psi","Psicoterapia",""],["nut","Nutricionista","Júlia Bogater"],["edu","Educador físico ou personal",""],["oft","Oftalmologista",""],["cli","Clínico geral ou médico da família",""],["den","Dentista",""]];
+function drawExpl(){$("expl").innerHTML=EXPL.map(([k,t,i,d])=>`<div><label for="xp-${k}">${t}<small>${d?d+" · ":""}${i}</small></label><select id="xp-${k}" data-xp="${k}">${["–",...EXPS].map(o=>`<option ${((S.expl||{})[k]||"–")===o?"selected":""}>${o}</option>`).join("")}</select></div>`).join("")}
+document.addEventListener("change",e=>{const k=e.target.dataset?.xp;if(k){change(()=>S.expl=Object.assign({},S.expl,{[k]:e.target.value==="–"?"":e.target.value}));$("xp-"+k).focus()}});
 function drawProf(){if($("prof").contains(document.activeElement))return;$("prof").innerHTML=PROF.map(([k,t,d])=>`<div><label for="pf-${k}">${t}</label><input id="pf-${k}" data-pf="${k}" maxlength="80" placeholder="A definir" value="${esc((S.prof||{})[k]??d)}"></div>`).join("")}
 document.addEventListener("change",e=>{const k=e.target.dataset?.pf;if(k)change(()=>S.prof=Object.assign({},S.prof,{[k]:e.target.value.trim()}))});
 const AREAS={
@@ -1311,7 +1318,7 @@ function relat(m,q){const A=mDados(m),B=mDados(mAnt(m)),P=[],f=(v,u)=>v===null?"
  sec("Como estive",c1);
  if(on("nutri"))sec("Alimentação",[["Dias com refeições registradas",A.rfd+" de "+A.n,B.rfd?B.rfd+" de "+B.n:"—"],["Refeições registradas",A.rfn,B.rfn||"—"]]),sec("Acordos com a nutri, dias em que deu certo",COMB.map(c=>[c.t,A.temC?A.comb(c.k)+" de "+A.n:"—",B.temC?B.comb(c.k)+" de "+B.n:"—"]));
  if(on("nutri","psi"))sec("Gatilhos de fome emocional",[["Momentos registrados",A.gt.length,B.gt.length||"—"]],cnt(A.gt,"g").map(([g,n])=>`${g}: ${n}x. O que fiz: ${cnt(A.gt.filter(x=>x.g===g),"o").map(([o,k])=>o+" ("+k+")").join(", ")}`));
- sec("Movimento",[["Minutos ativos",A.min,B.min||"—"],["Dias com atividade",A.dat+" de "+A.n,B.dat?B.dat+" de "+B.n:"—"],["Média por semana",f(A.min/A.n*7," min"),B.min?f(B.min/B.n*7," min"):"—"]],q==="nutri"?[]:Object.entries(A.at.reduce((o,x)=>(o[x.t]=(o[x.t]||0)+(+x.m||0),o),{})).map(([k,v])=>`${k}: ${v} min`));
+ sec("Movimento",[["Minutos ativos",A.min,B.min||"—"],["Dias com atividade",A.dat+" de "+A.n,B.dat?B.dat+" de "+B.n:"—"],["Média por semana",f(A.min/A.n*7," min"),B.min?f(B.min/B.n*7," min"):"—"]],q==="nutri"?[]:EXPS.slice(0,3).map(e=>[e,EXPL.filter(x=>(S.expl||{})[x[0]]===e).map(x=>x[1].toLowerCase())]).filter(x=>x[1].length).map(([e,l])=>e+": "+l.join(", ")).concat(Object.entries(A.at.reduce((o,x)=>(o[x.t]=(o[x.t]||0)+(+x.m||0),o),{})).map(([k,v])=>`${k}: ${v} min`)));
  if(on("psi"))sec("Relações e hobbies",[["Contatos e encontros",A.rel.length,B.rel.length||"—"],["Momentos de hobby",A.laz.length,B.laz.length||"—"]],cnt(A.rel.concat(A.laz),"t").map(([k,n])=>`${k}: ${n}x`));
  if(on("med"))sec("Consultas e exames",[],S.cons.map(c=>`${c.t}: ${c.s.toLowerCase()}${c.dm?" ("+fdl(c.dm)+")":""}`));
  if(on("med","psi")&&A.rad)sec("Minha avaliação, de 0 a 5",RAD.map(([n],i)=>[n,A.rad[i],B.rad?B.rad[i]:"—"]));
