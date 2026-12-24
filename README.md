@@ -7,3 +7,7 @@ Painel pessoal para organizar um ano de cuidado com a saúde (01/01 a 31/12/2027
 - Não é orientação médica nem nutricional.
 
 Versão: v9 (14/12/2026), com aba Genética.
+
+## Painel de Vida
+
+`vida/index.html` reúne trabalho, estudos, saúde, hobbies e relações em um painel só. O painel de saúde da raiz continua no ar para os profissionais.
