@@ -6,11 +6,11 @@
 <title>Painel de Vida</title>
 <meta name="claude:search" content="Painel pessoal com cinco áreas: Hoje, Trabalho, Estudos, Saúde, Hobbies e relações. A pessoa vê o próximo passo de cada área, registra em um toque o que fez e acompanha a semana, os cursos, as consultas, a reserva e os marcos do ano. Visual verde-escuro com cartões brancos; também serve como planner, rastreador de hábitos e plano anual.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0b3a2f">
+<meta name="theme-color" content="#2b2aa6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* Mesmo acabamento do Plano de Capacitação v10, em verde-floresta.
+/* Base do Plano de Capacitação v10; cores e grade finais no bloco v4, no fim.
    v11: 8 abas numeradas = 1 Plano + 7 dimensões do radar (ACLM + WHO-5), mais Gestão */
 :root{color-scheme:light dark;--bg:light-dark(#f2f5f3,#0b1210);--ink:light-dark(#10201b,#e6efeb);--mut:light-dark(#5a6b65,#97aaa3);--pan:light-dark(#fff,#121c19);--soft:light-dark(#f5f8f6,#0f1815);--line:light-dark(#dfe7e3,#23332e);--acc:light-dark(#e5532d,#ff7a55);--med:light-dark(#1f6fe0,#5ea0ff);--mov:light-dark(#0f9a6e,#3fd19c);--ali:light-dark(#d9730d,#ffa94d);--men:light-dark(#7c4ddb,#a98bff);--auto:light-dark(#b08400,#ffc54d);--sono:light-dark(#3f51b5,#8c9eff);--rel:light-dark(#c2417a,#ff8ac0);--laz:light-dark(#0e8aa6,#5fd3ef);--h1:#0b3a2f;--h2:#11745a;--gold:#ffcc4d;--num:light-dark(#11745a,#7fe0c0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -396,22 +396,105 @@ body.ro form:not(#comf),body.ro #addA,body.ro [data-adda],body.ro #undo,body.ro 
 body.ro nav,body.ro .save,body.ro .subn,body.ro .soeu,body.ro .hero .obj{display:none!important}body.ro{padding-bottom:0}
 @media(max-width:600px){.rl0{grid-template-columns:minmax(0,1fr)}.rel{padding:16px 14px}.rel td,.rel th,.rel li{font-size:14px}}
 @media print{@page{margin:14mm}:root{color-scheme:light!important}body[data-t=relatorio] :is(.hero,.subn,.foot,.toast,.ferr,#comw){display:none!important}body[data-t=relatorio] .wrap{padding:0}body{padding:0!important}.rel{max-width:none;margin:0}}
+/* ===================== v4: linguagem visual do Cidade em Dados =====================
+   Índigo + lavanda + limão; malha de hexágonos; abas e telas numeradas; menu lateral; faixa no topo de cada cartão.
+   Grade única: 16 px entre cartões, 20 px dentro, cabeçalho de cartão com 52 px. */
+:root{--bg:light-dark(#dfdaf5,#0e0c26);--ink:light-dark(#120f33,#eceafd);--mut:light-dark(#4d4885,#aca7da);--pan:light-dark(#f6f4fe,#191641);--soft:light-dark(#eae5fc,#211d50);--line:light-dark(#cfc8ef,#353070);--line2:light-dark(#b2a8e4,#4a4490);
+--h1:#2b2aa6;--h2:#4a32d4;--gold:#b9f03c;--num:light-dark(#4a32d4,#b7abff);--pri:light-dark(#4a32d4,#b9f03c);--pri-ink:light-dark(#fff,#120f33);--band:light-dark(#dcd5fb,#2a2560);--lat:#1b2a8a;--cabh:120px}
+body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='78' height='135'%3E%3Cpath d='M0 22.5L39 0 78 22.5V67.5L39 90 0 67.5ZM39 90V135' fill='none' stroke='%237a68e0' stroke-opacity='.2' stroke-width='1.5'/%3E%3C/svg%3E") 0 0/78px 135px}
+.cab{position:sticky;top:0;z-index:7;background:var(--h1);color:#fff}
+.cab .cin{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:var(--cabh)}
+.cobw{padding:12px 16px;display:grid;align-items:center}
+.cob{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.09);border-radius:12px;padding:8px 10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 8px;align-items:center;font-size:12px;line-height:1.35}
+.cob strong{grid-column:1/-1;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.85)}
+.cob i{height:6px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden}.cob i u{display:block;height:100%;background:var(--gold);border-radius:9px}.cob b{font-variant-numeric:tabular-nums}
+.cmi{padding:12px 24px;max-width:1160px;width:100%;display:grid;align-content:space-between;gap:10px}
+.top{flex-wrap:nowrap}.brand{font-size:19px;gap:10px}.brand svg{width:32px;height:32px}.brand span{white-space:nowrap}.brand span em{font-style:normal;font-weight:400;font-family:"Instrument Sans",system-ui,sans-serif}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0}
+nav a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:4px 8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font-weight:600;font-size:15px;line-height:1.15;letter-spacing:-.01em;white-space:nowrap}
+nav a:hover{background:rgba(255,255,255,.16)}nav a.on{background:#f4f3fb;border-color:#f4f3fb;color:var(--h1)}
+nav a b{font-size:13px;font-weight:600;opacity:.72;font-variant-numeric:tabular-nums}
+.corpo{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start}
+.lat{position:sticky;top:var(--cabh);height:calc(100vh - var(--cabh));overflow:auto;background:var(--lat);color:#fff;padding:24px 16px}
+.lat p{margin:0 0 12px;padding:0 10px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.lat a{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:center;min-height:48px;padding:6px 10px;margin:0 0 4px;border-radius:12px;color:#fff;text-decoration:none;font-size:15px;font-weight:500;line-height:1.25}
+.lat a b{font-size:12px;font-weight:600;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums}
+.lat a:hover{background:rgba(255,255,255,.1)}.lat a.on{background:#eeeafd;color:var(--h1);font-weight:600}.lat a.on b{color:var(--h1)}
+.hero{background:#3a2fc0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='78' height='135'%3E%3Cpath d='M0 22.5L39 0 78 22.5V67.5L39 90 0 67.5ZM39 90V135' fill='none' stroke='%23ffffff' stroke-opacity='.17' stroke-width='1.5'/%3E%3C/svg%3E") 0 0/78px 135px}
+.hero .hin,.wrap{max-width:1160px;margin:0;padding-inline:24px}
+.hero .hin{padding-block:28px}.hero .eb{color:rgba(255,255,255,.78);margin:0 0 6px;font-size:13px}
+.hero h1,body:not([data-v=hoje]) .hero h1{font-size:clamp(28px,3.2vw,38px);line-height:1.1;letter-spacing:-.025em}.hero h1 em{color:var(--gold)}
+.sub{margin:8px 0 0;font-size:16px}.obj{margin:6px 0 0}
+.wrap{padding-block:24px 48px}.subn{display:none}
+/* cartões */
+.pan,.figs{border-radius:16px;box-shadow:none;border-color:var(--line2)}
+.pan>.eb:first-child{display:none}
+.pan>h2:first-child,.pan>.eb:first-child+h2,.pan>.hrow:first-child,.pan>.eb:first-child+.hrow{margin:-20px -20px 16px;padding:8px 20px 8px 16px;min-height:52px;display:flex;align-items:center;background:var(--band);border-left:4px solid var(--h2);border-radius:15px 15px 0 0;flex-wrap:nowrap}
+.pan>.hrow:first-child h2,.pan>.eb:first-child+.hrow h2{margin:0}.pan h2{font-size:18px;line-height:1.25}.pan .hrow .mut{font-size:13px;color:var(--mut);text-align:right}
+.pan .hrow button,.pan .hrow select{flex:none}
+.pan>details:first-child{margin:0}
+.attw{border-left:1px solid var(--line2)}.attw>h2:first-child{border-left-color:var(--acc)!important}.attw.ok>h2:first-child{border-left-color:var(--mov)!important}
+.g2,.g2.eq{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.figs,.rad,.routew,.cyc,.hoje{margin-bottom:16px}
+.g3.tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g3.tr>.pan:first-child{grid-row:span 2}
+.sec{font-size:22px;margin:32px 0 12px}
+.form{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}#prof{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rad>div>.row{margin-top:12px}
+input,select,textarea{border-color:var(--line2);background:light-dark(#fff,#120f33)}
+button,.btn{border-color:var(--line2)}.sb{border-color:var(--c,var(--ink))}.pri{border-color:var(--pri)}
+.fg{padding:16px 20px}.fg strong{font-size:clamp(24px,2.4vw,30px)}
+.big{font-size:34px}.dims{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.toast{background:var(--h1)}dialog.box::backdrop,.modal{background:rgba(18,15,51,.55)}
+[id^=v-] :is(h2,.sec){scroll-margin-top:calc(var(--cabh) + 16px)}.view,.ev{scroll-margin-top:calc(var(--cabh) + 16px)}
+.foot{margin-top:24px}
+#v-relacoes.on{margin-top:16px}#v-lazer.on{margin-top:0}
+@media(max-width:1279px){nav a .l{display:none}nav a .s{display:inline}}
+@media(max-width:1099px){
+ .cab .cin,.corpo{grid-template-columns:minmax(0,1fr)}.cobw,.lat{display:none}.cab{position:relative}:root{--cabh:0px}
+ nav a .l{display:none}nav a .s{display:inline}
+ .subn:not(:empty){display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px;margin:0 0 16px;padding:0;overflow:visible}
+ .subn a{display:grid;justify-items:center;align-content:center;gap:0;min-height:52px;padding:5px 4px;border-radius:12px;font-size:14px;line-height:1.2;text-align:center;background:var(--pan);border-color:var(--line2)}
+ .subn a b{font-size:12px;font-weight:600;color:var(--mut)}.subn a.on b{color:inherit;opacity:.8}
+ .dims{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){.g2,.g2.eq,.g3.tr{grid-template-columns:minmax(0,1fr)}.g3.tr>.pan:first-child{grid-row:auto}#prof{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .cmi{padding:12px 16px}.hero .hin{padding:20px 16px}.wrap{padding:16px 16px 32px}.subn:not(:empty){margin-inline:0}
+ nav{grid-template-columns:repeat(6,minmax(0,1fr))}nav a{border:0;background:none;font-size:11px;min-height:56px;padding:6px 0;color:var(--mut)}nav a:hover{background:none}
+ nav a.on{background:var(--band);color:var(--num)}nav a b{position:absolute;top:5px;left:calc(50% - 24px);font-size:11px;opacity:.9}
+ .hero h1,body:not([data-v=hoje]) .hero h1{font-size:28px}.sub{font-size:15px}
+ .pan{padding:16px}.pan>h2:first-child,.pan>.eb:first-child+h2,.pan>.hrow:first-child,.pan>.eb:first-child+.hrow{margin:-16px -16px 14px;padding:8px 16px 8px 12px}
+ .pan h2{font-size:17px}.dims{grid-template-columns:minmax(0,1fr)}
+ #prof{grid-template-columns:minmax(0,1fr)}
+}
+@media print{.cab,.lat{display:none!important}.corpo{display:block}body{background:#fff!important}body[data-t=relatorio] .hero{display:none!important}}
+body.ro :is(.lat,.cobw){display:none!important}body.ro .cab .cin,body.ro .corpo{grid-template-columns:minmax(0,1fr)}body.ro{--cabh:0px}
+.pan>.hrow:first-child .eb{display:none}.pan .hrow .row{flex-wrap:nowrap;margin:0}
+.g2:has(>.pan td select){grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}td select{min-width:6.4em}
+@media(max-width:900px){.g2:has(>.pan td select){grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pan>.hrow:first-child:has(.row){flex-wrap:wrap}.pan>.hrow:first-child:has(.row) h2{flex:1 1 auto}td select{min-width:0}}
+@media(max-width:375px){.subn a{font-size:12px;letter-spacing:-.03em}}@media print{.rel,.pan{background:#fff!important}}
+.radc{max-width:350px}.fg small{display:block;line-height:1.35;margin-top:4px}
+:is([data-acts] .gr,#now .nx,.list .it,.att a):first-child{padding-top:0}:is([data-acts] .gr,#now .nx,.list .it,.att a):last-child{border-bottom:0;padding-bottom:0}
+#v-estudos .route{margin:0 0 20px}#v-estudos .ruler{margin:20px 0 4px}#v-estudos .att{margin:0 0 16px}.ev>.pan+.pan,.ev>.pan+.g2,.ev>.g2+.pan{margin-top:16px}
+.lista{padding-top:4px}.lista>:first-child .ph:first-child,.lista .ph:first-child{padding-top:14px}
+.ph b{font-size:17px;font-family:"Sora",system-ui,sans-serif}
+@media(max-width:600px){.brand{font-size:17px;flex:none}.save{min-width:0;justify-content:flex-end}#sv{font-size:12px;line-height:1.25;text-align:right}.subn a{font-size:13px;letter-spacing:-.01em;padding-inline:2px}.pan>.hrow:first-child h2{flex:none}.pan .hrow .mut{font-size:12px;line-height:1.3}}
 </style>
 </head>
 <body>
-<div class="hero"><div class="hin">
+<div class="cab"><div class="cin"><div class="cobw"><div class="cob" id="cob"></div></div><div class="cmi">
   <div class="top">
-    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28S3 20.5 3 11.5A6.5 6.5 0 0 1 16 8a6.5 6.5 0 0 1 13 3.5C29 20.5 16 28 16 28z" fill="#fff" opacity=".9"/><path d="M6 16h6l2-4 3 8 2-4h7" fill="none" stroke="#11745a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Painel de Vida</span></div>
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1l13 7.500v15L16 31 3 23.500v-15z" fill="#b9f03c"/><path d="M16 24s-8-4.700-8-10a4.200 4.200 0 0 1 8-1.900A4.200 4.200 0 0 1 24 14c0 5.300-8 10-8 10z" fill="#2b2aa6"/></svg><span>Painel <em>de Vida</em></span></div>
     <div class="save"><span id="sv">Carregando…</span><button class="sm" id="undo" disabled>Desfazer</button></div>
   </div>
-  <nav id="nav" aria-label="Áreas"><a href="#hoje" data-a="hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="l">Hoje</span><span class="s">Hoje</span></a><a href="#trabalho" data-a="trabalho"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg><span class="l">Trabalho</span><span class="s">Trabalho</span></a><a href="#estudos" data-a="estudos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.5V17c3 2.5 9 2.5 12 0v-5.5"/></svg><span class="l">Estudos</span><span class="s">Estudos</span></a><a href="#saude" data-a="saude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="l">Saúde</span><span class="s">Saúde</span></a><a href="#vida" data-a="vida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="l">Hobbies e relações</span><span class="s">Vida</span></a><a href="#gestao" data-a="gestao"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.500" cy="12" r="1.3"/></svg><span class="l">Mais</span><span class="s">Mais</span></a></nav>
-  <div class="hgrid">
-    <div>
-      <h1 id="ht">Hoje</h1>
-      <p class="sub" id="hs"></p>
-      <p class="obj onlyp">Um passo por área já é uma boa semana. Em semana ruim, um passo em qualquer área conta.</p>
-    </div>
-  </div>
+  <nav id="nav" aria-label="Áreas"><a href="#hoje" data-a="hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><b>1</b><span class="l">Hoje</span><span class="s">Hoje</span></a><a href="#trabalho" data-a="trabalho"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg><b>2</b><span class="l">Trabalho</span><span class="s">Trabalho</span></a><a href="#estudos" data-a="estudos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.5V17c3 2.5 9 2.5 12 0v-5.5"/></svg><b>3</b><span class="l">Estudos</span><span class="s">Estudos</span></a><a href="#saude" data-a="saude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><b>4</b><span class="l">Saúde</span><span class="s">Saúde</span></a><a href="#vida" data-a="vida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><b>5</b><span class="l">Hobbies e relações</span><span class="s">Vida</span></a><a href="#gestao" data-a="gestao"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.500" cy="12" r="1.3"/></svg><b>6</b><span class="l">Mais</span><span class="s">Mais</span></a></nav>
+</div></div></div>
+<div class="corpo"><aside class="lat" id="lat" aria-label="Telas da área"></aside><div class="mi">
+<div class="hero"><div class="hin">
+  <span class="eb" id="he"></span>
+  <h1 id="ht">Hoje</h1>
+  <p class="sub" id="hs"></p>
+  <p class="obj onlyp">Um passo por área já é uma boa semana. Em semana ruim, um passo em qualquer área conta.</p>
 </div></div>
 <div class="wrap">
 <div class="subn" id="sub" role="navigation" aria-label="Telas da área"></div>
@@ -438,7 +521,7 @@ body.ro nav,body.ro .save,body.ro .subn,body.ro .soeu,body.ro .hero .obj{display
   </div>
   <div class="pan mt"><div class="hrow"><h2>Conquistas no trabalho</h2><button class="sm" id="cqC">Copiar lista</button></div><p class="mut" style="margin:0 0 10px">Uma por semana basta. Vira material para renovação, feedback e currículo.</p>
     <form class="cqf" id="cqf" style="grid-template-columns:minmax(0,1fr) 9.5em auto"><input id="cqt" maxlength="160" required aria-label="Conquista" placeholder="O que entreguei e que efeito teve"><input type="date" id="cqd" required aria-label="Data"><button class="pri" type="submit">Registrar</button></form><div id="cql"></div></div>
-  <div class="g3 mt">
+  <div class="g3 tr mt">
     <div class="pan"><div class="hrow"><h2>Carreira</h2><button class="sm" data-adda="Carreira">+ Ação</button></div><div data-acts="Carreira"></div></div>
     <div class="pan"><div class="hrow"><h2>Finanças</h2><button class="sm" data-adda="Finanças">+ Ação</button></div><div data-acts="Finanças"></div></div>
     <div class="pan"><div class="hrow"><h2>Cidade em Dados</h2><button class="sm" data-adda="Cidade em Dados">+ Ação</button></div><div data-acts="Cidade em Dados"></div></div>
@@ -447,8 +530,9 @@ body.ro nav,body.ro .save,body.ro .subn,body.ro .soeu,body.ro .hero .obj{display
 
 <section class="view" id="v-estudos"><div hidden><span id="e-tracks"></span><button id="e-undo"></button></div><section class="ev" id="e-v-painel">
   <div class="figs" id="e-figs"></div>
+  <div class="pan" style="margin-bottom:16px"><h2>Fases de 2027</h2>
   <div class="route" id="e-route"></div>
-  <div class="ruler" id="e-ruler" aria-label="Régua de 2027"></div>
+  <div class="ruler" id="e-ruler" aria-label="Régua de 2027"></div></div>
   <div class="att" id="e-att"></div>
   <div class="pan" style="margin-bottom:16px"><div class="hrow"><h2>Cursos e certificações</h2><button class="sm" id="e-csv">Baixar planilha</button></div><div style="overflow-x:auto"><table class="ct"><thead><tr><th>#</th><th>Curso</th><th>Instituição</th><th class="num">Carga</th><th class="hp">Período</th><th>Custo</th><th>Certificado</th></tr></thead><tbody id="e-ctb"></tbody></table></div><p class="mut" id="e-ctn" style="margin:10px 0 0;font-size:13px"></p></div>
   <div class="pan"><h2 id="e-nowT">Agora</h2><ul class="list" id="e-now"></ul></div>
@@ -460,7 +544,7 @@ body.ro nav,body.ro .save,body.ro .subn,body.ro .soeu,body.ro .hero .obj{display
     <div class="chips" id="e-chips"></div>
     <button class="pri" id="e-addItem" style="margin-left:auto">+ Item</button>
   </div>
-  <div id="e-gantt"></div>
+  <div id="e-gantt" class="pan lista"></div>
   <div id="e-kanban" hidden><p class="mut" id="e-wip"></p><div class="kb" id="e-kb"></div></div>
 </section>
 
@@ -602,8 +686,8 @@ body.ro nav,body.ro .save,body.ro .subn,body.ro .soeu,body.ro .hero .obj{display
 
 <section class="view" id="v-plano">
   <div class="figs" id="figs"></div>
-  <div class="pan rad"><div><span class="eb">Uma vez por mês</span><div class="hrow"><h2>Minha saúde agora</h2><span class="mut" id="radT"></span></div><div class="radc" id="radc" role="img" aria-label="Gráfico de radar da saúde atual"></div><div class="leg" style="justify-content:center"><span><i style="--c:var(--num)"></i>agora</span><span><i class="d" style="--c:var(--acc)"></i><span id="radCmpL">ponto de partida</span></span></div><div class="mc" id="radH"></div></div>
-    <div><p class="mut" style="margin:0 0 10px">Notas de 0 a 5, uma vez por mês. Comecei com uma estimativa a partir do que você contou.</p><details class="rdt" id="rdt"><summary class="btn sm">Atualizar notas</summary><div class="rl" id="rl"></div></details><div class="row"><button class="sm pri" id="radM">Fechar o mês</button><button class="sm" id="radB">Usar como novo ponto de partida</button></div><p class="mut" style="margin:10px 0 0;font-size:13px">Feche o mês no último dia útil: as notas ficam guardadas para comparar.</p></div></div>
+  <div class="pan mt" style="margin-bottom:16px"><div class="hrow"><h2>Minha saúde agora</h2><span class="mut" id="radT"></span></div><div class="rad" style="margin:0"><div><div class="radc" id="radc" role="img" aria-label="Gráfico de radar da saúde atual"></div><div class="leg" style="justify-content:center"><span><i style="--c:var(--num)"></i>agora</span><span><i class="d" style="--c:var(--acc)"></i><span id="radCmpL">ponto de partida</span></span></div><div class="mc" id="radH"></div></div>
+    <div><p class="mut" style="margin:0 0 10px">Notas de 0 a 5, uma vez por mês. Comecei com uma estimativa a partir do que você contou.</p><details class="rdt" id="rdt"><summary class="btn sm">Atualizar notas</summary><div class="rl" id="rl"></div></details><div class="row"><button class="sm pri" id="radM">Fechar o mês</button><button class="sm" id="radB">Usar como novo ponto de partida</button></div><p class="mut" style="margin:10px 0 0;font-size:13px">Feche o mês no último dia útil: as notas ficam guardadas para comparar.</p></div></div></div>
   <div class="pan mt"><span class="eb">Base científica</span><h2>As 7 dimensões do radar</h2>
     <p class="mut" style="margin:0 0 12px">Cada dimensão tem a sua tela. A base são os 6 pilares da Medicina do Estilo de Vida (ACLM), mais o índice de bem-estar WHO-5 da OMS. Nota de 0 a 5: 0 = nada feito, 1 = começando, 3 = no caminho, 5 = do jeito que quero manter. Toque numa dimensão para abrir.</p>
     <div class="dims" id="dims"></div>
@@ -621,7 +705,7 @@ body.ro nav,body.ro .save,body.ro .subn,body.ro .soeu,body.ro .hero .obj{display
   <details class="pan mt"><summary><b>Objetivo do plano de saúde</b></summary><p style="margin:10px 0 0">Cuidar da saúde de forma gradual e gentil: pôr as consultas em dia, melhorar a relação com a comida junto com a nutri, transformar a caminhada até o trabalho em hábito e chegar a uma atividade de que goste. Sem culpa, sem compensação e respeitando a recuperação emocional.</p></details>
   <h2 class="sec">Ações do ano</h2>
   <div class="bar0"><div class="chips" id="chips"></div><button class="pri" id="addA" style="margin-left:auto">+ Ação</button></div>
-  <div id="fases"></div>
+  <div id="fases" class="pan lista"></div>
   <div class="g2 mt">
     <div class="pan">
       <h2>Check-in semanal</h2>
@@ -767,6 +851,16 @@ body.ro nav,body.ro .save,body.ro .subn,body.ro .soeu,body.ro .hero .obj{display
   </div>
 </section>
 
+<section class="view" id="v-lazer">
+  <div class="g2">
+    <div class="pan"><h2>Hobbies e lazer: registrar</h2><form class="form" data-lzf="laz"><div><label for="lzd-laz">Data</label><input type="date" id="lzd-laz" name="d" required></div><div><label for="lzs-laz">O quê</label><select id="lzs-laz" name="t"></select></div><div class="full"><label for="lzn-laz">Nota (onde, com quem, como foi)</label><input id="lzn-laz" name="n" maxlength="160"></div><div><button class="pri" type="submit">Registrar</button></div></form><p class="mut" id="lzc-laz" style="margin:10px 0 0"></p></div>
+    <div class="pan"><h2>Ideias</h2><ul class="rules"><li>Café, cinema ou parque para ler, escrever ou ver filmes.</li><li>Música: canto, piano, flauta, harpa. Sesc e centros culturais têm opções baratas.</li><li>Bibliotecas e centros culturais acolhedores.</li><li>Xadrez, cartas e jogos de tabuleiro (sozinho, online ou em grupo).</li><li>Cozinhar por prazer no fim de semana.</li></ul><p class="mut src">Lazer conta quando é prazer, não obrigação. Base: item 5 do WHO-5 e OMS Europa, artes e saúde (Fancourt e Finn, 2019).</p></div>
+  </div>
+  <div class="g2 mt"><div class="pan"><h2>Últimos registros</h2><div class="scroll"><table class="cards q3"><thead><tr><th>Data</th><th>O quê</th><th>Nota</th><th></th></tr></thead><tbody id="lzt-laz"></tbody></table></div></div>
+  
+  <div class="pan"><div class="hrow"><h2>Ações</h2><button class="sm" data-adda="Lazer">+ Ação</button></div><div data-acts="Lazer"></div></div>
+  </div>
+</section>
 <section class="view" id="v-relacoes">
   <div class="g2">
     <div class="pan"><h2>Relações: registrar</h2><form class="form" data-lzf="rel"><div><label for="lzd-rel">Data</label><input type="date" id="lzd-rel" name="d" required></div><div><label for="lzs-rel">O quê</label><select id="lzs-rel" name="t"></select></div><div class="full"><label for="lzn-rel">Com quem / nota</label><input id="lzn-rel" name="n" maxlength="160"></div><div><button class="pri" type="submit">Registrar</button></div></form><p class="mut" id="lzc-rel" style="margin:10px 0 0"></p></div>
@@ -778,16 +872,6 @@ body.ro nav,body.ro .save,body.ro .subn,body.ro .soeu,body.ro .hero .obj{display
   </div>
 </section>
 
-<section class="view" id="v-lazer">
-  <div class="g2">
-    <div class="pan"><h2>Hobbies e lazer: registrar</h2><form class="form" data-lzf="laz"><div><label for="lzd-laz">Data</label><input type="date" id="lzd-laz" name="d" required></div><div><label for="lzs-laz">O quê</label><select id="lzs-laz" name="t"></select></div><div class="full"><label for="lzn-laz">Nota (onde, com quem, como foi)</label><input id="lzn-laz" name="n" maxlength="160"></div><div><button class="pri" type="submit">Registrar</button></div></form><p class="mut" id="lzc-laz" style="margin:10px 0 0"></p></div>
-    <div class="pan"><h2>Ideias</h2><ul class="rules"><li>Café, cinema ou parque para ler, escrever ou ver filmes.</li><li>Música: canto, piano, flauta, harpa. Sesc e centros culturais têm opções baratas.</li><li>Bibliotecas e centros culturais acolhedores.</li><li>Xadrez, cartas e jogos de tabuleiro (sozinho, online ou em grupo).</li><li>Cozinhar por prazer no fim de semana.</li></ul><p class="mut src">Lazer conta quando é prazer, não obrigação. Base: item 5 do WHO-5 e OMS Europa, artes e saúde (Fancourt e Finn, 2019).</p></div>
-  </div>
-  <div class="g2 mt"><div class="pan"><h2>Últimos registros</h2><div class="scroll"><table class="cards q3"><thead><tr><th>Data</th><th>O quê</th><th>Nota</th><th></th></tr></thead><tbody id="lzt-laz"></tbody></table></div></div>
-  
-  <div class="pan"><div class="hrow"><h2>Ações</h2><button class="sm" data-adda="Lazer">+ Ação</button></div><div data-acts="Lazer"></div></div>
-  </div>
-</section>
 
 <section class="view" id="v-cuidados">
   <div class="pan" style="margin-bottom:16px"><h2>Quem cuida de mim</h2><div class="form" id="prof"></div></div>
@@ -909,8 +993,9 @@ body.ro nav,body.ro .save,body.ro .subn,body.ro .soeu,body.ro .hero .obj{display
   </div>
 </section>
 
-<footer class="foot">v3 · 24/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
+<footer class="foot">v4 · 24/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
 </div>
+</div></div>
 
 <dialog class="box" id="modal" aria-labelledby="mt">
   <div class="hd" id="mhd"><h2 id="mt" style="margin:0">Ação</h2></div>
@@ -1240,11 +1325,11 @@ function drawProf(){if($("prof").contains(document.activeElement))return;$("prof
 document.addEventListener("change",e=>{const k=e.target.dataset?.pf;if(k)change(()=>S.prof=Object.assign({},S.prof,{[k]:e.target.value.trim()}))});
 const AREAS={
  hoje:[["hoje","Hoje","Hoje","",["hoje"]]],
- trabalho:[["trabalho","Trabalho","Trabalho","Contrato, reserva, conquistas e Cidade em Dados",["trabalho"]]],
- estudos:[["estudos","Painel","Estudos","Cursos e certificações de 2027 em dados, IA e gestão de projetos",["estudos"]],["est-plano","Cronograma","Estudos","Cada curso com data, horas e situação",["estudos"]],["est-diario","Diário","Estudos","Sessões registradas e horas por semana",["estudos"]],["mestrado","Mestrado","Mestrado","FGV EAESP, linha TEPP: o caminho até a inscrição",["mestrado"]],["est-gestao","Gestão","Estudos","Sprint, riscos, provas pagas e decisões",["estudos"]]],
- saude:[["saude","Visão geral","Saúde","Radar, fases do ano e check-in semanal",["plano"]],["relatorio","Relatório","Relatório mensal","Para imprimir, mandar print ou compartilhar com quem cuida de mim",["relatorio"]],["sono","Sono","Sono","Horas, regularidade e higiene do sono",["sono"]],["alimentacao","Alimentação","Alimentação","Plano da Júlia, diário rápido, acordos e gatilhos",["alimentacao"]],["exercicio","Exercício","Exercício","Minutos ativos, registros e a meta da OMS",["exercicio"]],["mente","Mente","Saúde mental","Bem-estar do mês (WHO-5), humor e apoio",["mente"]],["cuidados","Médico","Cuidados médicos","Consultas, resumo para levar e teste genético",["cuidados"]]],
- vida:[["vida","Hobbies e relações","Hobbies e relações","Tempo para o que dá prazer e para as pessoas",["lazer","relacoes"]]],
- gestao:[["gestao","Mais","Mais","Riscos, decisões, regras, ajustes e backup",["gestao"]]]};
+ trabalho:[["trabalho","Trabalho","Meu *trabalho*","Contrato, reserva, conquistas e Cidade em Dados",["trabalho"]]],
+ estudos:[["estudos","Painel","Meus *estudos*","Cursos e certificações de 2027 em dados, IA e gestão de projetos",["estudos"]],["est-plano","Cronograma","Cronograma de *estudos*","Cada curso com data, horas e situação",["estudos"]],["est-diario","Diário","Diário de *estudos*","Sessões registradas e horas por semana",["estudos"]],["mestrado","Mestrado","*Mestrado* na FGV","FGV EAESP, linha TEPP: o caminho até a inscrição",["mestrado"]],["est-gestao","Gestão","Gestão dos *estudos*","Sprint, riscos, provas pagas e decisões",["estudos"]]],
+ saude:[["saude","Visão geral","Minha *saúde*","Radar, fases do ano e check-in semanal",["plano"]],["relatorio","Relatório","Relatório *mensal*","Para imprimir, mandar print ou compartilhar com quem cuida de mim",["relatorio"]],["sono","Sono","Meu *sono*","Horas, regularidade e higiene do sono",["sono"]],["alimentacao","Alimentação","Minha *alimentação*","Plano da Júlia, diário rápido, acordos e gatilhos",["alimentacao"]],["exercicio","Exercício","Meu *exercício*","Minutos ativos, registros e a meta da OMS",["exercicio"]],["mente","Mente","Saúde *mental*","Bem-estar do mês (WHO-5), humor e apoio",["mente"]],["cuidados","Médico","Cuidados *médicos*","Consultas, resumo para levar e teste genético",["cuidados"]]],
+ vida:[["vida","Hobbies e relações","Hobbies e *relações*","Tempo para o que dá prazer e para as pessoas",["lazer","relacoes"]]],
+ gestao:[["gestao","Mais","Riscos, regras e *ajustes*","Riscos, decisões, regras, ajustes e backup",["gestao"]]]};
 const ALIAS={genetica:"cuidados",painel:"hoje",plano:"saude",registros:"saude",consultas:"cuidados",guia:"alimentacao",relacoes:"vida",lazer:"vida",mais:"gestao"};
 const FX=[["Veio aos poucos","Veio de repente"],["Topo vários alimentos","Quero algo específico"],["Consigo esperar","É urgente, tem que ser agora"],["Faz horas que comi","Veio depois de algo que me incomodou"],["Costuma passar quando como","Costuma continuar depois de comer"]];
 const RF=["Sem fome.","Sem sinais físicos de fome.","Ainda sem sinais físicos de fome.","Neutro: nem com fome, nem saciado.","Dependendo da situação ou do alimento, poderia até comer.","Começando a ter fome: olho o relógio e planejo o que vou comer.","Fome com sinais físicos: estômago roncando baixo, sensação de vazio.","Muita fome: estômago roncando alto, fraqueza, tontura ou dor de cabeça.","Faminto: a fome até parece que passou; mau humor.","MUITA fome: capaz de comer qualquer coisa que passar na frente."];
@@ -1338,15 +1423,22 @@ $("rmP").onclick=()=>{const t=document.title;document.title="relatorio-saude-"+$
 $("rmT").onclick=()=>shareTxt(relT(relA()),"Relatório de saúde");
 $("rmD").onclick=async()=>{const R=relA(),css="body{font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#10201b}h2{margin:0}header{border-bottom:2px solid #11745a;padding-bottom:10px}header p{margin:2px 0}h3{color:#11745a;margin:22px 0 4px}table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-bottom:1px solid #dfe7e3;text-align:right}td:first-child,th:first-child{text-align:left;width:56%}td:nth-child(2){font-weight:700}.mut,td:nth-child(3){color:#5a6b65}.rec{white-space:pre-wrap}.vh{display:none}section{break-inside:avoid}";
  await dlFile("relatorio-saude-"+R.m+".html",`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relatório de saúde ${MESL(R.m)}</title><style>${css}</style></head><body>${relH(R)}</body></html>`,"text/html");toast("Relatório baixado")};
-function heroSub(){const t=today(),d=pd(t).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"}),D=d[0].toUpperCase()+d.slice(1);
- if(t<"2027-01-01"){const n=days(t,"2027-01-01");return`<b>${D}</b> · ${n===1?"falta 1 dia":`faltam ${n} dias`} para 2027`}
- return t>"2027-12-31"?`<b>${D}</b>`:`<b>${D}</b> · semana ${Math.floor(days("2027-01-01",t)/7)+1} de 2027`}
+function heroTit(){const d=pd(today()),w=d.toLocaleDateString("pt-BR",{weekday:"long"});return w[0].toUpperCase()+w.slice(1)+", *"+d.toLocaleDateString("pt-BR",{day:"numeric",month:"long"})+"*"}
+function heroSub(){const t=today();
+ if(t<"2027-01-01"){const n=days(t,"2027-01-01");return`${n===1?"Falta 1 dia":`Faltam ${n} dias`} para 2027.`}
+ return t>"2027-12-31"?"":`Semana ${Math.floor(days("2027-01-01",t)/7)+1} de 2027.`}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-sc]");if(!a)return;e.preventDefault();$(a.dataset.sc).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})});
 function show(sc){const h=RO?"relatorio":location.hash.slice(1),k=ALIAS[h]||h;let A="hoje",T=AREAS.hoje[0];for(const a in AREAS){const x=AREAS[a].find(y=>y[0]===k);if(x){A=a;T=x}}
  document.body.dataset.v=A;document.body.dataset.t=T[0];document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",T[4].includes(s.id.slice(2))));
  document.querySelectorAll("#nav a").forEach(a=>{const on=a.dataset.a===A;a.classList.toggle("on",on);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
- $("sub").innerHTML=AREAS[A].length>1?AREAS[A].map(x=>`<a href="#${x[0]}" class="${x===T?"on":""}" ${x===T?'aria-current="page"':""}>${x[1]}</a>`).join(""):"";
- {const a=$("sub").querySelector(".on"),n=$("sub");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2}
- $("ht").textContent=T[2];$("hs").innerHTML=A==="hoje"?heroSub():esc(T[3]);
+ const NA=Object.keys(AREAS).indexOf(A)+1,LA=AREAS[A],NM=["Hoje","Trabalho","Estudos","Saúde","Hobbies e relações","Mais"][NA-1],on=x=>x===T?'class="on" aria-current="page"':"";
+ $("sub").style.setProperty("--n",LA.length>5?4:3);
+ $("sub").innerHTML=LA.length>1?LA.map((x,i)=>`<a href="#${x[0]}" ${on(x)}><b>${NA}.${i+1}</b>${x[1]}</a>`).join(""):"";
+ // menu lateral: telas da área ou, quando a área tem uma tela só, os blocos dela
+ const SC=A==="vida"?[["v-lazer","Hobbies e lazer"],["v-relacoes","Relações"]]:LA.length>1?[]:[...document.querySelectorAll(".view.on .pan>h2:first-child,.view.on .pan>.hrow:first-child h2")].map((h,i)=>{h.id=h.id||"sc-"+A+i;return[h.id,h.textContent]});
+ $("lat").innerHTML=`<p>${NA} · ${NM}</p>`+(LA.length>1?LA.map((x,i)=>`<a href="#${x[0]}" ${on(x)}><b>${NA}.${i+1}</b>${x[1]}</a>`):SC.map(([id,t],i)=>`<a href="#${T[0]}" data-sc="${id}"><b>${NA}.${i+1}</b>${esc(t)}</a>`)).join("");
+ $("he").textContent=LA.length>1?`${NA}.${LA.indexOf(T)+1} · ${NM}`:`${NA} · ${NM}`;
+ $("ht").innerHTML=(A==="hoje"?heroTit():esc(T[2])).replace(/\*(.+?)\*/g,"<em>$1</em>");$("hs").innerHTML=A==="hoje"?heroSub():esc(T[3]);
  if(A==="estudos")window.EST?.show(k);
  const alvo=h==="genetica"?"v-genetica":h==="relacoes"?"v-relacoes":"";if(alvo)setTimeout(()=>$(alvo).scrollIntoView(),0);else if(sc)scrollTo(0,0);if(k==="saude")drawRad()}
 window.addEventListener("hashchange",()=>show(1));
@@ -1432,7 +1524,8 @@ function drawHoje(){const E=window.EST,t=today();
  S.acoes.forEach(x=>{if(x.s==="Feito"&&x.fe)D[area(x)].add(x.fe)});
  const ds=[...Array(7)].map((_,i)=>{const d=pd(wk);d.setDate(d.getDate()+i);return iso(d)}),nm=["seg","ter","qua","qui","sex","sáb","dom"];
  $("sem").innerHTML='<span class="c0"></span>'+ds.map((d,i)=>`<span class="hd ${d===t?"t":""}">${nm[i]}</span>`).join("")+"<span></span>"+HA.map(([k,n,c])=>`<span class="nm0">${n}</span>`+ds.map(d=>{const on=D[k].has(d);return`<i class="${on?"on":d>t?"fu":""}" style="--c:var(--${c})" title="${n}, ${fdl(d)}: ${on?"com registro":"sem registro"}">${on?"✓":""}</i>`}).join("")+`<b class="n">${ds.filter(d=>D[k].has(d)).length}</b>`).join("");
- const na=HA.filter(([k])=>ds.some(d=>D[k].has(d))).length;$("semT").textContent=`${fd(ds[0])} a ${fd(ds[6])} · ${na} de 4 áreas com registro`;
+ $("cob").innerHTML="<strong>Minha semana</strong>"+HA.map(([k,n])=>{const c=ds.filter(d=>D[k].has(d)).length;return`<span>${k==="vida"?"Vida":n}</span><i><u style="width:${Math.round(c/7*100)}%"></u></i><b>${c}/7</b>`}).join("");
+ const na=HA.filter(([k])=>ds.some(d=>D[k].has(d))).length;$("semT").textContent=`${na} de 4 áreas com registro`;
  $("mar").innerHTML=MAR.map(([d,x,a,n])=>`<li class="${d<t?"ok":""}" style="--c:var(--${HA.find(h=>h[0]===a)[2]})"><time datetime="${d}">${fd(d)}</time><span>${x}${n?`<small>${n}</small>`:""}</span></li>`).join("");
  $("bk").value=full()}
 function drawTrab(){const t=today(),dc=S.ctf?days(t,S.ctf):null,R=S.ct;
