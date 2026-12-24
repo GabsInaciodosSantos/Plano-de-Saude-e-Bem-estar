@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Painel de Vida</title>
+<title>Florescer</title>
 <meta name="claude:search" content="Painel pessoal com cinco áreas: Trabalho, Estudos, Saúde, Hobbies e Relações. A pessoa vê o próximo passo de cada área, registra em um toque o que fez e acompanha a semana, os cursos, as consultas, a reserva e os marcos do ano. Visual colorido e descontraído, com uma cor para cada aba numerada.">
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><meta name="apple-mobile-web-app-title" content="Painel de Vida"><meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><meta name="apple-mobile-web-app-title" content="Florescer"><meta name="mobile-web-app-capable" content="yes">
 <script>if(!("standalone" in navigator)){const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.append(l)}addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.BIP=e;dispatchEvent(new Event("vida-instalavel"))})</script>
 <meta name="theme-color" content="#ffc83d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -599,7 +599,7 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
 <body>
 <div class="cab"><div class="prg" aria-hidden="true"><i id="prg"></i></div><div class="cin"><div class="cmi">
   <div class="top">
-    <a class="brand" href="#hoje" aria-label="Painel de Vida: Coração"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#e8590c"><ellipse cx="16" cy="8" rx="5.200" ry="7" transform="rotate(0 16 16)"/><ellipse cx="16" cy="8" rx="5.200" ry="7" transform="rotate(72 16 16)"/><ellipse cx="16" cy="8" rx="5.200" ry="7" transform="rotate(144 16 16)"/><ellipse cx="16" cy="8" rx="5.200" ry="7" transform="rotate(216 16 16)"/><ellipse cx="16" cy="8" rx="5.200" ry="7" transform="rotate(288 16 16)"/></g><circle cx="16" cy="16" r="4.200" fill="#ffc83d"/></svg><span>Painel <em>de Vida</em><small>Coração</small></span></a>
+    <a class="brand" href="#hoje" aria-label="Florescer: Coração"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#e8590c"><ellipse cx="16" cy="8" rx="5.200" ry="7" transform="rotate(0 16 16)"/><ellipse cx="16" cy="8" rx="5.200" ry="7" transform="rotate(72 16 16)"/><ellipse cx="16" cy="8" rx="5.200" ry="7" transform="rotate(144 16 16)"/><ellipse cx="16" cy="8" rx="5.200" ry="7" transform="rotate(216 16 16)"/><ellipse cx="16" cy="8" rx="5.200" ry="7" transform="rotate(288 16 16)"/></g><circle cx="16" cy="16" r="4.200" fill="#ffc83d"/></svg><span>Florescer<small>Coração</small></span></a>
     <div class="save"><span id="sv">Carregando…</span><button class="sm" id="undo" disabled>Desfazer</button><a class="aj" href="#gestao" aria-label="Ajustes" title="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></a></div>
   </div>
   <nav id="nav" aria-label="Áreas"><a href="#hoje" data-a="hoje" class="hjm" style="--c:#e8590c"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#e8590c" stroke="none"><ellipse cx="12" cy="6" rx="3.900" ry="5.200" transform="rotate(0 12 12)"/><ellipse cx="12" cy="6" rx="3.900" ry="5.200" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6" rx="3.900" ry="5.200" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6" rx="3.900" ry="5.200" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6" rx="3.900" ry="5.200" transform="rotate(288 12 12)"/></g><circle cx="12" cy="12" r="3.200" fill="#ffc83d" stroke="none"/></svg><span><span class="nl">Coração</span></span></a><a href="#trabalho" data-a="trabalho"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg><b>1</b><span><span class="nl">Trabalho e <br>Finanças</span></span></a><a href="#estudos" data-a="estudos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.5V17c3 2.5 9 2.5 12 0v-5.5"/></svg><b>2</b><span><span class="nl">Estudos e <br>Cursos</span></span></a><a href="#saude" data-a="saude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><b>3</b><span><span class="nl">Saúde e <br>Bem-estar</span></span></a><a href="#hobbies" data-a="hobbies"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><b>4</b><span><span class="nl">Lazer e <br>Hobbies</span></span></a><a href="#relacoes" data-a="relacoes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.500" cy="8" r="3.500"/><circle cx="17" cy="9.500" r="2.500"/><path d="M2 20c0-4 2.800-6.500 6.500-6.500S15 16 15 20M16 14.500c3.500-.5 6 1.500 6 5"/></svg><b>5</b><span><span class="nl">Relações e <br>Afetos</span></span></a></nav>
@@ -1142,7 +1142,7 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
   </div>
 </section>
 
-<footer class="foot">v20 · 24/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
+<footer class="foot">v21 · 24/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
 </div>
 </div></div>
 
