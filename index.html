@@ -1176,7 +1176,7 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
 
 
 
-<footer class="foot">v34 · 25/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
+<footer class="foot">v35 · 25/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
 </div>
 </div></div>
 
@@ -1294,7 +1294,8 @@ const DECS=[
  {d:"2026-12-04",t:"O painel não duplica o diário alimentar",w:"Refeições ficam no app da nutri; aqui ficam só os combinados e os gatilhos."}];
 const fresh=()=>({v:5,r16:1,cq:[],gu:[],nv1:1,ct:"RH disse que vai renovar",ctf:"2026-12-31",who:[],lz:[],ref:{},rad:RAD.map(r=>r[1]),rad0:RAD.map(r=>r[1]),radD:"2026-12-04",radH:[],gt:[],shop:{},bkD:"",seenA:BASE.map(x=>x.id),seenK:CONS.map(x=>x.id),pz:false,comb:{},alt:1.67,p0:105,ini:"2027-01-01",acoes:JSON.parse(JSON.stringify(BASE)),cons:JSON.parse(JSON.stringify(CONS)),ci:[],at:[],riscos:RISCOS.map((r,i)=>Object.assign({id:"r"+(i+1),s:"Aberto"},r)),decs:DECS.map((x,i)=>Object.assign({id:"d"+(i+1)},x))});
 const mig8=o=>{for(const a in OFF0){const c=o.cic?.[a],T=EIX[a].length;if(!c?.ax||c.ax.length>=T)continue;const d=l=>{if(Array.isArray(l)&&l.length>5)l.splice(5,0,...Array(T-5).fill(null))};[c.ax,c.v,c.v0,...(c.h||[]).map(h=>h.v)].forEach(d);c.ax=c.ax.map((n,i)=>!n||i<5&&!OFF0[a].includes(i)?n:typeof n==="string"?[n,"",1]:[n[0],n[1]??"",1]);while(c.ax.length<T)c.ax.push(null)}};
-const norm=o=>{const S2=Object.assign(fresh(),o);mig8(S2);if((o.v||0)<3){S2.v=3;S2.ini="2027-01-01";S2.acoes=S2.acoes.map(x=>{const b=BASE.find(y=>y.id===x.id);return b?Object.assign({},x,{fa:b.fa,pz:b.pz,t:b.t}):(FASES.some(f=>f.id===x.fa)?x:Object.assign({},x,{fa:"F1"}))})}
+const FI0="2027-01",finJ=l=>l.filter(x=>!x.fim||x.fim>FI0).map(x=>{if(x.de>=FI0)return x;const k=Object.keys(x.v||{}).filter(q=>q<=FI0).sort().pop(),f=o=>Object.fromEntries(Object.entries(o||{}).filter(([q])=>q>=FI0));return Object.assign({},x,{de:FI0,v:Object.assign(k?{[FI0]:x.v[k]}:{},f(x.v)),p:f(x.p)})});
+const norm=o=>{const S2=Object.assign(fresh(),o);mig8(S2);if(S2.fin)S2.fin=finJ(S2.fin);if((o.v||0)<3){S2.v=3;S2.ini="2027-01-01";S2.acoes=S2.acoes.map(x=>{const b=BASE.find(y=>y.id===x.id);return b?Object.assign({},x,{fa:b.fa,pz:b.pz,t:b.t}):(FASES.some(f=>f.id===x.fa)?x:Object.assign({},x,{fa:"F1"}))})}
  if((o.v||0)<4){const m=a=>Array.isArray(a)&&a.length===7?[a[3],a[1],a[0],a[2],a[6],2,Math.round(((+a[4])+(+a[5]))/2)]:a;S2.rad=m(S2.rad);S2.rad0=m(S2.rad0);S2.radH=(S2.radH||[]).map(h=>Object.assign({},h,{v:m(h.v)}));
   const OF={"Saúde":"Cuidados médicos","Movimento":"Exercício","Mente":"Saúde mental","Autocuidado":"Plano"};S2.acoes=S2.acoes.map(x=>{const b=BASE.find(y=>y.id===x.id);return Object.assign({},x,{fr:b?b.fr:(OF[x.fr]||x.fr)})});
   S2.decs=(S2.decs||[]).concat([{id:"dv11",d:"2026-12-14",t:"Diário alimentar sai do app da nutri e vem para o painel",w:"O app pede cliques demais; aqui é 1 toque por refeição e o resumo da semana vai para a Júlia."}]);S2.v=4}
@@ -1983,7 +1984,7 @@ let plI=null;const plH=()=>{const h=new Date().getHours()+new Date().getMinutes(
 // ---------- planejamento financeiro (topo de Trabalho e Finanças) ----------
 const FIN0=[];
 const FGR=[["entra","O que entra","Recebido","Entrada"],["conta","Contas do mês","Pago","Conta"],["dia","Gastos do dia a dia","Pago","Gasto"],["guarda","Para guardar","Guardado","Meta"]];
-let fiY=null;const fiL=()=>S.fin||FIN0,fiMes=()=>fiY||today().slice(0,7),fiMais=(m,n)=>{const[a,b]=m.split("-").map(Number);return iso(new Date(a,b-1+n,1)).slice(0,7)},
+let fiY=null;const fiL=()=>S.fin||FIN0,fiMes=()=>{const m=fiY||today().slice(0,7);return m<FI0?FI0:m},fiMais=(m,n)=>{const[a,b]=m.split("-").map(Number);return iso(new Date(a,b-1+n,1)).slice(0,7)},
  fiVe=(x,m)=>x.de<=m&&(!x.fim||m<x.fim),fiVal=(x,m)=>{const k=Object.keys(x.v||{}).filter(q=>q<=m).sort().pop();return k?+x.v[k]:0},
  fiN=v=>v.toLocaleString("pt-BR",{minimumFractionDigits:Math.round(v*100)%100?2:0,maximumFractionDigits:2}),
  // aceita 1700, 1.700, 1.700,50 e 1700.50; devolve null se não for número
@@ -1991,7 +1992,7 @@ let fiY=null;const fiL=()=>S.fin||FIN0,fiMes=()=>fiY||today().slice(0,7),fiMais=
  mudaF=fn=>change(()=>{const l=JSON.parse(JSON.stringify(fiL()));S.fin=fn(l)||l});
 function drawFin(){const on=document.body.dataset.v==="trabalho";$("pf0").hidden=!on;if(!on)return;const m=fiMes(),L=fiL().filter(x=>fiVe(x,m)),T=$("fiT"),k=m+"|"+L.map(x=>x.id+x.g).join(),
   som=(g,f)=>L.filter(x=>g.includes(x.g)&&(!f||f(x))).reduce((t,x)=>t+fiVal(x,m),0),R=v=>"R$\u00a0"+fiN(Math.abs(v));
- $("fiM").textContent=pd(m+"-01").toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
+ $("pf0").querySelector('[data-fm="-1"]').disabled=m<=FI0;$("fiM").textContent=pd(m+"-01").toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
  const en=som(["entra"]),sa=som(["conta","dia"]),gu=som(["guarda"]),pg=som(["conta","dia"],x=>x.p?.[m]),so=Math.round((en-sa-gu)*100)/100;
  $("fiR").innerHTML=[[R(en),"entra no mês"],[R(sa),sa&&pg>=sa?"em contas e gastos, tudo pago":`em contas e gastos, falta pagar ${R(sa-pg)}`],[R(gu),"para guardar"],[R(so),so<0?"além do que entra":so?"sobra ainda sem destino":"tudo tem destino",so<0]].map(([v,t,n])=>`<div${n?' class="neg"':""}><strong>${v}</strong><small>${t}</small></div>`).join("");
  // só refaz as linhas quando muda a lista ou o mês, para não perder o toque nem o cursor
