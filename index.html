@@ -359,7 +359,7 @@ body.ro form:not(#comf),body.ro #addA,body.ro [data-adda],body.ro #undo,body.ro 
 .ruler{position:relative;height:44px;margin:18px 0 24px}.ruler .seg{position:absolute;top:0;height:8px;border-radius:99px}.ruler .m{position:absolute;top:12px;font-size:12.5px;color:var(--mut);border-left:1px solid var(--mut);padding-left:4px;height:26px;line-height:26px}.ruler .now{position:absolute;top:-8px;height:24px;width:3px;background:var(--ink)}.ruler .now b{position:absolute;top:-17px;left:-12px;font-size:12px}
 .soon{color:var(--prj);font-weight:700}
 .ms{position:relative;height:122px;margin:4px 0 8px;border-bottom:1px solid var(--line)}.ms>b{position:absolute;left:0;top:0;font-size:13px}.ms span{position:absolute;display:flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap;transform:translateX(-8px);cursor:pointer}.ms span.r{flex-direction:row-reverse;transform:translateX(calc(-100% + 8px))}.ms svg{width:16px;height:16px;flex:none}.ms .ln{position:absolute;bottom:0;width:1px;background:var(--line)}
-.seg2,.stt{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--pan)}.stt{margin:12px 0}.seg2 button,.stt button{border:0;border-radius:0;min-height:40px;background:transparent}.seg2 button.on,.stt button.on{background:var(--pri);color:var(--pri-ink)}
+.stt{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--pan)}.stt{margin:12px 0}.stt button{border:0;border-radius:0;min-height:40px;background:transparent}.stt button.on{background:var(--pri);color:var(--pri-ink)}
 .bar{position:relative;height:18px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%)}.bar i{position:absolute;top:3px;height:12px;border-radius:99px;background:color-mix(in srgb,var(--c) 28%,transparent)}.bar i.Feito{background:var(--c)}.bar i.Fazendo{background:repeating-linear-gradient(45deg,var(--c) 0 5px,color-mix(in srgb,var(--c) 45%,transparent) 5px 10px)}.bar i.opc{background:transparent;border:2px dashed var(--c)}.bar .now{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
 .kb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.col{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:10px;min-height:220px}.col h3{display:flex;justify-content:space-between;padding:2px 4px 6px}.col.warn{border-color:var(--acc)}
 .card{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-bottom:8px;cursor:grab}.card p{margin:0 0 4px;font-weight:500;line-height:1.3;cursor:pointer}.card .ac{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
@@ -490,7 +490,7 @@ body.ro .cab .cin,body.ro .corpo{grid-template-columns:minmax(0,1fr)}body.ro{--c
 :root{--bg:light-dark(#fff8ec,#17141f);--ink:light-dark(#2b2438,#f4effa);--mut:light-dark(#655d73,#b9b0c8);--pan:light-dark(#fff,#231f2e);--soft:light-dark(#fdf3e3,#2b2638);--line:light-dark(#efe5d6,#3a3449);--line2:light-dark(#e2d5c1,#4b4460);
 --tra:light-dark(#2461cc,#7fb0ff);--men:light-dark(#b84a08,#ffa566);--mov:light-dark(#127a55,#5fd6a4);--laz:light-dark(#8436b5,#cf9bf5);--rel:light-dark(#c92c62,#ff8fb3);--h1:#3a2a5c;--gold:#ffc83d;
 --ca:light-dark(#8a5a00,#ffc83d);--hb:#ffc83d;--hi:#2b2438;--he:#a3300f;--num:var(--ca);--pri:var(--ca);--pri-ink:light-dark(#fff,#17141f);--h2:var(--ca);--band:color-mix(in srgb,var(--ca) 13%,var(--pan))}
-body[data-v=trabalho]{--ca:var(--tra);--hb:#2461cc}body[data-v=estudos]{--ca:var(--men);--hb:#b84a08}body[data-v=saude]{--ca:var(--mov);--hb:#127a55}body[data-v=hobbies]{--ca:var(--laz);--hb:#8436b5}body[data-v=relacoes]{--ca:var(--rel);--hb:#c92c62}body[data-v=gestao]{--ca:light-dark(#5a5170,#c5bcd8);--hb:#5a5170}
+body[data-v=trabalho]{--ca:var(--tra);--hb:#2461cc}body[data-v=estudos]{--ca:var(--men);--hb:#b84a08}body[data-v=saude]{--ca:var(--mov);--hb:#127a55}body[data-v=hobbies]{--ca:var(--laz);--hb:#8436b5}body[data-v=relacoes]{--ca:var(--rel);--hb:#c92c62}
 body:not([data-v=hoje]){--hi:#fff;--he:#ffe38a}
 body{--num:var(--ca);--pri:var(--ca);--h2:var(--ca);--band:color-mix(in srgb,var(--ca) 13%,var(--pan))}
 .cab{background:var(--bg);color:var(--ink)}.brand,.aj{color:var(--ink)}.brand{font-size:21px}.brand span{font-weight:600}.save{color:var(--mut)}.save button,.aj{color:var(--ink);border-color:var(--line2);background:var(--pan)}
@@ -518,7 +518,7 @@ button,.btn,.sm{border-radius:999px}.rb,.x,.lgs .est{border-radius:10px}.sb{bord
 nav a.feito::after{content:"✓";font-size:14px;font-weight:700}
 @media(max-width:600px){.pss{gap:2px}.pss a{padding:4px 0}.pss i{width:48px;height:48px;font-size:22px}.pss b{font-size:13px}.pss span{font-size:12px}nav a.feito::after{position:absolute;top:4px;left:calc(50% + 14px);font-size:12px}}
 #v-ciclo .pan.cic{margin:0 0 16px}#v-ciclo .portas{margin-bottom:0}#v-ciclo.on~.view.on{margin-top:16px}.ph0 .ej{font-style:normal;font-size:22px}.cic>.ph0 h2{display:flex;align-items:center;gap:10px}
-.cin5{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 16px}.cin5 button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:4px;border:2px solid var(--line);background:var(--pan);font-family:"Fredoka","Instrument Sans",sans-serif;font-weight:500;font-size:15px;color:var(--ink)}.cin5 button:hover{border-color:var(--ca)}.cin5 i{font-style:normal;font-size:18px}
+.cin5{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:0 0 16px}.cin5 button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:4px;border:2px solid var(--line);background:var(--pan);font-family:"Fredoka","Instrument Sans",sans-serif;font-weight:500;font-size:15px;color:var(--ink)}.cin5 button:hover{border-color:var(--ca)}.cin5 i{font-style:normal;font-size:18px}
 .rsm{display:none;margin:0}.pan.cic.fec>.rsm:not(:empty){display:block!important}.pan.cic.fec:has(>.rsm:not(:empty))>.ph0{margin-bottom:14px!important;border-radius:20px 20px 0 0!important}.pan.cic.fec .ph0>.mut{display:block!important}#r2 span{display:block;padding:3px 0 3px 22px;position:relative}#r2 span::before{content:"";position:absolute;left:4px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--ca)}
 #c6:not(.fec){padding-bottom:0}#c6:not(.fec)>.ph0{margin-bottom:0;border-radius:20px}#cfr{width:100%}#c1 label[for=cfr]{display:block;margin:14px 0 4px}
 .obs{margin:0 0 12px;padding:0;list-style:none;counter-reset:o;display:grid;gap:8px}.obs li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center;counter-increment:o}.obs li::before{content:counter(o);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ca);color:var(--pri-ink);font-family:"Fredoka",sans-serif;font-weight:600}.obs textarea{width:100%;min-height:44px;height:44px;padding:10px 12px;resize:none;overflow:hidden;line-height:1.4;box-sizing:border-box}
@@ -594,10 +594,24 @@ nav a.hjm{display:none}@media(max-width:600px){nav#nav{grid-template-columns:rep
 .hdi{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.hdi legend{font-weight:600;font-size:14px;margin-bottom:4px}.hdi label{position:relative;margin:0;display:grid;place-items:center;min-height:44px;border:1px solid var(--line2);border-radius:10px;font-size:14px;cursor:pointer}.hdi input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.hdi label:has(:checked){background:var(--ca);color:var(--pri-ink);border-color:var(--ca)}.hdi label:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
 @media(max-width:700px){.hdc{display:grid}.hgr{--hh:50px;grid-template-columns:46px minmax(0,1fr)}.hgr .hd,.hgr .hcol:not(.v){display:none}.hbl{font-size:15px;padding:3px 9px}.hbl.cu{font-size:14px}.hbl small{font-size:13px}}
 @media print{#horP{break-inside:avoid}}
+/* v28: fichas do plano, quadro e indicadores */
+.tota{display:inline-block;min-width:24px;margin-left:4px;padding:1px 7px;border-radius:99px;background:var(--pan);border:1px solid color-mix(in srgb,var(--ca) 45%,var(--pan));color:var(--ink);font:600 13px/1.5 "Instrument Sans",system-ui,sans-serif;text-align:center}.h3m{margin:18px 0 10px;font-size:17px}.ph0+.h3m,h2+.h3m{margin-top:0}
+.obp{grid-column:2/-1}.obp .sm{white-space:normal;text-align:left;border-style:dashed}
+.fch{border:1px solid var(--line2);border-radius:16px;margin:0 0 10px;padding:0 16px}.fch[open]{padding-bottom:16px}.fch>summary{cursor:pointer;padding:12px 0!important}.fch>summary>span{display:inline-block;vertical-align:top;width:calc(100% - 24px)}.fch>summary small{display:block;font-weight:400;color:var(--mut);margin-top:2px}
+.mlg{margin:0 0 14px;display:grid;gap:0}.mlg>div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 16px;padding:10px 0;border-top:1px solid var(--line)}.mlg dt{font-weight:600;color:var(--ca)}.mlg dd{margin:0}.mlg ol,.ftk{margin:0;padding-left:22px}.ftk li{padding:4px 0}.ftk .nm small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.ktg{font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--ca) 16%,var(--pan));border-radius:6px;padding:0 6px}
+.xkb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}.kco{background:var(--soft);border:2px solid var(--line);border-radius:18px;padding:10px;min-height:160px}.kco.sob{border-color:var(--ca);border-style:dashed}.kco h3{margin:2px 4px 10px;font-size:16px}.kco>p{margin:0 4px;font-size:14px}
+.kcd{background:var(--pan);border:1px solid var(--line2);border-radius:14px;padding:10px 12px;margin-bottom:8px}.kcd[draggable]{cursor:grab}.kcd small{display:block;color:var(--mut);font-size:13px;line-height:1.35}.kcd .kob{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}.kac{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.view.on .kac .sm{padding-inline:11px;font-size:13px;white-space:nowrap;min-height:40px}.ktb{display:none}
+.ind{padding:12px 0;border-bottom:1px solid var(--line)}.ind:last-child{border-bottom:0}.inh,.inb{display:flex;justify-content:space-between;gap:12px;align-items:center}.inh strong{white-space:nowrap;color:var(--ca);font-family:"Fredoka",sans-serif;font-weight:600;font-size:18px}.ind .pb{margin:6px 0;height:10px}.inb small{color:var(--mut)}.inb .sm{flex:none}
+.fzn{font-weight:600;text-align:center}.pts{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.pts legend{margin-bottom:6px;font-size:14px;color:var(--mut)}.pts label{display:inline-flex;align-items:center;gap:8px;margin:0;padding:8px 12px;min-height:44px;border:1px solid var(--line2);border-radius:99px;color:var(--ink);font-size:15px;cursor:pointer}#erf .pts input{width:18px;height:18px;min-height:0;margin:0}.pts label:has(:checked){border-color:var(--ca);background:color-mix(in srgb,var(--ca) 14%,var(--pan))}
+.ixf{border:1px solid var(--line2);border-radius:14px;padding:12px;margin:0;display:grid;gap:8px}.ixf legend{font-weight:600;padding:0 6px}.ix2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px}.ix2 .lg{grid-column:1/-1}.ixf[data-tp=s] .nu{display:none}.ixf .sm{justify-self:start}#erf textarea{width:100%;box-sizing:border-box}.modal,dialog.box{z-index:30}
+#rk .sm{margin-top:6px}#ck,#c4{scroll-margin-top:0}
+@media(max-width:1100px) and (min-width:761px){.xkb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#e-mstt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border:0;border-radius:0;overflow:visible;background:none}#e-mstt button{border:1px solid var(--line2);border-radius:99px;min-height:44px}.xkb{grid-template-columns:minmax(0,1fr)}.kco:not(.at){display:none}.kco{border:0;background:none;padding:0}.kco h3{display:none}.ktb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:12px}.ktb button{flex-direction:column;gap:0;justify-content:center;padding:4px 0;font-size:12.5px;min-height:52px;border-radius:14px}.ktb b{font-size:16px}.ktb [aria-pressed=true]{background:var(--ca);color:var(--pri-ink);border-color:var(--ca)}.view.on .kac .sm{min-height:44px;flex:1;justify-content:center}.mlg>div{grid-template-columns:minmax(0,1fr)}.fch{padding-inline:12px}}
 /* listas sempre numeradas (pedido de 24/12/2026) */
-.lgs ul,#insl,#expl,[data-acts],#mar,#now,#psl,#e-now,#e-rk,#rk,#ct,#e-decs,#decs,#e-gate,#gat,#rcs,#sh section,#prof,#dims,#route,#e-route,#cql,#gul,#att2,#lzt-laz,#lzt-rel,#dlh,#dll,#hsem .hsm,#e-gantt .fsl{counter-reset:n}
-.lgs li,#insl>div,#expl>div,[data-acts]>.gr,#mar li,#now>.nx,#psl>.nx,#e-now>li,#e-rk>tr,#rk>tr,#ct>tr,#e-decs>.dec,#decs>.dec,#e-gate>li,#gat>.gat,#rcs>.rc,#sh label,#prof>div,#dims>a,#route>.st,#e-route>.st,#cql>.dec,#gul>.dec,#att2>tr,#lzt-laz>tr,#lzt-rel>tr,#dlh>.dln,#dll>.dln,#hsem .hsm>button{counter-increment:n}
-.lgs li .edt::before,#insl label::before,#expl label::before,[data-acts]>.gr .nm::before,#mar li>span::before,#now>.nx .nm::before,#psl>.nx .nm::before,#e-now>li .nm::before,#e-rk>tr>td:first-child::before,#rk .c1>b::before,#ct .c1>b::before,#e-decs>.dec>span:nth-child(2)::before,#decs>.dec>span:nth-child(2)>b::before,#e-gate label::before,#gat>.gat>b::before,#rcs>.rc>b::before,#prof label::before,#dims b::before,#route .st>b::before,#e-route .st>b::before,#cql>.dec>span:nth-child(2)::before,#gul>.dec>span:nth-child(2)::before,#att2 .c1>b::before,#lzt-laz .c1>b::before,#lzt-rel .c1>b::before,#dlh>.dln>span::before,#dll>.dln>span::before,#hsem .hsm>button::before{content:counter(n)". ";font-weight:600;font-variant-numeric:tabular-nums}
+.lgs ul,#insl,#expl,[data-acts],#mar,#now,#psl,#e-now,#e-rk,#rk,#decsH,#ct,#e-decs,#decs,#e-gate,#gat,#rcs,#sh section,#prof,#dims,#route,#e-route,#cql,#gul,#att2,#lzt-laz,#lzt-rel,#dlh,#dll,#hsem .hsm,#e-gantt .fsl{counter-reset:n}
+.lgs li,#insl>div,#expl>div,[data-acts]>.gr,#mar li,#now>.nx,#psl>.nx,#e-now>li,#e-rk>tr,#rk>tr,#ct>tr,#e-decs>.dec,#decs>.dec,#decsH>.dec,#e-gate>li,#gat>.gat,#rcs>.rc,#sh label,#prof>div,#dims>a,#route>.st,#e-route>.st,#cql>.dec,#gul>.dec,#att2>tr,#lzt-laz>tr,#lzt-rel>tr,#dlh>.dln,#dll>.dln,#hsem .hsm>button{counter-increment:n}
+.lgs li .edt::before,#insl label::before,#expl label::before,[data-acts]>.gr .nm::before,#mar li>span::before,#now>.nx .nm::before,#psl>.nx .nm::before,#e-now>li .nm::before,#e-rk>tr>td:first-child::before,#rk .c1>b::before,#ct .c1>b::before,#e-decs>.dec>span:nth-child(2)::before,#decs>.dec>span:nth-child(2)>b::before,#decsH>.dec>span:nth-child(2)>b::before,#e-gate label::before,#gat>.gat>b::before,#rcs>.rc>b::before,#prof label::before,#dims b::before,#route .st>b::before,#e-route .st>b::before,#cql>.dec>span:nth-child(2)::before,#gul>.dec>span:nth-child(2)::before,#att2 .c1>b::before,#lzt-laz .c1>b::before,#lzt-rel .c1>b::before,#dlh>.dln>span::before,#dll>.dln>span::before,#hsem .hsm>button::before{content:counter(n)". ";font-weight:600;font-variant-numeric:tabular-nums}
 #sh label input{order:-1}#sh label::before{content:counter(n)".";font-weight:600}
 ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-weight:600}
 .tot{display:inline-block;min-width:24px;margin-left:8px;padding:1px 7px;border-radius:99px;background:var(--pan);border:1px solid color-mix(in srgb,var(--ca) 45%,var(--pan));color:var(--ink);font:600 13px/1.5 "Instrument Sans",system-ui,sans-serif;text-align:center;vertical-align:middle}
@@ -614,7 +628,7 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
 <div class="cab"><div class="prg" aria-hidden="true"><i id="prg"></i></div><div class="cin"><div class="cmi">
   <div class="top">
     <a class="brand" href="#hoje" aria-label="Florescer: Coração da Floresta"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#e8590c"><ellipse cx="16" cy="8" rx="5.200" ry="7" transform="rotate(0 16 16)"/><ellipse cx="16" cy="8" rx="5.200" ry="7" transform="rotate(72 16 16)"/><ellipse cx="16" cy="8" rx="5.200" ry="7" transform="rotate(144 16 16)"/><ellipse cx="16" cy="8" rx="5.200" ry="7" transform="rotate(216 16 16)"/><ellipse cx="16" cy="8" rx="5.200" ry="7" transform="rotate(288 16 16)"/></g><circle cx="16" cy="16" r="4.200" fill="#ffc83d"/></svg><span>Florescer<small>Coração da Floresta</small></span></a>
-    <div class="save"><span id="sv">Carregando…</span><button class="sm" id="undo" disabled>Desfazer</button><a class="aj" href="#gestao" aria-label="Ajustes" title="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></a></div>
+    <div class="save"><span id="sv">Carregando…</span><button class="sm" id="undo" disabled>Desfazer</button></div>
   </div>
   <nav id="nav" aria-label="Áreas"><a href="#hoje" data-a="hoje" class="hjm" style="--c:#e8590c"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#e8590c" stroke="none"><ellipse cx="12" cy="6" rx="3.900" ry="5.200" transform="rotate(0 12 12)"/><ellipse cx="12" cy="6" rx="3.900" ry="5.200" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6" rx="3.900" ry="5.200" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6" rx="3.900" ry="5.200" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6" rx="3.900" ry="5.200" transform="rotate(288 12 12)"/></g><circle cx="12" cy="12" r="3.200" fill="#ffc83d" stroke="none"/></svg><span><span class="nl">Coração da <br>Floresta</span></span></a><a href="#trabalho" data-a="trabalho"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg><b>1</b><span><span class="nl">Trabalho e <br>Finanças</span></span></a><a href="#estudos" data-a="estudos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.5V17c3 2.5 9 2.5 12 0v-5.5"/></svg><b>2</b><span><span class="nl">Estudos e <br>Cursos</span></span></a><a href="#saude" data-a="saude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><b>3</b><span><span class="nl">Saúde e <br>Bem-estar</span></span></a><a href="#hobbies" data-a="hobbies"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><b>4</b><span><span class="nl">Lazer e <br>Hobbies</span></span></a><a href="#relacoes" data-a="relacoes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.500" cy="8" r="3.500"/><circle cx="17" cy="9.500" r="2.500"/><path d="M2 20c0-4 2.800-6.500 6.500-6.500S15 16 15 20M16 14.500c3.500-.5 6 1.500 6 5"/></svg><b>5</b><span><span class="nl">Relações e <br>Afetos</span></span></a></nav>
 </div></div></div>
@@ -628,7 +642,7 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
 <div class="subn" id="sub" role="navigation" aria-label="Telas da área"></div>
 
 <section class="view" id="v-ciclo">
-  <div class="cin5" id="cinav" role="navigation" aria-label="Partes desta aba"><button type="button" data-ir="c1"><b>A)</b><span>Agora</span><i aria-hidden="true">🔍</i></button><button type="button" data-ir="c2"><b>B)</b><span>Metas</span><i aria-hidden="true">🎯</i></button><button type="button" data-ir="c3"><b>C)</b><span>Passos</span><i aria-hidden="true">🗺️</i></button><button type="button" data-ir="c4"><b>D)</b><span>Evolução</span><i aria-hidden="true">📈</i></button><button type="button" data-ir="c5"><b>E)</b><span>Diário</span><i aria-hidden="true">📓</i></button><button type="button" data-ir="c6"><b>F)</b><span>Baú</span><i aria-hidden="true">🧰</i></button></div>
+  <div class="cin5" id="cinav" role="navigation" aria-label="Partes desta aba"><button type="button" data-ir="c1"><b>A)</b><span>Retrato</span><i aria-hidden="true">🔍</i></button><button type="button" data-ir="c2"><b>B)</b><span>Metas</span><i aria-hidden="true">🎯</i></button><button type="button" data-ir="c3"><b>C)</b><span>Plano</span><i aria-hidden="true">🗺️</i></button><button type="button" data-ir="ck"><b>D)</b><span>Fazer</span><i aria-hidden="true">🛠️</i></button><button type="button" data-ir="c4"><b>E)</b><span>Medir</span><i aria-hidden="true">📈</i></button><button type="button" data-ir="c5"><b>F)</b><span>Diário</span><i aria-hidden="true">📓</i></button><button type="button" data-ir="c6"><b>G)</b><span>Baú</span><i aria-hidden="true">🧰</i></button></div>
   <div class="pan cic" id="pl0"><div class="hrow ph0"><h2><span>Meu plano alimentar</span><i class="ej" aria-hidden="true">🍲</i></h2><a class="btn sm" href="#alimentacao">Ver tudo</a></div>
     <div class="plc" id="plc" role="group" aria-label="Refeições"></div><div id="plm"></div></div>
   <div class="pan cic" id="c1"><div class="hrow ph0"><h2><span>A) Retrato atual</span><i class="ej" aria-hidden="true">🔍</i></h2><span class="mut" id="radT"></span></div>
@@ -636,11 +650,17 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
     <div><p class="fra" id="r1"></p><p class="mut" id="radX" style="margin:0 0 12px"></p><div class="row"><a class="btn pri" href="#revisao" id="radM">Dar notas</a><button type="button" data-edx="">Editar pontos</button><button type="button" data-edx="" data-novo="1">+ Ponto</button><button type="button" id="radB">Usar como novo ponto de partida</button></div><div class="mc" id="radH"></div></div></div></div>
   <div class="pan cic" id="c2"><div class="hrow ph0"><h2><button type="button" class="rb" data-cf="2" aria-expanded="true"><span>B) Objetivos</span><i class="ej" aria-hidden="true">🎯</i></button></h2><span class="obh"><span class="mut" id="obT"></span><button type="button" class="sm" id="obE" data-obe>Editar</button><button type="button" class="sm" id="obA">+ Objetivo</button></span></div>
     <div id="obN" hidden><label for="obNt">Novo objetivo</label><textarea id="obNt" rows="2" maxlength="300" placeholder="Aonde você quer chegar?"></textarea><div class="row"><button type="button" class="pri" id="obNs">Adicionar</button><button type="button" id="obNc">Cancelar</button></div></div><p class="rsm" id="r2"></p>
-    <p class="mut" id="obX" style="margin:0 0 10px"></p><form id="obf"><ol class="obs" id="obL"></ol><button class="sm pri" type="submit">Está bom por este mês</button></form></div>
-  <div class="pan cic" id="c3"><div class="hrow ph0"><h2><span>C) Plano de ação</span><i class="ej" aria-hidden="true">🗺️</i></h2><button type="button" class="sm" id="pas" data-adda="Plano">+ Passo</button></div><div id="psl"></div></div>
-  <div class="pan cic" id="c4"><div class="hrow ph0"><h2><span>D) Monitoramento</span><i class="ej" aria-hidden="true">📈</i></h2><span class="mut" id="evT"></span></div><div class="ev3" id="ev3"></div><div class="ev8" id="ev8" role="img"></div><p class="mut" id="evN" style="margin:10px 0 0;font-size:13px"></p></div>
-  <div class="pan cic" id="c5"><div class="hrow ph0"><h2><span>E) Diário de bordo</span><i class="ej" aria-hidden="true">📓</i></h2></div><form class="dia" data-dia=""><div class="hum" role="group" aria-label="Humor (opcional)"><button type="button" data-hu="1" aria-pressed="false" aria-label="Muito mal" title="Muito mal">😞</button><button type="button" data-hu="2" aria-pressed="false" aria-label="Mal" title="Mal">😕</button><button type="button" data-hu="3" aria-pressed="false" aria-label="Mais ou menos" title="Mais ou menos">😐</button><button type="button" data-hu="4" aria-pressed="false" aria-label="Bem" title="Bem">🙂</button><button type="button" data-hu="5" aria-pressed="false" aria-label="Muito bem" title="Muito bem">😄</button></div><input maxlength="240" aria-label="O que aconteceu, em uma linha" placeholder="Uma linha já basta" required><button class="pri" type="submit">Anotar</button></form><div class="row" id="dq"></div><div id="dll"></div></div>
-  <div class="pan cic fec" id="c6"><div class="hrow ph0"><h2><button type="button" class="rb" data-cf="6" aria-expanded="false"><span>F) Baú</span><i class="ej" aria-hidden="true">🧰</i></button></h2><span class="mut" id="bauT">listas, materiais e detalhes</span></div></div>
+    <p class="mut" id="obX" style="margin:0 0 10px"></p><form id="obf"><ol class="obs" id="obL"></ol><button class="sm pri" type="submit">Está bom por este mês</button></form><div id="obF"></div></div>
+  <div class="pan cic" id="c3"><div class="hrow ph0"><h2><span>C) Plano de ação</span><i class="ej" aria-hidden="true">🗺️</i></h2><span class="mut" id="plT"></span></div>
+    <p class="mut" id="plX" style="margin:0 0 12px"></p><div id="fcl"></div>
+    <details class="mt" id="rkD"><summary>Riscos da área</summary><p class="mut" style="margin:0 0 8px">O que pode atrapalhar e o que fazer se acontecer. Toque no texto para editar.</p>
+      <div class="scroll"><table class="cards q3"><thead><tr><th>Risco e resposta</th><th>Prob.</th><th>Impacto</th><th>Status</th></tr></thead><tbody id="rk"></tbody></table></div>
+      <form class="form" id="rkf" style="margin-top:12px"><div class="full"><label for="rn">Novo risco</label><input id="rn" maxlength="140" required></div><div class="full"><label for="rr">O que fazer se acontecer</label><input id="rr" maxlength="200"></div><div><button type="submit">Adicionar</button></div></form></details></div>
+  <div class="pan cic" id="ck"><div class="hrow ph0"><h2><span>D) Execução</span><i class="ej" aria-hidden="true">🛠️</i></h2><button type="button" class="sm" data-adt="">+ Tarefa</button></div>
+    <div class="ktb" id="ktb" role="group" aria-label="Coluna"></div><div class="xkb" id="kbd"></div></div>
+  <div class="pan cic" id="c4"><div class="hrow ph0"><h2><span>E) Monitoramento</span><i class="ej" aria-hidden="true">📈</i></h2><span class="mut" id="evT"></span></div><h3 class="h3m">Indicadores do plano <span class="tota" id="inT"></span></h3><div id="inl"></div><h3 class="h3m">Ritmo</h3><div class="ev3" id="ev3"></div><div class="ev8" id="ev8" role="img"></div><p class="mut" id="evN" style="margin:10px 0 0;font-size:13px"></p></div>
+  <div class="pan cic" id="c5"><div class="hrow ph0"><h2><span>F) Diário de bordo</span><i class="ej" aria-hidden="true">📓</i></h2></div><form class="dia" data-dia=""><div class="hum" role="group" aria-label="Humor (opcional)"><button type="button" data-hu="1" aria-pressed="false" aria-label="Muito mal" title="Muito mal">😞</button><button type="button" data-hu="2" aria-pressed="false" aria-label="Mal" title="Mal">😕</button><button type="button" data-hu="3" aria-pressed="false" aria-label="Mais ou menos" title="Mais ou menos">😐</button><button type="button" data-hu="4" aria-pressed="false" aria-label="Bem" title="Bem">🙂</button><button type="button" data-hu="5" aria-pressed="false" aria-label="Muito bem" title="Muito bem">😄</button></div><input maxlength="240" aria-label="O que aconteceu, em uma linha" placeholder="Uma linha já basta" required><button class="pri" type="submit">Anotar</button></form><div class="row" id="dq"></div><div id="dll"></div><details class="mt" id="dcD"><summary>Decisões</summary><div id="decs"></div><form class="form" id="dcf" style="margin-top:12px"><div class="full"><label for="dct">Nova decisão</label><input id="dct" maxlength="140" required></div><div class="full"><label for="dcw">Por quê</label><input id="dcw" maxlength="200"></div><div><button type="submit">Registrar</button></div></form></details></div>
+  <div class="pan cic fec" id="c6"><div class="hrow ph0"><h2><button type="button" class="rb" data-cf="6" aria-expanded="false"><span>G) Baú</span><i class="ej" aria-hidden="true">🧰</i></button></h2><span class="mut" id="bauT">listas, materiais e detalhes</span></div></div>
   <div class="portas" id="portas"></div>
 </section>
 <section class="view" id="v-revisao">
@@ -653,7 +673,7 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
   <div class="pan" style="margin-bottom:16px"><h2>Diário de bordo</h2><form class="dia" data-dia="hoje"><div class="hum" role="group" aria-label="Humor (opcional)"><button type="button" data-hu="1" aria-pressed="false" aria-label="Muito mal" title="Muito mal">😞</button><button type="button" data-hu="2" aria-pressed="false" aria-label="Mal" title="Mal">😕</button><button type="button" data-hu="3" aria-pressed="false" aria-label="Mais ou menos" title="Mais ou menos">😐</button><button type="button" data-hu="4" aria-pressed="false" aria-label="Bem" title="Bem">🙂</button><button type="button" data-hu="5" aria-pressed="false" aria-label="Muito bem" title="Muito bem">😄</button></div><select class="dia-a" aria-label="Área"><option value="trabalho">Trabalho</option><option value="estudos">Estudos</option><option value="saude">Saúde</option><option value="hobbies">Hobbies</option><option value="relacoes">Relações</option></select><input maxlength="240" aria-label="O que aconteceu, em uma linha" placeholder="Uma linha já basta" required><button class="pri" type="submit">Anotar</button></form>
     <div class="qk" id="qk"><button type="button" data-q="est" style="--c:var(--men)">Estudei 45 min</button><button type="button" data-q="cam" style="--c:var(--mov)">Caminhei 30 min</button><button type="button" data-q="rel" style="--c:var(--rel)">Falei com alguém</button><button type="button" data-q="laz" style="--c:var(--laz)">Curti um hobby</button><button type="button" data-q="cq" style="--c:var(--tra)" aria-expanded="false">Avancei no trabalho</button></div>
     <form class="cqf" id="cqq" hidden><input id="cqqt" maxlength="160" aria-label="O que avancei no trabalho" placeholder="O que você entregou ou resolveu?"><button class="pri" type="submit">Registrar</button></form>
-    <details style="margin-top:14px"><summary>Últimas anotações</summary><div id="dlh"></div></details></div>
+    <details style="margin-top:14px"><summary>Últimas anotações</summary><div id="dlh"></div></details><details><summary>Decisões gerais</summary><div id="decsH"></div><form class="form" id="dcfH" style="margin-top:12px"><div class="full"><label for="dctH">Nova decisão</label><input id="dctH" maxlength="140" required></div><div class="full"><label for="dcwH">Por quê</label><input id="dcwH" maxlength="200"></div><div><button type="submit">Registrar</button></div></form></details></div>
   <div class="g2 ini2">
     <div class="pan"><div class="hrow"><h2>Monitoramento</h2><span class="mut" id="semT"></span></div><div class="pss" id="pss"></div><p id="pssM" role="status"></p><details><summary>Ver dia a dia</summary><div class="sem" id="sem"></div></details></div>
     <div class="pan"><div class="hrow"><h2>Retrato atual</h2><span class="mut" id="radGT"></span></div><div class="radc" id="radG" role="img"></div><p class="mut" id="radGX" style="margin:8px 0 12px;text-align:center"></p><div style="text-align:center"><a class="btn" href="#revisao" id="rvG">Fazer a revisão do mês</a></div></div>
@@ -663,7 +683,14 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
     <div class="hgr" id="hgr"></div>
     <div id="hsem"></div><p class="mut hle" id="hle"></p></div>
   <div class="pan mt"><div class="hrow"><h2>Plano de ação</h2><span class="mut">um passo por área</span></div><div id="now"></div></div>
+  <div class="pan mt"><div class="hrow"><h2>Execução</h2><span class="mut">em Fazendo, nas 5 áreas</span></div><div id="fzl"></div></div>
   <div class="pan mt"><h2>Objetivos até o fim de 2027</h2><ul class="mar" id="mar"></ul></div>
+  <div class="pan mt" id="ajw"><h2>App no celular e backup</h2><h3 class="h3m">Backup dos dados</h3><p class="bkinfo" id="bkInfo"></p><div class="row" style="margin:0 0 12px"><button class="sm pri" id="bkd">Baixar backup (.json)</button></div>
+      <details><summary>Backup em texto (copiar ou importar)</summary>
+        <textarea id="bk" rows="4" aria-label="Backup em JSON"></textarea>
+        <div class="row"><button class="sm" id="bkc">Copiar</button><button class="sm" id="bki">Importar</button><button class="sm" id="bkr">Plano original</button></div>
+      </details><h3 class="h3m">Pôr na tela do celular</h3><div class="ins2" data-ins hidden><button type="button" class="pri" data-inst>Instalar app</button><p class="ins-a" role="status" hidden></p></div>
+      <ul class="rules"><li><b>Android (Chrome):</b> abra pelo link de edição e toque em Instalar app. Se não aparecer, menu ⋮, "Adicionar à tela inicial".</li><li><b>iPhone (Safari):</b> abra pelo link de edição, Compartilhar, "Adicionar à Tela de Início".</li></ul></div>
 </section>
 
 <section class="view" id="v-trabalho">
@@ -695,12 +722,12 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
 
 <section class="ev" id="e-v-plano">
   <div class="bar0">
-    <div class="seg2" role="group" aria-label="Visualização"><button id="e-vg" class="on">Cronograma</button><button id="e-vk">Quadro</button></div>
+    
     <div class="chips" id="e-chips"></div>
     <button class="pri" id="e-addItem" style="margin-left:auto">+ Item</button>
   </div>
   <div id="e-gantt" class="pan lista"></div>
-  <div id="e-kanban" hidden><p class="mut" id="e-wip"></p><div class="kb" id="e-kb"></div></div>
+  
 </section>
 
 <section class="ev" id="e-v-diario">
@@ -773,7 +800,7 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
     </div>
     <div class="pan">
 
-      <details><summary>Ajustes e backup</summary>
+      <details><summary>Início, meta e backup dos estudos</summary>
         <div class="form" style="margin:8px 0">
           <div><label for="e-d0">Início do plano</label><input type="date" id="e-d0"></div>
           <div><label for="e-meta">Meta semanal (h)</label><input type="number" id="e-meta" min="1" max="30" step="0.5"></div>
@@ -793,7 +820,7 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
   <div class="bd">
     <div id="e-mview">
       <div class="stt" id="e-mstt" role="group" aria-label="Status"></div>
-      <div id="e-mbody"></div>
+      <div id="e-mbody"></div><div class="form" style="margin:0 0 12px"><div class="full"><label for="e-mob">Objetivo</label><select id="e-mob"></select></div></div>
       <form class="row" id="e-mlog"><input id="e-mlm" type="number" min="5" max="600" step="5" value="45" style="width:7em" aria-label="Minutos"><span class="mut">min hoje</span><button class="sm" type="submit">Registrar sessão</button></form>
     </div>
     <form class="form" id="e-mf" hidden>
@@ -877,6 +904,20 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
       <li>Hobbies e lazer e Cuidados médicos não são pilares da ACLM: entram pelo item 5 do WHO-5 ("dia a dia cheio de coisas que me interessam") e pela necessidade de avaliação médica e do teste genético.</li></ul></details>
   </div>
   <div class="mt"><div class="pan routew"><span class="eb">O ano</span><div class="hrow"><h2>Fases do ano</h2><span class="mut" id="routeT"></span></div><div class="route" id="route"></div></div></div>
+  <div class="g2 mt"><div class="pan"><h2>Regras da saúde</h2><ul class="rules">
+        <li>Semana ruim: uma caminhada já conta. Nada de compensar depois com excesso.</li>
+        <li>Três semanas paradas: replanejar sem culpa e conversar com o psicólogo.</li>
+        <li>Aumentar no máximo ~10% de minutos por semana.</li>
+        <li>Dor forte, falta de ar, tontura ou dor no peito: parar e procurar atendimento.</li>
+        <li>Dieta, suplementos e remédios só com os profissionais. Este painel organiza; não substitui consulta.</li>
+        <li>Nenhum alimento proibido: proibir alimenta o ciclo desejo, culpa e controle (Saúde, Alimentação).</li>
+        <li>Nada de jejum ou compensação depois de um exagero: a próxima refeição é normal. "Não é competição de compensação."</li>
+        <li>Medir sucesso por acordos com a nutri, energia e minutos ativos, não pela balança.</li>
+      </ul></div><div class="pan"><h2>Peso e medidas</h2><div class="form" style="margin:8px 0">
+        <div class="full"><label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="checkbox" id="spz" style="width:20px;min-height:0;height:20px">Mostrar peso e medidas (só se a nutri concordar)</label></div>
+        <div class="pz"><label for="sa">Altura (m)</label><input type="number" id="sa" min="1.2" max="2.2" step="0.01"></div>
+        <div class="pz"><label for="sp">Peso inicial (kg)</label><input type="number" id="sp" min="40" max="250" step="0.1"></div>
+      </div></div></div>
   <div class="pan mt"><h2>Objetivo do plano de saúde</h2><p style="margin:0">Cuidar da saúde de forma gradual e gentil: pôr as consultas em dia, melhorar a relação com a comida junto com a nutri, transformar a caminhada até o trabalho em hábito e chegar a uma atividade de que goste. Sem culpa, sem compensação e respeitando a recuperação emocional.</p></div>
   <div class="pan mt"><div class="hrow"><h2>Ações do ano</h2><button class="sm" id="addA">+ Ação</button></div>
   <div class="bar0"><div class="chips" id="chips"></div></div>
@@ -1110,65 +1151,21 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
 </div>
 </section>
 
-<section class="view" id="v-gestao">
-  <div class="pan">
-    <h2>Riscos de trabalho, saúde e vida</h2><p class="mut" style="margin:0 0 8px">Riscos e decisões dos cursos ficam na <a href="#est-gestao">gestão dos estudos</a>.</p>
-    <div class="scroll"><table class="cards q3"><thead><tr><th>Risco e resposta</th><th>Prob.</th><th>Impacto</th><th>Status</th></tr></thead><tbody id="rk"></tbody></table></div>
-    <form class="form" id="rkf" style="margin-top:12px"><div class="full"><label for="rn">Novo risco</label><input id="rn" maxlength="140" required></div><div class="full"><label for="rr">Resposta</label><input id="rr" maxlength="200"></div><div><button type="submit">Adicionar</button></div></form>
-  </div>
-  <div class="pan mt">
-    <h2>Decisões</h2>
-    <div id="decs"></div>
-    <form class="form" id="dcf" style="margin-top:12px"><div class="full"><label for="dct">Nova decisão</label><input id="dct" maxlength="140" required></div><div class="full"><label for="dcw">Por quê</label><input id="dcw" maxlength="200"></div><div><button type="submit">Registrar</button></div></form>
-  </div>
-  <div class="g2 mt">
-    <div class="pan">
-      <h2>Pôr na tela do celular</h2>
-      <div class="ins2" data-ins hidden><button type="button" class="pri" data-inst>Instalar app</button><p class="ins-a" role="status" hidden></p></div>
-      <ul class="rules"><li><b>Android (Chrome):</b> abra pelo link de edição e toque em Instalar app. Se não aparecer, menu ⋮, "Adicionar à tela inicial".</li><li><b>iPhone (Safari):</b> abra pelo link de edição, Compartilhar, "Adicionar à Tela de Início".</li></ul>
-    </div>
-    <div class="pan">
-      <h2>Regras da saúde</h2>
-      <ul class="rules">
-        <li>Semana ruim: uma caminhada já conta. Nada de compensar depois com excesso.</li>
-        <li>Três semanas paradas: replanejar sem culpa e conversar com o psicólogo.</li>
-        <li>Aumentar no máximo ~10% de minutos por semana.</li>
-        <li>Dor forte, falta de ar, tontura ou dor no peito: parar e procurar atendimento.</li>
-        <li>Dieta, suplementos e remédios só com os profissionais. Este painel organiza; não substitui consulta.</li>
-        <li>Nenhum alimento proibido: proibir alimenta o ciclo desejo, culpa e controle (Saúde, Alimentação).</li>
-        <li>Nada de jejum ou compensação depois de um exagero: a próxima refeição é normal. "Não é competição de compensação."</li>
-        <li>Medir sucesso por acordos com a nutri, energia e minutos ativos, não pela balança.</li>
-      </ul>
-    </div>
-    <div class="pan" id="ajw">
-      <h2>Ajustes e backup</h2>
-      
-      <div class="form" style="margin:8px 0">
-        <div class="full"><label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="checkbox" id="spz" style="width:20px;min-height:0;height:20px">Mostrar peso e medidas (só se a nutri concordar)</label></div>
-        <div class="pz"><label for="sa">Altura (m)</label><input type="number" id="sa" min="1.2" max="2.2" step="0.01"></div>
-        <div class="pz"><label for="sp">Peso inicial (kg)</label><input type="number" id="sp" min="40" max="250" step="0.1"></div>
-      </div>
-      <p class="bkinfo" id="bkInfo"></p><div class="row" style="margin:0 0 12px"><button class="sm pri" id="bkd">Baixar backup (.json)</button></div>
-      <details><summary>Backup em texto (copiar ou importar)</summary>
-        <textarea id="bk" rows="4" aria-label="Backup em JSON"></textarea>
-        <div class="row"><button class="sm" id="bkc">Copiar</button><button class="sm" id="bki">Importar</button><button class="sm" id="bkr">Plano original</button></div>
-      </details>
-    </div>
-  </div>
-</section>
 
-<footer class="foot">v27 · 25/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
+
+<footer class="foot">v28 · 25/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
 </div>
 </div></div>
 
 <dialog class="box" id="modal" aria-labelledby="mt">
   <div class="hd" id="mhd"><h2 id="mt" style="margin:0">Ação</h2></div>
   <div class="bd"><form class="form" id="mf">
-    <div class="full"><label for="mtt">Ação</label><input id="mtt" maxlength="140" required></div>
+    <div class="full"><label for="mtt">Tarefa</label><input id="mtt" maxlength="140" required></div>
+    <div class="full"><label for="mob">Objetivo</label><select id="mob"></select></div>
     <div><label for="mfr">Frente</label><select id="mfr"></select></div>
     <div><label for="mfa">Fase</label><select id="mfa"></select></div>
     <div><label for="mpz">Prazo</label><input type="date" id="mpz"></div>
-    <div><label for="mst">Status</label><select id="mst"></select></div>
+    <div><label for="mst">Coluna no quadro</label><select id="mst"></select></div>
     <div class="full"><label for="mn">Nota</label><textarea id="mn" rows="3" maxlength="400"></textarea></div>
     <div class="full row" style="margin:0"><button class="pri" type="submit">Salvar</button><button type="button" id="mcl">Fechar</button><button type="button" id="mdel" style="margin-left:auto">Excluir</button></div>
   </form></div>
@@ -1353,8 +1350,8 @@ function render(){
  // gestão
  const PR=["Baixa","Média","Alta"],IM=["Baixo","Médio","Alto"],RS=["Aberto","Mitigado","Fechado"];
  const sel=(id,k,arr,v)=>`<select data-rk="${esc(id)}" data-k="${k}" aria-label="${{p:"Probabilidade",i:"Impacto",s:"Status"}[k]}">${arr.map(o=>`<option ${o===v?"selected":""}>${o}</option>`).join("")}</select>`;
- $("rk").innerHTML=S.riscos.map(r=>`<tr><td class="c1" style="padding-right:0"><b style="font-weight:600">${esc(r.t)}</b><small class="mut" style="display:block">${esc(r.r)}</small></td><td data-th="Prob.">${sel(r.id,"p",PR,r.p)}</td><td data-th="Impacto">${sel(r.id,"i",IM,r.i)}</td><td data-th="Status">${sel(r.id,"s",RS,r.s)}</td></tr>`).join("");
- $("decs").innerHTML=S.decs.map(d=>`<div class="dec"><span class="mut">${fdl(d.d)}</span><span><b style="font-weight:600">${esc(d.t)}</b><small>${esc(d.w)}</small></span><button class="x" data-ddc="${esc(d.id)}" aria-label="Excluir decisão">×</button></div>`).join("");
+ {const V=document.body.dataset.v;$("rk").innerHTML=S.riscos.filter(r=>rdA(r)===V).map(r=>`<tr><td class="c1" style="padding-right:0"><b style="font-weight:600">${esc(r.t)}</b><small class="mut" style="display:block">${esc(r.r)}</small><button type="button" class="sm" data-erd="riscos:${esc(r.id)}">Editar</button></td><td data-th="Prob.">${sel(r.id,"p",PR,r.p)}</td><td data-th="Impacto">${sel(r.id,"i",IM,r.i)}</td><td data-th="Status">${sel(r.id,"s",RS,r.s)}</td></tr>`).join("")||'<tr><td colspan="4" class="mut">Nenhum risco anotado nesta área.</td></tr>';
+ const dH=k=>[...S.decs].filter(d=>rdA(d)===k).sort((p,q)=>p.d<q.d?1:-1).map(d=>`<div class="dec"><span class="mut">${fdl(d.d)}</span><span><b style="font-weight:600">${esc(d.t)}</b><small>${esc(d.w)}</small></span><button type="button" class="sm" data-erd="decs:${esc(d.id)}">Editar</button></div>`).join("")||'<p class="mut" style="margin:0">Nenhuma decisão anotada.</p>';$("decs").innerHTML=dH(V);$("decsH").innerHTML=dH("hoje")}
  $("spz").checked=!!S.pz;drawComb();drawRad();drawExtra();drawRel();drawProf();drawExpl();drawLst();
  {const d30=pd(today());d30.setDate(d30.getDate()-29);const a30=iso(d30),c30=g=>S.gt.filter(x=>x.g===g&&x.d>=a30).length;
   $("gat").innerHTML=GAT.map(([a,b])=>`<div class="gat"><b>${a}${c30(a)?`<span class="gn">${c30(a)}x</span>`:""}</b><span>${b}</span></div>`).join("");
@@ -1463,9 +1460,11 @@ $("hsw").onclick=()=>{const on=$("hgr").classList.toggle("sm7");$("hdc").classLi
 // quem passa da meia-noite continua no dia seguinte
 const hPar=d=>hr0().flatMap(b=>{const i=hmin(b.i),f=hmin(b.f),o=[];if(f>i){if(b.d.includes(d))o.push([b,i,f])}else{if(b.d.includes(d))o.push([b,i,1440]);if(f&&b.d.includes((d+6)%7))o.push([b,0,f])}return o}).sort((x,y)=>x[1]-y[1]||y[2]-x[2]);
 // total de itens ao lado do título de cada lista
-const LTOT=["#insl>div","#expl>div","[data-acts]>.gr","#mar>li","#gat>.gat","#rcs>.rc","#rk>tr","#ct>tr","#decs>.dec","#e-rk>tr","#e-decs>.dec","#cql>.dec","#gul>.dec","#att2>tr","#lzt-laz>tr","#lzt-rel>tr","#sh>section>label",".lgs ul>li","ul.rules>li","#prof>div"];
+// de qual aba é um risco ou decisão; os antigos, sem marca, são achados pelo assunto
+const rdA=x=>x.a||(!x.tb?"saude":/mestrado/i.test(x.t)?"estudos":/painel/i.test(x.t)?"hoje":"trabalho");
+const LTOT=["#decsH>.dec","#insl>div","#expl>div","[data-acts]>.gr","#mar>li","#gat>.gat","#rcs>.rc","#rk>tr","#ct>tr","#decs>.dec","#e-rk>tr","#e-decs>.dec","#cql>.dec","#gul>.dec","#att2>tr","#lzt-laz>tr","#lzt-rel>tr","#sh>section>label",".lgs ul>li","ul.rules>li","#prof>div"];
 function numL(){document.querySelectorAll(".tot").forEach(x=>x.remove());const M=new Map(),som=(h,n)=>h&&M.set(h,(M.get(h)||0)+n);
- LTOT.forEach(q=>{const P=new Map(),R=q[0]==="u";document.querySelectorAll(q).forEach(x=>{if(!x.querySelector("td[colspan]"))P.set(x.parentElement,(P.get(x.parentElement)||0)+1)});P.forEach((n,c)=>{const l=c.closest(".lst");if(l){som(c.previousElementSibling,n);som(l.querySelector("h3"),n)}else if(c.tagName==="SECTION")som(c.querySelector("h3"),n);else if(c.id==="gul")som(c.closest("details").querySelector("summary"),n);else{const h=c.closest(".pan")?.querySelector("h2,h3");if(!R||!/[0-9]/.test(h?.firstChild?.textContent+h?.textContent))som(h,n)}})});
+ LTOT.forEach(q=>{const P=new Map(),R=q[0]==="u";document.querySelectorAll(q).forEach(x=>{if(!x.querySelector("td[colspan]"))P.set(x.parentElement,(P.get(x.parentElement)||0)+1)});P.forEach((n,c)=>{const l=c.closest(".lst");if(l){som(c.previousElementSibling,n);som(l.querySelector("h3"),n)}else if(c.tagName==="SECTION")som(c.querySelector("h3"),n);else if(["gul","rk","decs","decsH"].includes(c.id))som(c.closest("details").querySelector("summary"),n);else{const h=c.closest(".pan")?.querySelector("h2,h3");if(!R||!/[0-9]/.test(h?.firstChild?.textContent+h?.textContent))som(h,n)}})});
  M.forEach((n,h)=>(h.querySelector(".rb")||h).insertAdjacentHTML("beforeend",`<span class="tot" title="${n} ${pl(n,"item","itens")}">${n}</span>`))}
 function drawHor(){if(!$("hgr"))return;const L=hr0(),dia=L.filter(b=>b.d.length),nor=dia.filter(b=>hmin(b.f)>hmin(b.i)),h0=Math.floor(Math.min(420,...nor.map(b=>hmin(b.i)))/60),h1=dia.length>nor.length?24:Math.ceil(Math.max(1380,...nor.map(b=>hmin(b.f)))/60),t=wd(),v=hDia??t,ag=new Date().getHours()*60+new Date().getMinutes(),y=m=>`calc(${(m-h0*60)/60}*var(--hh))`,cor=a=>`var(--${HAO().find(h=>h[0]===a)?.[2]||"mut"})`;
  $("hdc").innerHTML=DS.map((n,i)=>`<button type="button" data-hd="${i}" class="${i===t?"t":""}" aria-pressed="${i===v}" aria-label="${DSL[i]}${i===t?", hoje":""}">${n}</button>`).join("");
@@ -1518,8 +1517,9 @@ $("atf").onsubmit=e=>{e.preventDefault();addAt($("at").value,$("am").value,$("ae
 $("q1").onclick=()=>{addAt(TIPOS[0],30,"Moderado","");toast("30 min registrados")};
 $("q2").onclick=()=>{addAt(TIPOS[0],60,"Moderado","ida e volta");toast("60 min registrados")};
 $("cnf").onsubmit=e=>{e.preventDefault();const t=$("cnt").value.trim();if(!t)return;change(()=>S.cons.push({id:uid("k"),t,s:"A marcar",dm:"",px:"",fq:$("cnfq").value.trim()||"—",n:""}));$("cnt").value=$("cnfq").value=""};
-$("rkf").onsubmit=e=>{e.preventDefault();change(()=>S.riscos.push({id:uid("r"),t:$("rn").value.trim(),r:$("rr").value.trim(),p:"Média",i:"Médio",s:"Aberto",tb:1}));$("rn").value=$("rr").value=""};
-$("dcf").onsubmit=e=>{e.preventDefault();change(()=>S.decs.push({id:uid("d"),d:today(),t:$("dct").value.trim(),w:$("dcw").value.trim(),tb:1}));$("dct").value=$("dcw").value=""};
+$("rkf").onsubmit=e=>{e.preventDefault();change(()=>S.riscos.push({id:uid("r"),t:$("rn").value.trim(),r:$("rr").value.trim(),p:"Média",i:"Médio",s:"Aberto",tb:1,a:document.body.dataset.v}));$("rn").value=$("rr").value=""};
+$("dcf").onsubmit=e=>{e.preventDefault();change(()=>S.decs.push({id:uid("d"),d:today(),t:$("dct").value.trim(),w:$("dcw").value.trim(),tb:1,a:document.body.dataset.v}));$("dct").value=$("dcw").value=""};
+$("dcfH").onsubmit=e=>{e.preventDefault();change(()=>S.decs.push({id:uid("d"),d:today(),t:$("dctH").value.trim(),w:$("dcwH").value.trim(),tb:1,a:"hoje"}));$("dctH").value=$("dcwH").value=""};
 $("spz").onchange=()=>change(()=>S.pz=$("spz").checked);
 $("wkPrev").onclick=()=>{wOff--;drawComb()};$("wkNext").onclick=()=>{if(wOff<0){wOff++;drawComb()}};
 
@@ -1538,16 +1538,18 @@ $("csv").onclick=async()=>{const q=v=>{v=String(v??"");return/[;"\n]/.test(v)?'"
 // ficha da ação
 $("mfr").innerHTML=Object.keys(FR).map(f=>`<option>${f}</option>`).join("");
 $("mfa").innerHTML=FASES.map(f=>`<option value="${f.id}">${f.n} · ${f.t}</option>`).join("");
-$("mst").innerHTML=ST.map(s=>`<option>${s}</option>`).join("");
-function openA(id){editId=id;const x=S.acoes.find(y=>y.id===id)||{t:"",fr:newFr||"Plano",fa:curF().id,pz:"",s:"A fazer",n:""};
- $("mt").textContent=id?"Ação":"Nova ação";$("mhd").style.setProperty("--c",cv(x.fr));$("mtt").value=x.t;$("mfr").value=x.fr;$("mfa").value=x.fa;$("mpz").value=x.pz||"";$("mst").value=x.s;$("mn").value=x.n||"";$("mdel").hidden=!id;opener=document.activeElement;$("modal").showModal();$("mtt").focus()}
+// colunas do quadro; "Em espera" fica em Fazendo, com etiqueta
+const KOP=[["bk","Backlog"],["pr","Prioridades"],["fz","Fazendo"],["es","Em espera"],["fe","Feito"]];
+$("mst").innerHTML=KOP.map(([v,n])=>`<option value="${v}">${n}</option>`).join("");$("mfr").addEventListener("change",()=>{$("mob").innerHTML=obOpt(area({fr:$("mfr").value}),"")});
+let newOb="";function openA(id){editId=id;const x=S.acoes.find(y=>y.id===id)||{t:"",fr:newFr||"Plano",fa:curF().id,pz:"",s:"A fazer",n:""};
+ $("mt").textContent=id?"Tarefa":"Nova tarefa";{const a=area(x);$("mob").innerHTML=obOpt(a,id?obDe(x,a):newOb)}$("mhd").style.setProperty("--c",cv(x.fr));$("mtt").value=x.t;$("mfr").value=x.fr;$("mfa").value=x.fa;$("mpz").value=x.pz||"";$("mst").value=id?(x.s==="Em espera"?"es":kCol(kA(x))):"bk";$("mst")._v=id?$("mst").value:"";$("mn").value=x.n||"";$("mdel").hidden=!id;opener=document.activeElement;$("modal").showModal();$("mtt").focus()}
 let opener=null;const closeM=()=>$("modal").open&&$("modal").close();$("modal").addEventListener("close",()=>{opener?.isConnected&&opener.focus()});
 $("addA").onclick=()=>openA(null);
 $("mcl").onclick=closeM;
 $("modal").onclick=e=>{if(e.target===$("modal"))closeM()};
-$("mf").onsubmit=e=>{e.preventDefault();const v={t:$("mtt").value.trim(),fr:$("mfr").value,fa:$("mfa").value,pz:$("mpz").value,s:$("mst").value,n:$("mn").value.trim()};
- change(()=>{if(editId)Object.assign(S.acoes.find(y=>y.id===editId),v);else S.acoes.push(Object.assign({id:uid("a")},v))});closeM();toast("Salvo")};
-$("mdel").onclick=()=>{change(()=>S.acoes=S.acoes.filter(y=>y.id!==editId));closeM();toast("Ação excluída.",1)};
+$("mf").onsubmit=e=>{e.preventDefault();const v={t:$("mtt").value.trim(),fr:$("mfr").value,fa:$("mfa").value,pz:$("mpz").value,n:$("mn").value.trim(),ob:$("mob").value},co=$("mst").value;if(!v.t)return;
+ change(()=>{objW(area(v));let x=editId&&S.acoes.find(y=>y.id===editId);if(x)Object.assign(x,v);else{x=Object.assign({id:uid("a"),s:"A fazer"},v);S.acoes.push(x)}if(co!==$("mst")._v)poeCol(x,co)});closeM();toast("Salvo",1)};
+$("mdel").onclick=()=>{change(()=>S.acoes=S.acoes.filter(y=>y.id!==editId));closeM();toast("Tarefa excluída",1)};
 
 // área: [telas da área], cada tela = [hash, rótulo, título, descrição, seções visíveis]
 const PROF=[["psi","Psicoterapia",""],["nut","Nutricionista","Júlia Bogater"],["edu","Educador físico ou personal",""],["oft","Oftalmologista",""],["cli","Clínico geral ou médico da família",""],["den","Dentista",""]];
@@ -1575,12 +1577,11 @@ $("v-sonhos").addEventListener("click",e=>{const x=e.target.closest("button");if
 const AREAS={
  hoje:[["hoje","Coração da Floresta","Hoje","",["hoje"]],["revisao","Revisão do mês","Revisão do *mês*","As 5 áreas de uma vez, uns dois minutos",["revisao"],"hoje"]],
  trabalho:[["trabalho","Trabalho e Finanças","Trabalho e *finanças*","Contrato, reserva e as vitórias do dia a dia",["trabalho"]]],
- estudos:[["estudos","Estudos e Cursos","Estudos e *cursos*","Um curso de cada vez, sem pressa",["estudos"]],["est-plano","Cronograma","Cronograma de *estudos*","Cada curso com data, horas e situação",["estudos"]],["est-diario","Diário","Diário de *estudos*","Sessões registradas e horas por semana",["estudos"]],["mestrado","Mestrado","*Mestrado* na FGV","FGV EAESP, linha TEPP: o caminho até a inscrição",["mestrado"]],["est-gestao","Gestão","Gestão dos *estudos*","Sprint, riscos, provas pagas e decisões",["estudos"],"gestao"]],
+ estudos:[["estudos","Estudos e Cursos","Estudos e *cursos*","Um curso de cada vez, sem pressa",["estudos"]],["est-plano","Cronograma","Cronograma de *estudos*","Cada curso com data, horas e situação",["estudos"]],["est-diario","Diário","Diário de *estudos*","Sessões registradas e horas por semana",["estudos"]],["mestrado","Mestrado","*Mestrado* na FGV","FGV EAESP, linha TEPP: o caminho até a inscrição",["mestrado"]],["est-gestao","Gestão","Gestão dos *estudos*","Sprint, riscos, provas pagas e decisões",["estudos"]]],
  saude:[["saude","Saúde e Bem-estar","Saúde e *bem-estar*","Um passinho por semana já conta",["plano"]],["alimentacao","Alimentação","Minha *alimentação*","Plano da Júlia, diário rápido, acordos e gatilhos",["alimentacao"]],["exercicio","Exercício","Meu *exercício*","Minutos ativos, registros e a meta da OMS",["exercicio"]],["sono","Sono e mente","Sono e *mente*","Descanso, humor e bem-estar",["sono","mente"]],["cuidados","Médico","Cuidados *médicos*","Quem cuida de mim, consultas, relatório e teste genético",["cuidados"]],["relatorio","Relatório","Relatório *mensal*","Para imprimir, mandar print ou compartilhar com quem cuida de mim",["relatorio"],"cuidados"]],
  hobbies:[["hobbies","Lazer e Hobbies","Lazer e *hobbies*","Aqui não tem meta: é só para curtir",["lazer","sonhos"]]],
- relacoes:[["relacoes","Relações e Afetos","Relações e *afetos*","Um oi já vale",["relacoes"]]],
- gestao:[["gestao","Ajustes","Riscos, regras e *ajustes*","Riscos, decisões, regras e backup",["gestao"]]]};
-const ALIAS={genetica:"cuidados",painel:"hoje",plano:"saude",registros:"saude",consultas:"cuidados",guia:"alimentacao",vida:"hobbies",sonhos:"hobbies",lazer:"hobbies",mente:"sono",checkin:"saude",mais:"gestao"};
+ relacoes:[["relacoes","Relações e Afetos","Relações e *afetos*","Um oi já vale",["relacoes"]]]};
+const ALIAS={genetica:"cuidados",painel:"hoje",plano:"saude",registros:"saude",consultas:"cuidados",guia:"alimentacao",vida:"hobbies",sonhos:"hobbies",lazer:"hobbies",mente:"sono",checkin:"saude",mais:"hoje",gestao:"hoje"};
 const FX=[["Veio aos poucos","Veio de repente"],["Topo vários alimentos","Quero algo específico"],["Consigo esperar","É urgente, tem que ser agora"],["Faz horas que comi","Veio depois de algo que me incomodou"],["Costuma passar quando como","Costuma continuar depois de comer"]];
 const RF=["Sem fome.","Sem sinais físicos de fome.","Ainda sem sinais físicos de fome.","Neutro: nem com fome, nem saciado.","Dependendo da situação ou do alimento, poderia até comer.","Começando a ter fome: olho o relógio e planejo o que vou comer.","Fome com sinais físicos: estômago roncando baixo, sensação de vazio.","Muita fome: estômago roncando alto, fraqueza, tontura ou dor de cabeça.","Faminto: a fome até parece que passou; mau humor.","MUITA fome: capaz de comer qualquer coisa que passar na frente."];
 const RS2=["Com fome.","Ainda com fome.","Começo a sentir a comida chegando no estômago.","O vazio começa a ser preenchido.","Neutro: nem com fome, nem saciado.","Confortável, mas caberia mais um pouquinho.","Um pouco desconfortável: satisfeito, só comeria um docinho.","Cheio: sensação desagradável no estômago.","Muito cheio: dor abdominal, nenhuma posição fica boa.","Estufado: náusea ou dificuldade para respirar."];
@@ -1678,30 +1679,30 @@ function heroSub(){const t=today();
  if(t<"2027-01-01"){const n=days(t,"2027-01-01");return`${n===1?"Falta 1 dia":`Faltam ${n} dias`} para 2027.`}
  return t>"2027-12-31"?"":`Semana ${Math.floor(days("2027-01-01",t)/7)+1} de 2027.`}
 // cartões recolhidos: cada tela abre só o essencial; o que ele abrir fica aberto neste navegador
-const ABERTOS=["Plano de ação","Meus horários","Diário de bordo","Retrato atual","Monitoramento","Registrar sessão","Horas por semana","Passos até a inscrição","Sprint de 14 dias","Quanto tenho dormido","Humor e energia","Meu plano alimentar: o que comi","Acordos com a nutri","Minutos ativos por semana","Atividade","Quem cuida de mim","Consultas e exames","Ajustes e backup"];
+const ABERTOS=["Plano de ação","Meus horários","Diário de bordo","Retrato atual","Monitoramento","Registrar sessão","Horas por semana","Passos até a inscrição","Sprint de 14 dias","Quanto tenho dormido","Humor e energia","Meu plano alimentar: o que comi","Acordos com a nutri","Minutos ativos por semana","Atividade","Quem cuida de mim","Consultas e exames","Execução"];
 let AB={};try{AB=JSON.parse(localStorage.getItem("vida-abertos")||"{}")}catch(e){}
 const marca=(p,on)=>{p.classList.toggle("fec",!on);p.querySelector(".rb").setAttribute("aria-expanded",on)},abre=p=>{if(p?.dataset.rk)marca(p,true)};
 document.querySelectorAll(".view:not(#v-relatorio) .pan:not(.cic)").forEach(p=>{let c=p.firstElementChild;if(c?.classList.contains("eb"))c=c.nextElementSibling;const h=c?.tagName==="H2"?c:c?.classList.contains("hrow")?c.querySelector("h2"):null;if(!h||h.id==="e-nowT")return;
  const t=h.textContent.trim(),k=p.closest(".view").id+"|"+t;c.classList.add("ph0");p.dataset.rk=k;const b=document.createElement("button");b.type="button";b.className="rb";b.append(...h.childNodes);h.append(b);
  marca(p,AB[k]??ABERTOS.some(x=>x===t||t.startsWith(x+" ·")));
  c.addEventListener("click",e=>{if(e.target.closest("button:not(.rb),select,input,a"))return;const on=p.classList.contains("fec");marca(p,on);AB[k]=on;try{localStorage.setItem("vida-abertos",JSON.stringify(AB))}catch(x){}if(on)drawRadG()})});
-const EMO={hoje:"👋",trabalho:"💼",estudos:"📚",saude:"🌱",hobbies:"🎸",relacoes:"💛",gestao:"🔧"};
-const EJ={"est-plano":"🗓️","est-diario":"✍️",mestrado:"🎓",alimentacao:"🍲",exercicio:"🚶",sono:"🌙",cuidados:"🩺"};
+const EMO={hoje:"👋",trabalho:"💼",estudos:"📚",saude:"🌱",hobbies:"🎸",relacoes:"💛"};
+const EJ={"est-gestao":"🧭","est-plano":"🗓️","est-diario":"✍️",mestrado:"🎓",alimentacao:"🍲",exercicio:"🚶",sono:"🌙",cuidados:"🩺"};
 // confete quando registra algo ou conclui uma ação
 function confete(x,y){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const C=["#2461cc","#e8590c","#1fa574","#a44bd8","#e8447a","#ffc83d"];for(let i=0;i<18;i++){const e=document.createElement("i");e.className="cf";e.style.cssText=`left:${x}px;top:${y}px;background:${C[i%6]}`;document.body.append(e);const a=Math.random()*6.28,d=50+Math.random()*80;e.animate([{transform:"none",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+50}px) rotate(${Math.random()*540}deg)`,opacity:0}],{duration:900,easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish=()=>e.remove()}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-q]:not([data-q=cq]),.sb");if(b&&!RO&&!(b.classList.contains("sb")&&b.classList.contains("Feito")))confete(e.clientX||innerWidth/2,e.clientY||innerHeight/2)},true);
 function show(sc){const h=RO?"relatorio":location.hash.slice(1),k=ALIAS[h]||h,VA=document.body.dataset.v;let A="hoje",T=AREAS.hoje[0];for(const a in AREAS){const x=AREAS[a].find(y=>y[0]===k);if(x){A=a;T=x}}
  if(!RO&&(h==="sonhos"||h==="checkin"))BAU[A]=1;if(document.body.dataset.v!==A)dN=6;document.body.dataset.v=A;document.body.dataset.t=T[0];document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",T[4].includes(s.id.slice(2))));const CI=!RO&&T===AREAS[A][0]&&!!OBJ[A];if(CI){document.querySelectorAll(".view.on").forEach(s=>s.classList.toggle("on",!!BAU[A]));$("v-ciclo").classList.add("on")}document.body.classList.toggle("ci",CI);
  document.querySelector(".brand").classList.toggle("on",A==="hoje");document.querySelectorAll("#nav a").forEach(a=>{const on=a.dataset.a===A;a.classList.toggle("on",on);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
- const NA=Object.keys(AREAS).indexOf(A),LA=AREAS[A],P=T===LA[0],pai=T[5]==="gestao"?AREAS.gestao[0]:T[5]?LA.find(x=>x[0]===T[5]):LA[0];
+ const NA=Object.keys(AREAS).indexOf(A),LA=AREAS[A],P=T===LA[0],pai=T[5]?LA.find(x=>x[0]===T[5]):LA[0];
  // na tela principal da área, poucas portas; nas internas, só o caminho de volta
  $("sub").className=P?"portas":"volta";$("sub").innerHTML="";$(CI?"portas":"sub").innerHTML=P?(CI&&!BAU[A]?[]:LA.slice(1).filter(x=>!x[5])).map(x=>`<a class="porta" href="#${x[0]}"><span><i class="ej" aria-hidden="true">${EJ[x[0]]||""}</i>${x[1]}</span></a>`).join(""):`<a href="#${pai[0]}">‹ Voltar para ${pai[1]}</a>`;
  if(k==="revisao"){if(sc)REVA=VA&&OBJ[VA]?VA:"hoje";$("sub").innerHTML=`<a href="#${REVA}">‹ Voltar para ${AREAS[REVA][0][1]}</a>`;drawRev();if(REVA!=="hoje")setTimeout(()=>$("rv-"+REVA).scrollIntoView(),0)}
- $("he").textContent=A==="hoje"?"Coração da Floresta":A==="gestao"?"Ajustes":`${NA} · ${LA[0][1]}`;
+ $("he").textContent=A==="hoje"?"Coração da Floresta":`${NA} · ${LA[0][1]}`;
  const em=EMO[A],eo=$("emo");if(eo.textContent!==em){const n=eo.cloneNode();n.textContent=em;eo.replaceWith(n)}
  $("ht").innerHTML=(T[0]==="hoje"?heroTit():esc(T[2])).replace(/\*(.+?)\*/g,"<em>$1</em>");$("hs").innerHTML=T[0]==="hoje"?heroSub():esc(T[3]);
  if(A==="estudos")window.EST?.show(k);
- const alvo=h==="genetica"?"v-genetica":h==="mente"?"v-mente":h==="sonhos"?"v-sonhos":h==="checkin"?"v-checkin":"";if(alvo&&alvo!=="v-mente")abre($(alvo).querySelector(".pan"));if(alvo)setTimeout(()=>$(alvo).scrollIntoView(),0);else if(sc)scrollTo(0,0);if(CI)drawCic()}
+ const alvo=h==="genetica"?"v-genetica":h==="mente"?"v-mente":h==="sonhos"?"v-sonhos":h==="checkin"?"v-checkin":"";if(alvo&&alvo!=="v-mente")abre($(alvo).querySelector(".pan"));if(alvo)setTimeout(()=>$(alvo).scrollIntoView(),0);else if(sc)scrollTo(0,0);if(CI&&VA!==A&&window.EST)render();else if(CI)drawCic()}
 window.addEventListener("hashchange",()=>show(1));
 // ---------- v11: abas por dimensão ----------
 let newFr=null,mdD=today();
@@ -1764,15 +1765,107 @@ window.vToast=toast;
 const HA=[["trabalho","Trabalho","tra"],["estudos","Estudos","men"],["saude","Saúde","mov"],["hobbies","Hobbies","laz"],["relacoes","Relações","rel"]];
 const MAR=[["2026-12-31","Fim do contrato atual","trabalho","o RH disse que vai renovar"],["2027-01-15","Lançamento do Cidade em Dados","trabalho","previsão"],["2027-07-15","Prova do CAPM","estudos","se o contrato estiver renovado"],["2027-06-30","Teste Anpad feito","estudos","meta; setembro é o plano B"],["2027-07-01","1 ano de FGV: pedir a bolsa","trabalho",""],["2027-08-31","Inscrição no mestrado enviada","estudos","meta; o prazo final sai no edital"],["2027-11-12","Entrevista do mestrado","estudos","estimativa pelo ciclo de 2026"],["2027-11-28","Prova PL-300","estudos",""],["2027-12-04","Resultado do mestrado","estudos","estimativa pelo ciclo de 2026"],["2027-12-31","Exercício estável, 150 min ou mais por semana","saude",""]];
 const brl=v=>"R$ "+Math.round(v).toLocaleString("pt-BR");
-function nextOf(a){return S.acoes.filter(x=>area(x)===a&&x.s!=="Feito"&&x.s!=="Em espera").sort((p,q)=>(p.pz||"9")<(q.pz||"9")?-1:1)[0]}
+function nextOf(a){const R={fz:0,pr:1,bk:2},c=x=>R[kCol(kA(x))];return S.acoes.filter(x=>area(x)===a&&x.s!=="Feito"&&x.s!=="Em espera").sort((p,q)=>c(p)-c(q)||((p.pz||"9")<(q.pz||"9")?-1:1))[0]}
 const EMH=["😞","😕","😐","🙂","😄"],PAS={trabalho:"Carreira",estudos:"Mestrado",saude:"Plano",hobbies:"Lazer",relacoes:"Relacionamentos"};
 const OBJ={trabalho:["Garantir a renda: contrato assinado e um plano B leve","Guardar R$ 500 por mês e chegar a R$ 6 mil em dezembro de 2027","Lançar o Cidade em Dados"],estudos:["Entrar no mestrado da FGV, linha TEPP","Passar na prova CAPM e, depois da inscrição no mestrado, na PL-300","Estudar 3 h por semana, no sábado, sem culpa"],saude:["Seguir meu plano alimentar, com calma","Pôr consultas e exames em dia; depois, dormir em horário regular","Me movimentar 90 min por semana até março e 150 até junho"],hobbies:["Ter um programa só meu por semana","Escolher um instrumento e começar","Publicar um texto"],relacoes:["Retomar 3 amizades","Ter um encontro por mês","Ligar para a família a cada 15 dias"]};
 const CF={},BAU={},altO=x=>{x.style.height="44px";if(x.scrollHeight>x.clientHeight)x.style.height=x.scrollHeight+4+"px"};
-["input","keydown"].forEach(t=>$("obf").addEventListener(t,e=>{if(e.target.dataset.ob===undefined)return;if(t==="input")altO(e.target);else if(e.key==="Enter"){e.preventDefault();e.target.blur()}}));addEventListener("resize",()=>{if(document.body.classList.contains("ci"))$("obL").querySelectorAll("textarea").forEach(altO)});let dN=6;const PG={};let dH=10;
+["input","keydown"].forEach(t=>$("obf").addEventListener(t,e=>{if(e.target.dataset.ob===undefined)return;if(t==="input")altO(e.target);else if(e.key==="Enter"){e.preventDefault();e.target.blur()}}));addEventListener("resize",()=>{if(document.body.classList.contains("ci"))$("obL").querySelectorAll("textarea").forEach(altO)});let dN=6;let dH=10;
 // objetivos: uma linha para cada, sem limite; só refaz a lista quando a quantidade muda, para não perder o toque nem o cursor
-const obV=()=>[...$("obL").querySelectorAll("textarea")].map(x=>x.value.trim());
-function obD(ob){const L=$("obL");if(L.children.length!==ob.length)L.innerHTML=ob.map((_,i)=>`<li><textarea id="ob${i}" data-ob="${i}" rows="1" maxlength="300" aria-label="Objetivo ${i+1}" placeholder="Objetivo ${i+1} (opcional)"></textarea><span class="oba"><button type="button" class="sm" data-oa="${i}">✓ Alcancei</button><button type="button" class="sm" data-ox="${i}">Tirar</button></span></li>`).join("");
- ob.forEach((t,i)=>{const x=$("ob"+i);if(document.activeElement!==x)x.value=t||""})}
+function obD(ob,a){const L=$("obL"),k=ob.map(o=>o.id).join();if(L.dataset.k!==k){L.dataset.k=k;L.innerHTML=ob.map((o,i)=>`<li><textarea id="ob${i}" data-ob="${esc(o.id)}" rows="1" maxlength="300" aria-label="Objetivo ${i+1}"></textarea><span class="oba"><button type="button" class="sm" data-oa="${esc(o.id)}">✓ Alcancei</button><button type="button" class="sm" data-ox="${esc(o.id)}">Tirar</button></span><span class="obp"></span></li>`).join("")}
+ ob.forEach((o,i)=>{const x=$("ob"+i),n=axV(a).filter(p=>(o.p||[]).includes(p.i)).map(p=>p[0]);if(document.activeElement!==x)x.value=o.t;x.parentElement.querySelector(".obp").innerHTML=`<button type="button" class="sm" data-obp="${esc(o.id)}">${n.length?"🔍 Melhora: "+esc(n.join(", ")):"🔍 Ligar ao Retrato atual"}</button>`})}
+
+// ---------- objetivos com ficha (Marco Lógico enxuto) ----------
+// indicador: tp n = quanto mais, melhor; d = quanto menos, melhor; s = sim ou não. au = valor que o painel calcula sozinho
+const X=(n,tp,m,un,pz,au)=>({n,tp,m:m??"",un:un||"",pz:pz||"",au:au||"",v:null});
+const SUG={trabalho:[{re:/FGV|contrato/i,r:"Contrato renovado e assinado, com um plano B leve pronto.",ix:[X("Contrato assinado","s",1,"","2027-01-08")],c:"Contrato em mãos e novo prazo anotado em Contrato na FGV Projetos.",k:"Se a assinatura atrasar: cobrar o RH e manter currículo e contatos em dia.",tk:["w1","w2","w7","w3","w5","w6"]},
+  {r:"Reserva de R$ 6 mil até dezembro de 2027.",ix:[X("Reserva guardada","n",6000,"R$","2027-12-31","reserva")],c:"Lançamentos em Reserva de emergência.",k:"Se vier um gasto imprevisto: retomar no mês seguinte, sem compensar.",tk:["f1","f2"]},
+  {re:/Cidade em Dados/i,r:"Plataforma lançada e divulgada.",ix:[X("Lançamento feito","s",1,"","2027-01-15")],c:"Site no ar com a versão nova.",k:"Se a vontade for deixar perfeito: lançar e melhorar depois.",tk:["q1"]}],
+ estudos:[{r:"Inscrição enviada e aprovação na seleção para 2028.",ix:[X("Teste Anpad feito","s",1,"","2027-06-30"),X("Inscrição enviada","s",1,"","2027-08-31")],c:"Comprovantes do teste e da inscrição.",k:"Se o horário das aulas não couber no trabalho: decidir em janeiro, antes de investir no Anpad.",tk:["e1","e2","e3","e4","e5","e6","e7"]},
+  {r:"Duas certificações no currículo e no LinkedIn.",ix:[X("Prova do CAPM aprovada","s",1,"","2027-07-15"),X("Prova PL-300 aprovada","s",1,"","2027-11-28")],c:"Certificados oficiais.",k:"Se faltar dinheiro para as provas: pedir custeio à FGV e priorizar o CAPM.",tk:["i6","i11","i13","i14","i16","i18"]},
+  {r:"Ritmo de estudo leve e constante.",ix:[X("Horas de estudo na semana","n",3,"h","","horas")],c:"Sessões registradas no diário de estudos.",k:"Semana ruim: 45 minutos já contam.",tk:[]}],
+ saude:[{r:"Plano da nutri seguido com calma e sem culpa.",ix:[X("Acordos com a nutri na semana","n","","","","acordos")],c:"Acordos e diário alimentar. A meta é combinada com a nutri.",k:"Depois de um gatilho: a próxima refeição é normal, sem compensar.",tk:["a7","a11","a12","b4"]},
+  {r:"Consultas em dia e sono mais regular.",ix:[X("Consultas para marcar","d",0,"","2027-01-31","consultas"),X("Horas de sono no último check-in","n",7,"h","","sono")],c:"Lista de consultas e check-in semanal.",k:"Se a agenda apertar: marcar todas de uma vez, por telefone ou aplicativo.",tk:["a2","a9","a10","c3","c5","d1","d3","g1","b6","s1"]},
+  {r:"Movimento na rotina, sem dor.",ix:[X("Minutos ativos na semana, 1º trimestre","n",90,"min","2027-03-31","minutos"),X("Minutos ativos na semana, 2º trimestre","n",150,"min","2027-06-30","minutos")],c:"Atividades registradas em Exercício.",k:"Se as costas doerem: parar e falar com o médico antes de aumentar.",tk:["b1","b2","b3","b5","c1","c2","d2"]}],
+ hobbies:[{r:"Tempo só meu garantido, toda semana.",ix:[X("Momentos de lazer em 30 dias","n",4,"","","lazer")],c:"Registros de hobbies.",k:"Se faltar energia: um programa curto e perto de casa.",tk:[]},
+  {r:"Instrumento escolhido e aulas começadas.",ix:[X("Instrumento escolhido","s",1),X("Primeira aula feita","s",1,"","2027-02-28")],c:"Aula experimental feita.",k:"Se o custo pesar: Sesc e centros culturais.",tk:["l2"]},
+  {r:"Um texto meu no ar.",ix:[X("Texto publicado","s",1)],c:"Link da publicação.",k:"Se não for aceito: enviar para outro lugar.",tk:["l3"]}],
+ relacoes:[{r:"Três amizades de volta ao dia a dia.",ix:[X("Amizades retomadas","n",3)],c:"Eu conto e atualizo aqui.",k:"Se não responderem: sem pressa, tentar outra pessoa.",tk:["r3","c4"]},
+  {r:"Encontros presenciais todo mês.",ix:[X("Encontros em 30 dias","n",1,"","","encontros")],c:"Registros em Relações.",k:"Se desmarcarem: já combinar outra data.",tk:["r2"]},
+  {r:"Contato regular com a família.",ix:[X("Contatos com a família em 30 dias","n",2,"","","familia")],c:"Registros em Relações.",k:"Se esquecer: dia fixo na agenda.",tk:["r4"]}]};
+const d30=()=>{const d=pd(today());d.setDate(d.getDate()-30);return iso(d)},lz30=f=>S.lz.filter(x=>x.d>=d30()&&f(x)).length;
+const AUT={reserva:["trabalho","Reserva de emergência",()=>S.gu.reduce((t,x)=>t+ +x.v,0)],conquistas:["trabalho","Conquistas no mês",()=>S.cq.filter(x=>x.d.slice(0,7)===today().slice(0,7)).length],
+ horas:["estudos","Horas de estudo na semana",()=>{const w=monday(today());return(window.EST?.state().log||[]).filter(x=>monday(x.d)===w).reduce((t,x)=>t+ +x.m,0)/60}],itens:["estudos","Cursos e itens concluídos",()=>(window.EST?.state().itens||[]).filter(x=>!x.opc&&x.s==="Feito").length],
+ minutos:["saude","Minutos ativos na semana",()=>minWeek(monday(today()))],acordos:["saude","Acordos com a nutri na semana",()=>combWeek(monday(today()))],consultas:["saude","Consultas para marcar",()=>S.cons.filter(x=>x.s==="A marcar").length],sono:["saude","Horas de sono no último check-in",()=>{const c=S.ci.filter(x=>x.so!==""&&x.so!=null).sort((p,q)=>p.d<q.d?1:-1)[0];return c?+c.so:null}],
+ lazer:["hobbies","Momentos de lazer em 30 dias",()=>lz30(x=>x.k!=="rel")],encontros:["relacoes","Encontros em 30 dias",()=>lz30(x=>x.t===LZT.rel[0])],contatos:["relacoes","Contatos em 30 dias",()=>lz30(x=>x.k==="rel")],familia:["relacoes","Contatos com a família em 30 dias",()=>lz30(x=>x.k==="rel"&&x.t==="Família")]};
+// enquanto ele não mexe, os objetivos vêm da lista antiga (c.ob) e a ficha é sugestão; na primeira mudança vira c.obj
+function objT(a){const c=cicR(a);if(c.obj)return c.obj;const L=(c.ob||OBJ[a]||[]).filter(Boolean),us={};L.forEach((t,j)=>{const i=OBJ[a].indexOf(t);if(i>=0&&!Object.values(us).includes(i))us[j]=i});L.forEach((t,j)=>{if(us[j]===undefined){const i=SUG[a].findIndex((g,k)=>g.re?.test(t)&&!Object.values(us).includes(k));if(i>=0)us[j]=i}});
+ return L.map((t,j)=>{const g=SUG[a][us[j]];return g?{id:a+"-"+us[j],t,p:[],sg:1,r:g.r,c:g.c,k:g.k,ix:g.ix.map((x,q)=>Object.assign({id:"x"+q},x))}:{id:a+"-p"+j,t,p:[],r:"",c:"",k:"",ix:[]}})}
+const objs=a=>objT(a).filter(o=>!o.fe),objW=a=>{const c=cicW(a);return c.obj=c.obj||objT(a)},objDe=(a,id)=>objs(a).find(o=>o.id===id);
+// chamado de fora do change desta parte (curso ligado a um objetivo): grava os objetivos sem criar um passo de desfazer
+const fixaObj=a=>{if(!cicR(a).obj){objW(a);queue()}};
+const MAPO={};Object.entries(SUG).forEach(([a,L])=>L.forEach((g,i)=>g.tk.forEach(t=>MAPO[t]=a+"-"+i)));
+const obDe=(x,a)=>{const i=x.ob??MAPO[x.id];return i&&objDe(a,i)?i:""};
+const obOpt=(a,v)=>`<option value="">Sem objetivo</option>`+objs(a).map((o,i)=>`<option value="${esc(o.id)}" ${o.id===v?"selected":""}>${i+1}. ${esc(o.t.length>70?o.t.slice(0,68)+"…":o.t)}</option>`).join("");
+// ---------- quadro: tarefas da aba e, em Estudos, também os cursos ----------
+const KC=KOP.filter(k=>k[0]!=="es"),KN=Object.fromEntries(KC),KS={},KM={},FO={};
+const kA=x=>({k:"a",id:x.id,t:x.t,s:x.s,pr:x.pr,ob:x.ob,dt:x.pz||"",q:x.pz&&x.s!=="Feito"?"até "+fd(x.pz):"",l:late(x),fe:x.fe});
+// sem escolha dele, o prazo decide: o que vence neste trimestre está em Prioridades
+function kCol(x){return x.s==="Feito"?"fe":x.s==="Fazendo"||x.s==="Em espera"?"fz":x.pr!=null?(x.pr?"pr":"bk"):!x.opc&&x.dt&&x.dt<=fimTri()?"pr":"bk"}
+function poeCol(x,c){const era=x.s;x.s={bk:"A fazer",pr:"A fazer",fz:"Fazendo",es:"Em espera",fe:"Feito"}[c];if(c==="bk"||c==="pr")x.pr=c==="pr"?1:0;if(c==="fe"&&era!=="Feito")x.fe=today()}
+const kT=a=>[...S.acoes.filter(x=>area(x)===a).map(kA),...(a==="estudos"&&window.EST?window.EST.kb():[])].map(x=>Object.assign(x,{co:kCol(x),o:obDe(x,a)})).sort((p,q)=>p.co==="fe"&&q.co==="fe"?((p.fe||"")<(q.fe||"")?1:-1):(p.dt||"9")<(q.dt||"9")?-1:1);
+const kMove=(ref,c)=>{const[k,id]=ref.split(":");if(k==="i")window.EST.mv(id,c);else{const x=S.acoes.find(y=>y.id===id);if(!x)return;change(()=>poeCol(x,c))}toast(c==="fe"?"Feito! Foi para o diário":"Movido para "+KN[c],1)};
+const kInfo=x=>[x.s==="Em espera"?'<span class="ktg">⏳ Em espera</span>':"",x.opc?"opcional":"",x.co==="fe"?(x.fe?"feito em "+fd(x.fe):"feito"):esc(x.q||""),x.l?'<span class="late">prazo passou</span>':""].filter(Boolean).join(" · ");
+function drawKb(a){const T=kT(a),O=objs(a),col=c=>T.filter(x=>x.co===c),at=KS[a]=KS[a]||(col("fz").length?"fz":"pr");
+ $("ktb").innerHTML=KC.map(([c,n])=>`<button type="button" data-kc="${c}" aria-pressed="${c===at}">${n} <b>${col(c).length}</b></button>`).join("");
+ const vz={bk:"Ideias e tarefas sem pressa ficam aqui.",pr:"Escolha no Backlog o que vem primeiro.",fz:"Nada em andamento. Puxe uma de Prioridades.",fe:"O que você concluir aparece aqui."};
+ $("kbd").innerHTML=KC.map(([c,n])=>{const L=col(c),q=KM[a+c]||8,i=KC.findIndex(k=>k[0]===c),bt=(d,t,p)=>d?(x=>`<button type="button" class="sm ${p||""}" data-kmv="${x.k}:${esc(x.id)}:${d}">${t}</button>`):()=>"";
+  const b1=bt({pr:"bk",fz:"pr",fe:"fz"}[c],{pr:"‹ Backlog",fz:"‹ Voltar",fe:"‹ Reabrir"}[c]),b2=bt({bk:"pr",pr:"fz",fz:"fe"}[c],{bk:"Priorizar ›",pr:"Começar ›",fz:"Concluir ✓"}[c],"pri");
+  return`<div class="kco ${c===at?"at":""}" data-col="${c}"><h3>${n} <span class="tota">${L.length}</span></h3>${L.slice(0,q).map((x,j)=>{const o=O.findIndex(y=>y.id===x.o);return`<div class="kcd" data-kk="${x.k}:${esc(x.id)}" ${matchMedia("(pointer:fine)").matches?'draggable="true"':""}><button type="button" class="nm" data-tk="${x.k}:${esc(x.id)}">${j+1}. ${esc(x.t)}</button><small>${kInfo(x)}</small>${o>=0?`<small class="kob" title="${esc(O[o].t)}">🎯 ${o+1}. ${esc(O[o].t)}</small>`:""}<div class="kac">${b1(x)}${b2(x)}</div></div>`}).join("")||`<p class="mut">${vz[c]}</p>`}${L.length>q?`<button type="button" class="sm" data-kmais="${c}">Ver mais ${L.length-q}</button>`:""}</div>`}).join("")}
+// ---------- C) fichas ----------
+const fv=(v,un)=>v==null||v===""?"–":un==="R$"?brl(v):n1(+v)+(un?" "+un:""),ixV=x=>x.au&&AUT[x.au]?AUT[x.au][2]():x.v;
+const ixM=x=>x.tp==="s"?"meta: sim":x.m===""||x.m==null?"meta a combinar":x.tp==="d"?"no máximo "+fv(x.m,x.un):"meta: "+fv(x.m,x.un);
+function drawFic(a){const O=objs(a),T=kT(a),sg=O.some(o=>o.sg);$("plT").textContent=O.length+" "+pl(O.length,"ficha","fichas");
+ $("plX").textContent=!O.length?"Crie um objetivo em B) e a ficha dele aparece aqui.":sg?"Uma ficha por objetivo. As marcadas como sugestão são minhas: ajuste o que quiser.":"Uma ficha por objetivo: aonde chegar, como medir, o que pode atrapalhar e as tarefas.";
+ const tks=L=>L.length?`<ol class="ftk">${L.map(x=>`<li><button type="button" class="nm" data-tk="${x.k}:${esc(x.id)}">${esc(x.t)}<small>${KN[x.co]}${kInfo(x)?" · "+kInfo(x):""}</small></button></li>`).join("")}</ol>`:'<p class="mut" style="margin:0">Nenhuma tarefa ainda.</p>',nd='<span class="mut">a definir</span>',lin=(n,v)=>`<div><dt>${n}</dt><dd>${v}</dd></div>`;
+ const solt=T.filter(x=>!x.o&&x.co!=="fe");
+ $("fcl").innerHTML=O.map((o,i)=>{const L=T.filter(x=>x.o===o.id),ab=L.filter(x=>x.co!=="fe").length,ix=o.ix||[];
+  return`<details class="fch" data-fo="${esc(o.id)}" ${FO[o.id]?"open":""}><summary><span><b>${i+1}. ${esc(o.t)}</b><small>${o.sg?'<span class="ktg">sugestão</span> · ':""}${o.r?`${ix.length} ${pl(ix.length,"indicador","indicadores")}`:"ficha em branco"} · ${ab} ${pl(ab,"tarefa aberta","tarefas abertas")}</small></span></summary><dl class="mlg">${lin("Resultado esperado",o.r?esc(o.r):nd)}${lin("Indicadores e metas",ix.length?`<ol>${ix.map(x=>`<li>${esc(x.n)}: ${ixM(x)}${x.pz?", até "+fd(x.pz):""}</li>`).join("")}</ol>`:nd)}${lin("Como medir",o.c?esc(o.c):nd)}${lin("Riscos e o que fazer",o.k?esc(o.k):nd)}${lin("Tarefas",tks(L))}</dl><div class="row"><button type="button" class="sm pri" data-fic="${esc(o.id)}">Editar ficha</button><button type="button" class="sm" data-adt="${esc(o.id)}">+ Tarefa</button></div></details>`}).join("")+(solt.length?`<details class="fch" data-fo="solt-${a}" ${FO["solt-"+a]?"open":""}><summary><span><b>Tarefas sem objetivo</b><small>${solt.length} ${pl(solt.length,"tarefa","tarefas")}. Toque numa para ligar a um objetivo.</small></span></summary>${tks(solt)}</details>`:"")}
+document.addEventListener("toggle",e=>{const k=e.target.dataset?.fo;if(k)FO[k]=e.target.open},true);
+// ---------- E) indicadores ----------
+function drawInd(a){const O=objs(a),L=O.flatMap((o,i)=>(o.ix||[]).map(x=>[o,i,x]));$("inT").textContent=L.length;
+ $("inl").innerHTML=L.map(([o,i,x],j)=>{const v=ixV(x),tm=x.m!==""&&x.m!=null,ok=x.tp==="s"?!!v:v!=null&&tm&&(x.tp==="d"?v<=+x.m:v>=+x.m),p=x.tp==="s"?(v?100:0):v==null||!tm?0:ok?100:x.tp==="d"?(+x.m/v)*100:Math.max(0,v/ +x.m*100),h=(x.h||[]).slice(-4);
+  return`<div class="ind ${ok?"ok":""}"><div class="inh"><b>${j+1}. ${esc(x.n)}</b><strong>${x.tp==="s"?(v?"✓ Sim":"Ainda não"):fv(v,x.un)}</strong></div>${x.tp==="s"||tm?`<div class="pb"><i style="width:${p}%"></i></div>`:""}<div class="inb"><small>${x.tp==="s"?"":ixM(x)+" · "}${x.pz?"até "+fd(x.pz)+(!ok&&x.pz<today()?' <span class="late">prazo passou</span>':"")+" · ":""}🎯 objetivo ${i+1}${x.au?" · o painel calcula":h.length>1?" · "+h.map(y=>fv(y.v,"")).join(" → "):""}</small>${x.au?"":`<button type="button" class="sm" data-iv="${esc(o.id)}:${esc(x.id)}">${x.tp==="s"?(v?"Desmarcar":"Marcar como sim"):"Atualizar"}</button>`}</div></div>`}).join("")||'<p class="mut" style="margin:0">Nenhum indicador ainda. Crie na ficha do objetivo, em C) Plano de ação.</p>'}
+// ---------- Coração: tudo o que está em Fazendo ----------
+function drawFz(){const L=HA.flatMap(([a,n,c])=>kT(a).filter(x=>x.co==="fz").map(x=>[x,n,c]));$("fzl").innerHTML=L.map(([x,n,c],j)=>`<div class="nx"><span class="fzn">${j+1}.</span><button type="button" class="nm" data-tk="${x.k}:${esc(x.id)}">${esc(x.t)}<small><span class="tag" style="--c:var(--${c})">${n}</span>${kInfo(x)?" · "+kInfo(x):""}</small></button><button type="button" class="sm pri" data-kmv="${x.k}:${esc(x.id)}:fe">Concluir ✓</button></div>`).join("")||'<p class="mut" style="margin:0">Nada em Fazendo agora. Em cada aba, D) Execução, toque em Começar numa das Prioridades.</p>'}
+// ---------- editores: ficha, pontos do radar, valor do indicador, risco e decisão ----------
+const ptsF=(o,a)=>`<fieldset class="full pts"><legend>Pontos do Retrato atual que melhora</legend>${axV(a).map(p=>`<label><input type="checkbox" name="p" value="${p.i}" ${(o.p||[]).includes(p.i)?"checked":""}>${esc(p[0])}</label>`).join("")||'<span class="mut">Nenhum ponto no Retrato atual.</span>'}</fieldset>`;
+const ixF=(x,a)=>`<fieldset class="ixf" data-i="${esc(x.id||"")}" data-tp="${x.tp||"n"}"><legend>Indicador</legend><input data-k="n" maxlength="120" aria-label="Nome do indicador" placeholder="O que vou medir" value="${esc(x.n||"")}"><div class="ix2"><label>Tipo<select data-k="tp"><option value="n">Número: quanto mais, melhor</option><option value="d" ${x.tp==="d"?"selected":""}>Número: quanto menos, melhor</option><option value="s" ${x.tp==="s"?"selected":""}>Sim ou não</option></select></label><label>Prazo<input type="date" data-k="pz" value="${esc(x.pz||"")}"></label><label class="nu">Meta<input type="number" step="any" data-k="m" value="${esc(x.m??"")}"></label><label class="nu">Unidade<input data-k="un" maxlength="12" placeholder="R$, h, min" value="${esc(x.un||"")}"></label><label class="nu lg">Quem atualiza<select data-k="au"><option value="">Eu, no Monitoramento</option>${Object.entries(AUT).filter(([,v])=>v[0]===a).map(([k,v])=>`<option value="${k}" ${x.au===k?"selected":""}>O painel: ${v[1]}</option>`).join("")}</select></label></div><button type="button" class="sm" data-ixd>Excluir indicador</button></fieldset>`;
+const edAbre=(er,t,h,del)=>{ER=er;$("erT").textContent=t;$("erf").innerHTML=h+`<div class="full row" style="margin:0"><button class="pri" type="submit">Salvar</button><button type="button" id="erX">Fechar</button>${del?'<button type="button" id="erD" style="margin-left:auto">Excluir</button>':""}</div>`;$("edR").showModal();$("edR").scrollTop=0};
+const edTx=(n,l,v,max,req,ph)=>`<div class="full"><label for="er-${n}">${l}</label><textarea id="er-${n}" name="${n}" rows="2" maxlength="${max}" ${req?"required":""} placeholder="${esc(ph||"")}">${esc(v||"")}</textarea></div>`;
+function abreFic(a,id){const o=objDe(a,id);if(!o)return;edAbre(["ob",a+":"+id],"Ficha do objetivo",edTx("t","Objetivo",o.t,300,1)+ptsF(o,a)+edTx("r","Resultado esperado",o.r,400,1,"O que vai ser diferente quando eu chegar lá?")+`<div class="full axl" id="ixl">${(o.ix||[]).map(x=>ixF(x,a)).join("")}</div><div class="full"><button type="button" id="ixN">+ Indicador</button></div>`+edTx("c","Como medir (opcional)",o.c,400,0,"De onde vem a informação")+edTx("k","Riscos e o que fazer (opcional)",o.k,600,0,"Se acontecer isto, faço aquilo"))}
+function abreObp(a,id){const o=objDe(a,id);if(o)edAbre(["obp",a+":"+id],"Ligar ao Retrato atual",`<p class="full" style="margin:0"><b>${esc(o.t)}</b></p>`+ptsF(o,a))}
+function abreRD(ref){const i=ref.indexOf(":"),k=ref.slice(0,i),id=ref.slice(i+1),x=S[k].find(y=>y.id===id);if(!x)return;edAbre([k,id],k==="riscos"?"Editar risco":"Editar decisão",k==="riscos"?edTx("t","Risco",x.t,140,1)+edTx("r","O que fazer se acontecer",x.r,300):edTx("t","Decisão",x.t,140,1)+edTx("w","Por quê",x.w,300)+`<div><label for="er-d">Data</label><input type="date" id="er-d" name="d" value="${esc(x.d)}" required></div>`,1)}
+function edSalva(k,id,f){const i=id.indexOf(":"),a=id.slice(0,i),oi=id.slice(i+1),D=new FormData(f),g=n=>String(D.get(n)||"").trim(),P=()=>{const fora=axT(a).filter(p=>p.off).map(p=>p.i),o=objDe(a,oi);return[...D.getAll("p").map(Number),...(o.p||[]).filter(q=>fora.includes(q))]};
+ if(k==="obp"){const p=P();erClose();change(()=>objW(a).find(o=>o.id===oi).p=p);toast("Objetivo ligado",1);return}
+ if(k==="iv"){const[o1,x1]=oi.split(":"),v=g("v");erClose();change(()=>{const x=objW(a).find(o=>o.id===o1).ix.find(y=>y.id===x1);x.v=v===""?null:+v;if(v!=="")x.h=[...(x.h||[]).filter(h=>h.d!==today()),{d:today(),v:+v}]});toast("Indicador atualizado",1);return}
+ const ant=objDe(a,oi).ix||[],ix=[];let vz=null;f.querySelectorAll(".ixf").forEach(q=>{const y={};q.querySelectorAll("[data-k]").forEach(z=>y[z.dataset.k]=z.value.trim());if(!y.n){vz=vz||q;return}if(y.m!=="")y.m=+y.m;if(y.tp==="s")y.au="";ix.push(Object.assign({v:null},ant.find(z=>z.id===q.dataset.i),{id:q.dataset.i||uid("x")},y))});
+ if(vz){vz.querySelector("input").focus();toast("Dê um nome ao indicador ou exclua");return}if(!g("t")||!g("r"))return;const p=P();
+ erClose();FO[oi]=true;change(()=>{const o=objW(a).find(o=>o.id===oi);Object.assign(o,{t:g("t"),r:g("r"),c:g("c"),k:g("k"),p,ix});delete o.sg});toast("Ficha salva",1)}
+$("erf").addEventListener("click",e=>{if(e.target.id==="ixN"){const L=$("ixl"),d=document.createElement("div");d.innerHTML=ixF({},ER[1].split(":")[0]);const f=d.firstChild;L.append(f);f.querySelector("input").focus();f.scrollIntoView({block:"center"})}else if(e.target.closest("[data-ixd]")){e.target.closest(".ixf").remove();$("ixN").focus()}});
+$("erf").addEventListener("change",e=>{if(e.target.dataset.k==="tp")e.target.closest(".ixf").dataset.tp=e.target.value});
+document.addEventListener("click",e=>{const x=e.target.closest("[data-tk],[data-kmv],[data-kc],[data-kmais],[data-adt],[data-fic],[data-obp],[data-iv],[data-erd]");if(!x||RO)return;const d=x.dataset,a=document.body.dataset.v;
+ if(d.tk){const i=d.tk.indexOf(":"),id=d.tk.slice(i+1);d.tk[0]==="i"?window.EST.open(id):openA(id)}
+ else if(d.kmv){const j=d.kmv.lastIndexOf(":"),c=d.kmv.slice(j+1);if(c==="fe")confete(e.clientX||innerWidth/2,e.clientY||innerHeight/2);kMove(d.kmv.slice(0,j),c)}
+ else if(d.kc){KS[a]=d.kc;drawKb(a);$("ktb").querySelector(`[data-kc=${d.kc}]`).focus()}
+ else if(d.kmais){KM[a+d.kmais]=(KM[a+d.kmais]||8)+20;drawKb(a)}
+ else if(d.adt!==undefined){newFr=PAS[a];newOb=d.adt;openA(null);newFr=null;newOb=""}
+ else if(d.fic)abreFic(a,d.fic);else if(d.obp)abreObp(a,d.obp);else if(d.erd)abreRD(d.erd);
+ else if(d.iv){const[o,q]=d.iv.split(":"),y=objDe(a,o).ix.find(z=>z.id===q);if(y.tp==="s"){change(()=>{const z=objW(a).find(k=>k.id===o).ix.find(k=>k.id===q);z.v=z.v?0:1;z.h=[...(z.h||[]).filter(h=>h.d!==today()),{d:today(),v:z.v}]});toast(y.v?"Desmarcado":"Boa! Indicador alcançado",1)}
+  else edAbre(["iv",a+":"+d.iv],"Atualizar indicador",`<p class="full" style="margin:0"><b>${esc(y.n)}</b><br><span class="mut">${ixM(y)}</span></p><div class="full"><label for="er-v">Valor de hoje${y.un?" ("+esc(y.un)+")":""}</label><input type="number" step="any" id="er-v" name="v" value="${esc(y.v??"")}"></div>`)}});
+// arrastar no computador
+{let ref=null;const K=$("kbd");K.addEventListener("dragstart",e=>{const c=e.target.closest(".kcd");if(!c)return;ref=c.dataset.kk;e.dataTransfer.setData("text/plain",ref);e.dataTransfer.effectAllowed="move"});K.addEventListener("dragend",()=>{ref=null;K.querySelectorAll(".sob").forEach(x=>x.classList.remove("sob"))});
+ K.addEventListener("dragover",e=>{const c=e.target.closest(".kco");if(!c||!ref)return;e.preventDefault();K.querySelectorAll(".sob").forEach(x=>x!==c&&x.classList.remove("sob"));c.classList.add("sob")});
+ K.addEventListener("drop",e=>{const c=e.target.closest(".kco");if(!c||!ref)return;e.preventDefault();const q=ref;ref=null;if(K.querySelector(`[data-kk="${CSS.escape(q)}"]`)?.closest(".kco")!==c)kMove(q,c.dataset.col)})}
 
 // dias com registro em cada área: vale qualquer registro, inclusive o diário
 function diasReg(){const E=window.EST,D={trabalho:new Set(S.cq.map(x=>x.d)),estudos:new Set(E?E.days():[]),saude:new Set([...S.at.map(x=>x.d),...S.ci.map(x=>x.d),...S.gt.map(x=>x.d),...Object.keys(S.ref),...Object.keys(S.comb).filter(d=>cDay(d))]),hobbies:new Set(S.lz.filter(x=>x.k!=="rel").map(x=>x.d)),relacoes:new Set(S.lz.filter(x=>x.k==="rel").map(x=>x.d))};
@@ -1814,18 +1907,14 @@ $("erf").addEventListener("click",e=>{if(e.target.id==="axN"){axNovo();return}co
 const setAx=(a,v)=>{change(()=>{if(a==="saude")S.radN=v;else cicW(a).ax=v});if(document.body.dataset.t==="revisao")drawRev()};
 $("edR").onclick=e=>{if(e.target.id==="erO")twoStep(e.target,"Voltar mesmo?",()=>{const a=ER[1];erClose();const mb=(a==="saude"?RAD:EIX[a]).length,ex=((a==="saude"?S.radN:cicR(a).ax)||[]).slice(mb);setAx(a,ex.length?[...Array(mb).fill(null),...ex]:null);toast(ex.some(n=>!n[2])?"Originais de volta; os que você criou ficaram":"Pontos originais de volta",1)});if(e.target===$("edR")||e.target.id==="erX")erClose();if(e.target.id==="erD")twoStep(e.target,"Excluir mesmo?",()=>{const[k,id]=ER;erClose();
   if(k==="log")window.EST.edL(id,null);else if(k==="lst"){const[a,b,c]=id.split(",");mudaL(l=>l[a].g[b].i.splice(c,1))}else if(k==="hor")mudaH(l=>l.filter(y=>y.id!==id));else change(()=>S[k]=S[k].filter(y=>y.id!==id));toast("Excluído",1)})};
-$("erf").onsubmit=e=>{e.preventDefault();const[k,id]=ER,v=Object.fromEntries(new FormData(e.target));for(const q in v)v[q]=v[q].trim();if(k==="ax"){const N=[],nv=[];let vz=null;$("axl").querySelectorAll(".axf").forEach(f=>{const g=q=>f.querySelector(`[data-k=${q}]`).value.trim(),off=f.classList.contains("off"),p=[g("t"),g("s")];if(!p[0]&&!off)vz=vz||f;if(off)p.push(1);f.dataset.i===""?nv.push(p):N[+f.dataset.i]=p});if(vz){vz.querySelector("input").focus();toast("Dê um nome ao ponto");return}
+$("erf").onsubmit=e=>{e.preventDefault();const[k,id]=ER,v=Object.fromEntries(new FormData(e.target));for(const q in v)v[q]=v[q].trim();if(["ob","obp","iv"].includes(k)){edSalva(k,id,e.target);return}if(k==="ax"){const N=[],nv=[];let vz=null;$("axl").querySelectorAll(".axf").forEach(f=>{const g=q=>f.querySelector(`[data-k=${q}]`).value.trim(),off=f.classList.contains("off"),p=[g("t"),g("s")];if(!p[0]&&!off)vz=vz||f;if(off)p.push(1);f.dataset.i===""?nv.push(p):N[+f.dataset.i]=p});if(vz){vz.querySelector("input").focus();toast("Dê um nome ao ponto");return}
   erClose();setAx(id,[...N,...nv]);toast(nv.length?pl(nv.length,"Ponto criado","Pontos criados")+". A nota você dá em Dar notas ou Rever notas":"Pontos alterados",1);return}
  if(k==="hor"){if(!v.t)return;if(v.i===v.f){toast("Começo e fim estão iguais");return}v.d=new FormData(e.target).getAll("d").map(Number);erClose();mudaH(l=>{if(id)Object.assign(l.find(y=>y.id===id),v);else l.push(Object.assign({id:"h"+Date.now()},v))});toast(id?"Bloco alterado":"Bloco criado",1);return}["m","v","h"].forEach(q=>{if(q in v)v[q]=+v[q]});if("t"in v&&!v.t)return;erClose();
  if(k==="log")window.EST.edL(id,v);else if(k==="lst"){const[a,b,c]=id.split(",");mudaL(l=>{if(b===undefined)l[a].n=v.t;else l[a].g[b].i[c].t=v.t})}else change(()=>Object.assign(S[k].find(y=>y.id===id),v));toast("Alterado",1)};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-er]");if(b){abreReg(b.dataset.er);return}
  // nas tabelas do Baú, tocar na linha abre o mesmo editor
  if(RO||e.target.closest("button,a,select,input"))return;const x=e.target.closest("tr,.dec")?.querySelector("[data-dat],[data-dlz],[data-dcq],[data-dgu],[data-dci]");if(!x)return;const d=x.dataset;abreReg(d.dat?"at:"+d.dat:d.dlz?"lz:"+d.dlz:d.dcq?"cq:"+d.dcq:d.dci?"ci:"+d.dci:"gu:"+d.dgu)});
-// fila de passos: por prazo; "Depois" manda para o fim
-function fila(a){const E=window.EST,dep=cicR(a).dep||[],L=S.acoes.filter(x=>area(x)===a&&x.s!=="Feito"&&x.s!=="Em espera").sort((p,q)=>(p.pz||"9")<(q.pz||"9")?-1:1).map(x=>({id:x.id,t:x.t,n:x.n,q:x.pz?"até "+fd(x.pz):"",l:late(x),dt:x.pz||"",b:sb(x),op:`data-op="${esc(x.id)}"`}));
- const e=a==="estudos"&&E?E.fila().map(x=>({id:x.id,t:x.t,q:x.q,l:x.l,dt:x.dt,b:`<button class="sb ${esc(x.s)}" style="--c:var(--men)" data-ec="${esc(x.id)}" aria-label="Marcar como feito"></button>`,op:`data-eo="${esc(x.id)}"`})):[];
- const T=e.length?[...e.slice(0,2),...L.slice(0,1),...e.slice(2),...L.slice(1)]:L;return T.map((x,i)=>[x,dep.indexOf(x.id)+1,i]).sort((x,y)=>x[1]-y[1]||x[2]-y[2]).map(x=>x[0])}
-// só os passos do trimestre entram na fila; nas duas últimas semanas dele, já valem os do próximo
+// só o que vence no trimestre entra sozinho em Prioridades; nas duas últimas semanas dele, já valem os do próximo
 const fimTri=()=>{const d=pd(today());d.setDate(d.getDate()+14);return iso(new Date(d.getFullYear(),Math.floor(d.getMonth()/3)*3+3,0))};
 // plano da nutri na aba Saúde: abre na refeição da hora; tocar registra em hoje
 let plI=null;const plH=()=>{const h=new Date().getHours()+new Date().getMinutes()/60;return h<10?0:h<12?1:h<15?2:h<18.5?3:h<21.5?4:5};
@@ -1840,13 +1929,12 @@ function drawCic(){const a=document.body.dataset.v;if(!OBJ[a]||RO)return;const c
  drawPl();drawRad();$("r1").textContent=c.f?`“${c.f}”`:"";$("radM").textContent=R.h.some(h=>h.m===m)?"Rever notas":a==="saude"||c.v?"Fazer a revisão do mês":"Dar notas";$("radB").hidden=!R.v.some(k=>k!=null);
  // 2 objetivos
  if($("obN").dataset.a!==a)$("obN").hidden=true;
- const ob=c.ob||OBJ[a],nO=ob.filter(Boolean).length;obD(ob);
- if(o2)$("obL").querySelectorAll("textarea").forEach(altO);$("obT").textContent=feito2?"revisado em "+MESL(m):nO+" "+pl(nO,"objetivo","objetivos");$("obE").hidden=o2;$("obX").textContent=!nO?"Nenhum objetivo ainda. Toque em + Objetivo para criar.":c.ob?"Continuam valendo? Ajuste o que mudou.":"Sugestões minhas para começar. Troque, apague ou confirme.";
- $("r2").innerHTML=o2?"":ob.filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")+'<button type="button" class="sm obe2" data-obe>Editar</button>';
- // 3 passos
- const TF=fila(a),lim=fimTri(),Q=TF.filter(x=>!x.dt||x.dt<=lim),F=Q.length?Q:TF.slice(0,1),G=TF.filter(x=>!F.includes(x)),gd=G.length;$("pas").dataset.adda=PAS[a];
- const psH=x=>`<div class="nx">${x.b}<button type="button" class="nm" ${x.op}>${esc(x.t)}<small>${esc(x.q)}${x.l?' · <span class="late">prazo passou: remarcar?</span>':""}</small></button>${TF.length>1?`<button type="button" class="sm" data-dep="${esc(x.id)}">Depois</button>`:"<span></span>"}</div>`;
- $("psl").innerHTML=(F.length?F.map(psH).join(""):'<p class="mut" style="margin:0">Nenhum passo na fila. Que tal criar um?</p>')+(gd&&PG[a]?G.map(psH).join(""):"")+(gd?`<button type="button" class="sm" id="pgd" aria-expanded="${!!PG[a]}" style="margin-top:12px">${PG[a]?"Mostrar só os de agora":`Ver mais ${gd}, com prazo depois de ${fd(lim)}`}</button>`:"");
+ const ob=objs(a),nO=ob.length,oF=objT(a).filter(o=>o.fe);obD(ob,a);
+ $("obF").innerHTML=oF.length?`<details class="mt"><summary>Alcançados <span class="tota">${oF.length}</span></summary>${oF.map((o,i)=>`<div class="dec"><span class="mut">${fdl(o.fe)}</span><span>${i+1}. ${esc(o.t)}</span><button type="button" class="sm" data-ore="${esc(o.id)}">Reabrir</button></div>`).join("")}</details>`:"";
+ if(o2)$("obL").querySelectorAll("textarea").forEach(altO);$("obT").textContent=feito2?"revisado em "+MESL(m):nO+" "+pl(nO,"objetivo","objetivos");$("obE").hidden=o2;$("obX").textContent=!nO?"Nenhum objetivo ainda. Toque em + Objetivo para criar.":c.obj||c.ob?"Continuam valendo? Ajuste o que mudou.":"Sugestões minhas para começar. Troque, apague ou confirme.";
+ $("r2").innerHTML=o2?"":ob.map(x=>`<span>${esc(x.t)}</span>`).join("")+'<button type="button" class="sm obe2" data-obe>Editar</button>';
+ // 3 plano e execução
+ drawFic(a);drawKb(a);drawInd(a);
  // 4 evolução
  const D=diasReg()[a],wk=monday(t),sem=k=>{const d=pd(wk);d.setDate(d.getDate()-7*k);const i=iso(d);return[i,[...D].filter(x=>monday(x)===i).length]},W=[7,6,5,4,3,2,1,0].map(sem),at=W[7][1];
   $("evT").textContent=at?`${at} ${pl(at,"dia","dias")} nesta semana`:"nesta semana, ainda não";
@@ -1866,20 +1954,19 @@ document.querySelectorAll("form.dia").forEach(f=>{let h=0;const pinta=()=>f.quer
  f.addEventListener("click",e=>{const b=e.target.closest("[data-hu]");if(b){h=h===+b.dataset.hu?0:+b.dataset.hu;pinta()}});
  f.onsubmit=e=>{e.preventDefault();const i=f.querySelector("input"),t=i.value.trim(),a=f.querySelector(".dia-a")?.value||document.body.dataset.v;if(!t)return;const hu=h;i.value="";h=0;pinta();const q=f.querySelector("[type=submit]").getBoundingClientRect();
   change(()=>{S.db=S.db||[];S.db.push({id:uid("b"),d:today(),hr:agora(),a,t,h:hu})});confete(q.left+q.width/2,q.top);toast(`Anotado em ${HA.find(x=>x[0]===a)[1]}, ${agora().replace(":","h")}`,1)}});
-$("obf").onsubmit=e=>{e.preventDefault();const a=document.body.dataset.v;document.activeElement?.blur();const v=obV().filter(Boolean);CF[a+2]=false;change(()=>{const c=cicW(a);c.ob=v;c.om=today().slice(0,7)});toast("Objetivos guardados",1)};
-$("obf").addEventListener("change",e=>{const a=document.body.dataset.v;if(e.target.dataset.ob!==undefined){const v=obV();change(()=>cicW(a).ob=v)}});
+$("obf").onsubmit=e=>{e.preventDefault();const a=document.body.dataset.v;document.activeElement?.blur();CF[a+2]=false;change(()=>{objW(a);cicW(a).om=today().slice(0,7)});toast("Objetivos guardados",1)};
+$("obf").addEventListener("change",e=>{const a=document.body.dataset.v,id=e.target.dataset.ob,v=e.target.value.trim();if(id===undefined)return;if(!v){e.target.value=objDe(a,id)?.t||"";toast("Para apagar, use Tirar");return}change(()=>objW(a).find(o=>o.id===id).t=v)});
 
-document.addEventListener("click",e=>{const x=e.target.closest("[data-cf],[data-ir],[data-dep],#dmais,#pgd,[data-obe],#obA,#obNs,#obNc,[data-oa],[data-ox],[data-dcon],.cic>.ph0");if(!x)return;const a=document.body.dataset.v,d=x.dataset;
- if(d.dep){change(()=>{const c=cicW(a);c.dep=(c.dep||[]).filter(i=>i!==d.dep);c.dep.push(d.dep)});return}
+document.addEventListener("click",e=>{const x=e.target.closest("[data-cf],[data-ir],#dmais,[data-ore],[data-obe],#obA,#obNs,#obNc,[data-oa],[data-ox],[data-dcon],.cic>.ph0");if(!x)return;const a=document.body.dataset.v,d=x.dataset;
  if(d.dcon){const i=$("c5").querySelector("input"),v=i.value.trim();if(!v){i.focus();toast("Escreva a conquista na linha e toque de novo");return}i.value="";change(()=>S.cq.push({id:uid("q"),d:today(),t:v}));confete(e.clientX||innerWidth/2,e.clientY||innerHeight/2);toast("Conquista guardada",1);return}
  if(x.id==="obA"){$("obN").dataset.a=a;$("obN").hidden=false;$("obNt").value="";$("obNt").focus();return}
  if(x.id==="obNc"){$("obN").hidden=true;$("obA").focus();return}
  if(x.id==="obNs"){const v=$("obNt").value.trim();if(!v){$("obNt").focus();toast("Escreva o objetivo primeiro");return}
-  $("obN").hidden=true;change(()=>{const c=cicW(a);c.ob=[...(c.ob||OBJ[a]).filter(Boolean),v]});toast("Objetivo adicionado",1);return}
+  $("obN").hidden=true;change(()=>objW(a).push({id:uid("o"),t:v,p:[],r:"",c:"",k:"",ix:[]}));toast("Objetivo adicionado. A ficha está em C) Plano de ação",1);return}
+ if(d.ore){change(()=>delete objW(a).find(o=>o.id===d.ore).fe);toast("Objetivo reaberto",1);return}
  if(d.obe!==undefined){CF[a+2]=true;drawCic();($("ob0")||$("obA")).focus();return}
- if(d.oa||d.ox){const i=+(d.oa||d.ox),v=$("ob"+i).value.trim();if(!v)return;const f=()=>{change(()=>{const c=cicW(a);c.ob=obV().filter((t,j)=>t&&j!==i);if(d.oa){S.db=S.db||[];S.db.push({id:uid("b"),d:today(),hr:agora(),a,t:"🎯 Alcancei: "+v,h:0})}})};
+ if(d.oa||d.ox){const i=d.oa||d.ox,v=objDe(a,i)?.t;if(!v)return;const f=()=>{change(()=>{const W=objW(a);if(d.ox)cicW(a).obj=W.filter(o=>o.id!==i);else W.find(o=>o.id===i).fe=today();if(d.oa){S.db=S.db||[];S.db.push({id:uid("b"),d:today(),hr:agora(),a,t:"🎯 Alcancei: "+v,h:0})}})};
   if(d.oa){f();confete(e.clientX||innerWidth/2,e.clientY||innerHeight/2);toast("Parabéns! Foi para o diário",1)}else twoStep(x,"Tirar mesmo?",()=>{f();toast("Objetivo tirado",1)});return}
- if(x.id==="pgd"){PG[a]=!PG[a];drawCic();$("pgd").focus();return}
  if(x.id==="dmais"){dN+=10;drawCic();return}
  if(d.ir){const n=d.ir.slice(1);if(n==="6"&&!BAU[a]){BAU[a]=1;show()}else if(n==="2"){CF[a+n]=true;drawCic()}$(d.ir).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});return}
  const k=d.cf||x.querySelector("[data-cf]")?.dataset.cf;if(!k||e.target.closest("button:not(.rb),select,input,a"))return;
@@ -1910,7 +1997,7 @@ function drawHoje(){const E=window.EST,t=today();
  document.querySelectorAll("#nav a:not(.hjm)").forEach(a=>a.classList.toggle("feito",!!nd(a.dataset.a)));
  $("mar").innerHTML=MAR.map(([d,x,a,n])=>`<li class="${d<t?"ok":""}" style="--c:var(--${HA.find(h=>h[0]===a)[2]})"><time datetime="${d}">${fd(d)}</time><span>${x}${n?`<small>${n}</small>`:""}</span></li>`).join("");
  if(document.body.dataset.t==="revisao"&&!RVQ)drawRev();
- const LH=linha("");$("dlh").innerHTML=linH(LH.slice(0,dH),1)+(LH.length>dH?`<button type="button" class="sm" id="dhm" style="margin-top:10px">Ver mais ${Math.min(10,LH.length-dH)}</button>`:"");if($("dhm"))$("dhm").onclick=()=>{dH+=10;render()};drawRadG();drawCic();drawHor();
+ const LH=linha("");$("dlh").innerHTML=linH(LH.slice(0,dH),1)+(LH.length>dH?`<button type="button" class="sm" id="dhm" style="margin-top:10px">Ver mais ${Math.min(10,LH.length-dH)}</button>`:"");if($("dhm"))$("dhm").onclick=()=>{dH+=10;render()};drawRadG();drawFz();drawCic();drawHor();
  numL();$("bk").value=full()}
 function drawTrab(){const t=today(),dc=S.ctf?days(t,S.ctf):null,R=S.ct;
  $("ctS").value=R;$("ctF").value=S.ctf||"";
@@ -1933,7 +2020,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-q],[data-e
  else if(d.q==="laz"){change(()=>S.lz.push({id:uid("z"),k:"laz",d:t,t:"Outro",n:""}));toast("Tempo de hobby registrado",1)}
  else if(d.q==="cq"){const f=$("cqq");f.hidden=!f.hidden;b.setAttribute("aria-expanded",String(!f.hidden));if(!f.hidden)$("cqqt").focus()}
  else if(d.ec)window.EST.done(d.ec);
- else if(d.eo){location.hash="est-plano";setTimeout(()=>window.EST.open(d.eo),60)}
+ else if(d.eo){window.EST.open(d.eo)}
  else if(d.dgu&&confirmDel())change(()=>S.gu=S.gu.filter(x=>x.id!==d.dgu));
  else if(d.dcq&&confirmDel())change(()=>S.cq=S.cq.filter(x=>x.id!==d.dcq))});
 $("gud").value=$("cqd").value=today();
@@ -2049,7 +2136,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth
 const pd=s=>{const[a,b,c]=String(s).split("-").map(Number);return new Date(a,b-1,c)};
 const fresh=()=>({v:3,r16:1,r18:1,d0:"2027-01-01",meta:3,itens:JSON.parse(JSON.stringify(BASE)),log:[],riscos:RISCOS.map((r,i)=>Object.assign({id:"r"+(i+1)},r)),retros:[],sprint:{n:1,d:0,o:"PMI Kickoff + Databricks Fundamentals"},gate:{},decs:DECS.map((x,i)=>Object.assign({id:"d"+(i+1)},x))});
 const norm=o=>{const S2=Object.assign(fresh(),o);if(!S2.itens.some(x=>x.id==="dp900")){const d=BASE.find(x=>x.id==="dp900");if(d)S2.itens.push(JSON.parse(JSON.stringify(d)))}if(!S2.decs)S2.decs=fresh().decs;S2.itens.forEach(x=>{const b=BASE.find(y=>y.id===x.id);if(b)["em","n"].forEach(k=>{if(/MBA/.test(x[k]||""))x[k]=b[k]})});S2.riscos=S2.riscos.map(r=>/MBA/.test(r.t)?Object.assign({},r,{t:RISCOS[2].t,r:RISCOS[2].r}):r);if(!o.r16){const Q=["i5","i12","i13","i15","i18","i19","i20","i21","i23","i24","i25","i26","i28"];S2.itens=S2.itens.map(x=>{const b=Q.includes(x.id)&&x.s==="A fazer"&&BASE.find(y=>y.id===x.id);return b?Object.assign({},x,{t:b.t,f:b.f,ini:b.ini,dias:b.dias,h:b.h,opc:b.opc}):x});if(S2.meta===8)S2.meta=5;if(!S2.decs.some(x=>x.id==="d-r16"))S2.decs.unshift(JSON.parse(JSON.stringify(DECS.find(x=>x.id==="d-r16"))));S2.r16=1}if(!o.r18){const Q={"i6":[14,60],"i7":[30,20],"i8":[50,35],"i10":[84,6],"i11":[90,7],"i12":[90,91],"i14":[97,60],"i16":[160,15],"i17":[175,6],"i20":[186,50],"i21":[226,14],"i22":[181,14],"i19":[290,70]};S2.itens=S2.itens.map(x=>{const q=Q[x.id],b=q&&x.s==="A fazer"&&x.ini===q[0]&&x.dias===q[1]&&BASE.find(y=>y.id===x.id);return b?Object.assign({},x,{f:b.f,ini:b.ini,dias:b.dias,opc:b.opc}):x});if(S2.meta===5)S2.meta=3;if(!S2.decs.some(x=>x.id==="d-r18"))S2.decs.unshift(JSON.parse(JSON.stringify(DECS.find(x=>x.id==="d-r18"))));S2.r18=1}if(!S2.decs.some(x=>x.id==="d-mest"))S2.decs.push(JSON.parse(JSON.stringify(DECS.find(x=>x.id==="d-mest"))));if(!S2.decs.some(x=>x.id==="d-dp900"))S2.decs.push({id:"d-dp900",d:"2026-12-04",t:"DP-900 entra como opcional",w:"Combina com a PL-300 sem apertar 2027."});S2.itens.forEach(x=>{if(["Bloqueado","Aguardando","Aguardando terceiros"].includes(x.s))x.s="Em espera";if(!ST.includes(x.s))x.s="A fazer"});return S2};
-let S=fresh(),hist=[],ref=null,saveT=null,saving=false,again=false,wait=true,editId=null,view="g",fil="all";
+let S=fresh(),hist=[],ref=null,saveT=null,saving=false,again=false,wait=true,editId=null,fil="all";
 const $=id=>document.getElementById(id==="sv"?"sv":"e-"+id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast=m=>window.vToast(m);
@@ -2105,19 +2192,15 @@ function painel(){const c=core(),n=dayNow(),cert=c.filter(x=>x.cert),cf=cert.fil
  $("ctn").textContent=`Custo = provas (estimado). Fora da tabela: ${fmtH(sumH(c.filter(x=>x.ty==="Projeto")))} h de projetos práticos. Cor = frente: vermelho PM, azul dados, roxo IA. Opcionais, fora do total: ${S.itens.filter(x=>x.opc).map(x=>x.t.replace(/ \((opcional|treino)\)/,"")).join(", ")}.`;}
 
 function chips(){$("chips").innerHTML=[["all","Ano todo"],...FASES.map(f=>[f.id,f.nome])].map(([k,v])=>`<button class="${fil===k?"on":""}" data-fl="${k}">${esc(v)}</button>`).join("")}
-function plano(){chips();$("vg").classList.toggle("on",view==="g");$("vk").classList.toggle("on",view==="k");$("gantt").hidden=view!=="g";$("kanban").hidden=view!=="k";
+function plano(){chips();
  const its=fil==="all"?S.itens:S.itens.filter(x=>x.f===fil),n=dayNow();
- if(view==="g"){let out="";if(fil==="all"){const M=new Map();S.itens.filter(x=>x.cert&&!x.opc).forEach(x=>{const k=gk(x),e=x.ini+x.dias,o=M.get(k);if(!o||e>o.e)M.set(k,{x,e,k,dn:(o?o.dn:true)&&x.s==="Feito"});else o.dn=o.dn&&x.s==="Feito"});
+ {let out="";if(fil==="all"){const M=new Map();S.itens.filter(x=>x.cert&&!x.opc).forEach(x=>{const k=gk(x),e=x.ini+x.dias,o=M.get(k);if(!o||e>o.e)M.set(k,{x,e,k,dn:(o?o.dn:true)&&x.s==="Feito"});else o.dn=o.dn&&x.s==="Feito"});
   const ML=[...M.values()].sort((a,b)=>a.e-b.e);out+=`<div class="ms"><b>Certificados</b>${ML.map((o,i)=>{const l=o.e/365*100,top=22+(i%4)*20;return `<i class="ln" style="left:${l}%;top:${top+8}px"></i><span class="${l>80?"r":""}" style="left:${l}%;top:${top}px" data-op="${o.x.id}" title="${esc(cname(o.k,o.x))} · ${dt(o.e-1)}"><svg viewBox="0 0 24 24"><path d="M12 1.8l2.6 7.1 7.5.3-5.9 4.7 2.1 7.3L12 17 5.7 21.2l2.1-7.3-5.9-4.7 7.5-.3z" fill="${o.dn?"var(--acc)":"none"}" stroke="${o.dn?"var(--acc)":"var(--ink)"}" stroke-width="1.5"/></svg>${esc(sname(o.k,o.x))}</span>`}).join("")}${MES.map((m,i)=>`<em style="position:absolute;bottom:2px;left:${i/12*100}%;font-style:normal;font-size:11px;color:var(--mut)">${m}</em>`).join("")}</div>`}for(const f of FASES){const L=its.filter(x=>x.f===f.id).sort((a,b)=>a.ini-b.ini);if(!L.length)continue;const cr=L.filter(x=>!x.opc),lo=f.ini,sp=f.dias;
   out+=`<div class="ph"><b>${esc(f.nome)}</b><div class="pf"><span><strong>${nC(cr)}</strong> cursos</span><span><strong>${fmtH(sumH(cr))} h</strong></span><span>${range(f.ini,f.dias)}</span><span>${Math.round(prog(L)*100)}% feito</span></div></div>`;
   out+=L.map(x=>{const left=(x.ini-lo)/sp*100,w=Math.max(2,Math.min(100-left,x.dias/sp*100)),now=n>=lo&&n<lo+sp?`<span class="now" style="left:${(n-lo)/sp*100}%"></span>`:"";return `<div class="gr">${sb(x)}<span class="nm" data-op="${x.id}" role="button" tabindex="0">${esc(x.t)}<small><span class="tag t-${esc(x.ty)}">${esc(x.ty)}</span> ${esc(x.p||"")}${x.opc?" · opcional":""}${late(x)?' · <span class="late">atrasado</span>':""}</small></span><div class="bw"><div class="bar" style="--c:${cv(x)}"><i class="${esc(x.s)} ${x.opc?"opc":""}" style="left:${left}%;width:${w}%"></i>${now}</div></div><span class="dt">${range(x.ini,x.dias)}</span><span class="hr">${hrsLog(x.id)?fmtH(hrsLog(x.id))+"/":""}${x.h} h</span></div>`}).join("")}
   $("gantt").innerHTML=out||'<p class="mut">Nada nesta fase.</p>'}
- else{
-  $("wip").textContent="Use as setas ou, no computador, arraste os cartões.";
-  $("kb").innerHTML=ST.map((c,ci)=>{const L=its.filter(x=>x.s===c).sort((a,b)=>a.ini-b.ini);return `<div class="col" data-col="${c}"><h3><span>${c}</span><span class="mut">${L.length}</span></h3>${c==="Em espera"?'<p class="mut" style="font-size:12px;margin:0 4px 6px">Depende de terceiros (ex.: FGV aprovar o pagamento da prova)</p>':""}${L.map(x=>`<div class="card" draggable="true" data-id="${x.id}" style="--c:${cv(x)}"><p data-op="${x.id}">${esc(x.t)}</p><div class="ac"><span>${range(x.ini,x.dias)} · ${x.h} h${late(x)?' · <span class="late">atrasado</span>':soon(x)?' · <span class="soon">esta semana</span>':""}</span><span><button class="sm" data-mv="${x.id}" data-d="-1" ${ci===0?"disabled":""} aria-label="Voltar">◀</button> <button class="sm" data-mv="${x.id}" data-d="1" ${ci===ST.length-1?"disabled":""} aria-label="Avançar">▶</button></span></div></div>`).join("")||'<p class="mut" style="padding:4px">Vazio</p>'}</div>`}).join("");
-  document.querySelectorAll(".card").forEach(c=>c.ondragstart=e=>e.dataTransfer.setData("text/plain",c.dataset.id));
-  document.querySelectorAll(".col").forEach(c=>{c.ondragover=e=>e.preventDefault();c.ondrop=e=>{e.preventDefault();setS(e.dataTransfer.getData("text/plain"),c.dataset.col)}})}}
-$("vg").onclick=()=>{view="g";plano()};$("vk").onclick=()=>{view="k";plano()};
+}
+
 
 function wkKey(s){const d=pd(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return d}
 function diario(){const sel=$("li"),cur=sel.value,o=S.itens.filter(x=>x.s!=="Feito").sort((a,b)=>(b.s==="Fazendo")-(a.s==="Fazendo")||a.ini-b.ini);
@@ -2165,7 +2248,7 @@ $("f-i").oninput=edDates;$("f-d").oninput=edDates;
 function openItem(id,edit){editId=id;const x=id?S.itens.find(y=>y.id===id):{f:curPhase(),ty:"Dados",k:"curso",t:"",ini:Math.max(0,dayNow()),dias:14,h:4,c:0,cert:0,opc:0,p:"",l:"",em:"",n:"",s:"A fazer"};if(!x)return;
  $("mhd").style.setProperty("--c",cv(x));$("mprov").textContent=[x.p,FASES.find(f=>f.id===x.f)?.nome].filter(Boolean).join(" · ");$("mdt").textContent=x.t||"Novo item";
  $("mfacts").innerHTML=id?`<span><b>${range(x.ini,x.dias)}</b> · ${x.dias} dias</span><span><b>${x.h} h</b>${hrsLog(x.id)?" · "+fmtH(hrsLog(x.id))+" h feitas":""}</span>${x.cert?"<span><b>Certificado</b></span>":""}${+x.c?`<span><b>R$ ${(+x.c).toLocaleString("pt-BR")}</b></span>`:""}${x.opc?"<span>Opcional</span>":""}`:"";
- if(id){$("mstt").innerHTML=ST.map(s=>`<button class="${x.s===s?"on":""}" data-set="${s}">${s}</button>`).join("");const L=String(x.em||"").split("\n").map(s=>s.trim()).filter(Boolean);
+ if(id){{const k=kCol(kI(x)),e=x.s==="Em espera";$("mstt").innerHTML=KOP.map(([v,n])=>`<button class="${(e?"es":k)===v?"on":""}" data-set="${v}">${n}</button>`).join("");$("mob").innerHTML=obOpt("estudos",obDe(kI(x),"estudos"))}const L=String(x.em||"").split("\n").map(s=>s.trim()).filter(Boolean);
   $("mbody").innerHTML=(L.length?`<h3>Ementa</h3><ul>${L.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:"")+(x.n?`<p class="mut">${esc(x.n)}</p>`:"")+(linkOk(x.l)?`<p><a class="btn pri" href="${esc(x.l)}" target="_blank" rel="noopener">Acessar ${esc((x.p||"curso").split(" (")[0])} ↗</a></p>`:"")}
  $("f-f").innerHTML=FASES.map(f=>`<option value="${f.id}">${esc(f.nome)}</option>`).join("");
  $("f-t").value=x.t;$("f-ty").value=x.ty;$("f-k").value=x.k||"curso";$("f-f").value=x.f;$("f-i").value=x.ini;$("f-d").value=x.dias;$("f-h").value=x.h;$("f-c").value=x.c||0;$("f-ce").value=x.cert?"1":"0";$("f-o").value=x.opc?"1":"0";$("f-p").value=x.p||"";$("f-l").value=x.l||"";$("f-e").value=x.em||"";$("f-n").value=x.n||"";edDates();
@@ -2175,7 +2258,8 @@ function closeIt(){$("md").classList.remove("on");editId=null}
 $("medit").onclick=()=>mode(true);$("mclose").onclick=closeIt;$("addItem").onclick=()=>openItem(null,true);
 $("md").onclick=e=>{if(e.target===$("md"))closeIt()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("md").classList.contains("on"))closeIt()});
-$("mstt").onclick=e=>{const b=e.target.closest("[data-set]");if(b&&editId){setS(editId,b.dataset.set);openItem(editId)}};
+$("mstt").onclick=e=>{const b=e.target.closest("[data-set]");if(b&&editId){EST.mv(editId,b.dataset.set);openItem(editId)}};
+$("mob").onchange=()=>{const v=$("mob").value,id=editId;if(!id)return;fixaObj("estudos");change(()=>S.itens.find(y=>y.id===id).ob=v)};document.body.append($("md"));
 $("mlog").onsubmit=e=>{e.preventDefault();const m=Math.round(+$("mlm").value);if(m&&editId){$("ld").value=today();addLog(editId,m,"");openItem(editId)}};
 $("msave").onclick=()=>{const t=$("f-t").value.trim();if(!t){$("f-t").focus();return}const l=$("f-l").value.trim();
  const v={t,ty:$("f-ty").value,k:$("f-k").value,f:$("f-f").value,ini:Math.max(0,Math.round(+$("f-i").value||0)),dias:Math.max(1,Math.round(+$("f-d").value||1)),h:Math.max(0,+$("f-h").value||0),c:Math.max(0,+$("f-c").value||0),cert:+$("f-ce").value,opc:+$("f-o").value,p:$("f-p").value.trim(),l:linkOk(l)?l:"",em:$("f-e").value.trim(),n:$("f-n").value.trim()};
@@ -2183,14 +2267,13 @@ $("msave").onclick=()=>{const t=$("f-t").value.trim();if(!t){$("f-t").focus();re
 $("mdel").onclick=()=>$("mdelq").hidden=false;
 $("mdelyes").onclick=()=>{const id=editId;change(()=>{S.itens=S.itens.filter(y=>y.id!==id)});closeIt();toast("Excluído (dá para desfazer)")};
 
-R.addEventListener("click",e=>{const t=e.target.closest("[data-op],[data-cy],[data-mv],[data-dl],[data-dd],[data-fl],.st");if(!t)return;e.stopPropagation();
+R.addEventListener("click",e=>{const t=e.target.closest("[data-op],[data-cy],[data-dl],[data-dd],[data-fl],.st");if(!t)return;e.stopPropagation();
  if(t.dataset.cy){const x=S.itens.find(y=>y.id===t.dataset.cy);setS(x.id,{"A fazer":"Fazendo","Fazendo":"Feito","Em espera":"Fazendo","Feito":"A fazer"}[x.s]||"A fazer")}
  else if(t.dataset.op)openItem(t.dataset.op);
- else if(t.dataset.mv){const x=S.itens.find(y=>y.id===t.dataset.mv),i=ST.indexOf(x.s)+ +t.dataset.d;if(ST[i])setS(x.id,ST[i])}
  else if(t.dataset.dd)change(()=>S.decs=S.decs.filter(x=>x.id!==t.dataset.dd));
  else if(t.dataset.dl)change(()=>S.log=S.log.filter(l=>l.id!==t.dataset.dl));
  else if(t.dataset.fl){fil=t.dataset.fl;plano()}
- else if(t.classList.contains("st")){fil=t.dataset.f;view="g";location.hash="est-plano";plano()}});
+ else if(t.classList.contains("st")){fil=t.dataset.f;location.hash="est-plano";plano()}});
 R.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("span[data-op],.st")){e.preventDefault();e.target.click()}});
 R.addEventListener("change",e=>{const d=e.target.dataset;if(!d)return;
  if(d.rp||d.ri||d.rs){const r=S.riscos.find(y=>y.id===(d.rp||d.ri||d.rs));change(()=>{if(d.rp)r.p=+e.target.value;if(d.ri)r.i=+e.target.value;if(d.rs)r.s=e.target.value})}
@@ -2210,8 +2293,9 @@ render();
 
 const EV={"estudos":"painel","est-plano":"plano","est-diario":"diario","est-gestao":"gestao"};
 const filaE=()=>{const n=dayNow(),win=x=>n>=x.ini&&n<x.ini+x.dias;return core().filter(x=>x.s!=="Feito"&&x.s!=="Em espera").sort((p,q)=>(q.s==="Fazendo")-(p.s==="Fazendo")||late(q)-late(p)||win(q)-win(p)||p.ini-q.ini)},prox=()=>filaE()[0],qd=x=>(dayNow()<x.ini?"começa em ":"até ")+dt(dayNow()<x.ini?x.ini:x.ini+x.dias-1);
+const kI=x=>({k:"i",id:x.id,t:x.t,s:x.s,pr:x.pr,ob:x.ob,dt:iso(dAt(x.ini)),q:x.s==="Feito"?"":qd(x),l:late(x),opc:x.opc,fe:x.fe});
 window.EST={state:()=>S,canUndo:()=>hist.length>0,undo:()=>$("undo").onclick(),late:()=>core().filter(late).length,
- fila:()=>filaE().map(x=>({id:x.id,t:x.t,s:x.s,q:qd(x),l:late(x),dt:iso(dAt(x.ini))})),
+ kb:()=>S.itens.map(kI),mv:(id,c)=>{const x=S.itens.find(y=>y.id===id);if(!x)return;change(()=>poeCol(x,c));if(c==="fe")toast("Concluído: "+x.t)},
  next:()=>{const x=prox();return x&&{id:x.id,t:x.t,s:x.s,q:(dayNow()<x.ini?"começa em ":"até ")+dt(dayNow()<x.ini?x.ini:x.ini+x.dias-1)}},
  days:()=>[...S.log.map(l=>l.d),...S.itens.filter(x=>x.s==="Feito"&&x.fe).map(x=>x.fe)],
  log:m=>{const x=S.itens.find(y=>y.s==="Fazendo");change(()=>S.log.push({id:"l"+Date.now(),d:today(),m,item:x?x.id:"",n:"",at:Date.now()}));window.vToast(m+" min de estudo"+(x?": "+x.t:" registrados"),1)},
