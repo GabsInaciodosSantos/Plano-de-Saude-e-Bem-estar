@@ -547,7 +547,9 @@ button.dln{width:100%;background:none;border:0;border-bottom:1px solid var(--lin
 .edt{border:0;background:none;padding:4px 0;min-height:40px;font:inherit;color:inherit;text-align:left;border-radius:8px;overflow-wrap:anywhere;justify-content:flex-start}.edt:hover{text-decoration:underline}
 .expg>div{grid-template-columns:minmax(0,1fr) 9em 36px!important}.expg .lad{margin-top:10px;grid-column:1/-1}
 .obs li{grid-template-columns:32px minmax(0,1fr) auto}.oba{display:flex;gap:6px}.obs textarea:placeholder-shown~.oba{display:none}.obh{display:flex;gap:10px;align-items:center}#obE[hidden]{display:none}.obh .sm{white-space:nowrap}
-tr:has([data-dat],[data-dlz],[data-dci]),.dec:has([data-dcq],[data-dgu]){cursor:pointer}.axf{border:0;padding:0;margin:0;display:grid;gap:6px}.axf legend{font-weight:600;font-size:14px;color:var(--mut);margin-bottom:4px}.axf input:first-of-type{font-weight:600}#erf input,#erf select{width:100%;height:44px}
+tr:has([data-dat],[data-dlz],[data-dci]),.dec:has([data-dcq],[data-dgu]){cursor:pointer}.axf{border:0;padding:0;margin:0;display:grid;gap:6px}.axl{display:grid;gap:14px}.axf .sm{justify-self:start}.axf .axo{display:none}.axf.off{grid-template-columns:minmax(0,1fr) auto;align-items:center}.axf.off input{display:none}.axf.off .axo{display:block;color:var(--mut)}
+.rbr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0}.rbr i{grid-column:1/-1;height:12px;border-radius:99px;background:var(--line);overflow:hidden}.rbr u{display:block;height:100%;background:var(--num)}
+.axf legend{font-weight:600;font-size:14px;color:var(--mut);margin-bottom:4px}.axf input:first-of-type{font-weight:600}#erf input,#erf select{width:100%;height:44px}
 @media(max-width:600px){.obs li{grid-template-columns:32px minmax(0,1fr)}.oba{grid-column:2}}
 .plc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.plc button{min-height:44px;font-size:15px}.plc button[aria-pressed=true]{background:var(--ca);border-color:var(--ca);color:var(--pan)}.plh{margin:0 0 8px}#pl0[hidden]{display:none}.pan.cic.fec .ph0>.obh{display:flex!important}#pl0 .ph0 .btn{white-space:nowrap}#plm .alt button{min-height:44px}
 @media(max-width:600px){.plc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.plc button{justify-content:center;text-align:center;font-size:13.5px;line-height:1.15;padding:4px 6px}}
@@ -631,7 +633,7 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
     <div class="plc" id="plc" role="group" aria-label="Refeições"></div><div id="plm"></div></div>
   <div class="pan cic" id="c1"><div class="hrow ph0"><h2><span>A) Retrato atual</span><i class="ej" aria-hidden="true">🔍</i></h2><span class="mut" id="radT"></span></div>
     <div class="rad" style="margin:0"><div><div class="radc" id="radc" role="img" aria-label="Radar"></div><div class="leg" style="justify-content:center"><span><i style="--c:var(--num)"></i>agora</span><span id="radLg"><i class="d" style="--c:var(--acc)"></i><span id="radCmpL">ponto de partida</span></span></div></div>
-    <div><p class="fra" id="r1"></p><p class="mut" id="radX" style="margin:0 0 12px"></p><div class="row"><a class="btn pri" href="#revisao" id="radM">Dar notas</a><button type="button" data-edx="">Editar pontos</button><button type="button" id="radB">Usar como novo ponto de partida</button></div><div class="mc" id="radH"></div></div></div></div>
+    <div><p class="fra" id="r1"></p><p class="mut" id="radX" style="margin:0 0 12px"></p><div class="row"><a class="btn pri" href="#revisao" id="radM">Dar notas</a><button type="button" data-edx="">Editar pontos</button><button type="button" data-edx="" data-novo="1">+ Ponto</button><button type="button" id="radB">Usar como novo ponto de partida</button></div><div class="mc" id="radH"></div></div></div></div>
   <div class="pan cic" id="c2"><div class="hrow ph0"><h2><button type="button" class="rb" data-cf="2" aria-expanded="true"><span>B) Objetivos</span><i class="ej" aria-hidden="true">🎯</i></button></h2><span class="obh"><span class="mut" id="obT"></span><button type="button" class="sm" id="obE" data-obe>Editar</button><button type="button" class="sm" id="obA">+ Objetivo</button></span></div>
     <div id="obN" hidden><label for="obNt">Novo objetivo</label><textarea id="obNt" rows="2" maxlength="300" placeholder="Aonde você quer chegar?"></textarea><div class="row"><button type="button" class="pri" id="obNs">Adicionar</button><button type="button" id="obNc">Cancelar</button></div></div><p class="rsm" id="r2"></p>
     <p class="mut" id="obX" style="margin:0 0 10px"></p><form id="obf"><ol class="obs" id="obL"></ol><button class="sm pri" type="submit">Está bom por este mês</button></form></div>
@@ -653,15 +655,15 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
     <form class="cqf" id="cqq" hidden><input id="cqqt" maxlength="160" aria-label="O que avancei no trabalho" placeholder="O que você entregou ou resolveu?"><button class="pri" type="submit">Registrar</button></form>
     <details style="margin-top:14px"><summary>Últimas anotações</summary><div id="dlh"></div></details></div>
   <div class="g2 ini2">
-    <div class="pan"><div class="hrow"><h2>Minha semana</h2><span class="mut" id="semT"></span></div><div class="pss" id="pss"></div><p id="pssM" role="status"></p><details><summary>Ver dia a dia</summary><div class="sem" id="sem"></div></details></div>
-    <div class="pan"><div class="hrow"><h2>Como estou</h2><span class="mut" id="radGT"></span></div><div class="radc" id="radG" role="img"></div><p class="mut" id="radGX" style="margin:8px 0 12px;text-align:center"></p><div style="text-align:center"><a class="btn" href="#revisao" id="rvG">Fazer a revisão do mês</a></div></div>
+    <div class="pan"><div class="hrow"><h2>Monitoramento</h2><span class="mut" id="semT"></span></div><div class="pss" id="pss"></div><p id="pssM" role="status"></p><details><summary>Ver dia a dia</summary><div class="sem" id="sem"></div></details></div>
+    <div class="pan"><div class="hrow"><h2>Retrato atual</h2><span class="mut" id="radGT"></span></div><div class="radc" id="radG" role="img"></div><p class="mut" id="radGX" style="margin:8px 0 12px;text-align:center"></p><div style="text-align:center"><a class="btn" href="#revisao" id="rvG">Fazer a revisão do mês</a></div></div>
   </div>
   <div class="pan mt" id="horP"><div class="hrow"><h2>Meus horários</h2><span class="obh"><button type="button" class="sm" id="hsw" aria-pressed="false">Semana</button><button type="button" class="sm" data-hn="">+ Bloco</button></span></div>
     <div class="hdc" id="hdc" role="group" aria-label="Dia da semana"></div>
     <div class="hgr" id="hgr"></div>
     <div id="hsem"></div><p class="mut hle" id="hle"></p></div>
-  <div class="pan mt"><div class="hrow"><h2>O que fazer agora</h2><span class="mut">um passo por área</span></div><div id="now"></div></div>
-  <div class="pan mt"><h2>Marcos até o fim de 2027</h2><ul class="mar" id="mar"></ul></div>
+  <div class="pan mt"><div class="hrow"><h2>Plano de ação</h2><span class="mut">um passo por área</span></div><div id="now"></div></div>
+  <div class="pan mt"><h2>Objetivos até o fim de 2027</h2><ul class="mar" id="mar"></ul></div>
 </section>
 
 <section class="view" id="v-trabalho">
@@ -1155,7 +1157,7 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
   </div>
 </section>
 
-<footer class="foot">v26 · 25/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
+<footer class="foot">v27 · 25/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
 </div>
 </div></div>
 
@@ -1407,15 +1409,18 @@ const EIX={trabalho:[["Contrato","","Segurança de que a renda continua."],["Fin
  relacoes:[["Amizades","","Contato com meus amigos."],["Família","","Proximidade com a família."],["Gente nova","","Conhecer pessoas e grupos."],["Apoio","","Ter com quem contar."],["Vida afetiva","","Carinho, intimidade e vontade de dividir a vida."]]};
 const cicR=a=>(S.cic||{})[a]||{},cicW=a=>{S.cic=S.cic||{};return S.cic[a]=S.cic[a]||{}};
 const areaAt=()=>{const a=document.body.dataset.v;return a==="saude"||EIX[a]?a:"saude"};
-const nomes=(B,N)=>B.map((e,i)=>{const n=N?.[i];return!n?e:typeof n==="string"?(n===e[0]?e:[n,"","",...e.slice(3)]):[n[0]||e[0],e[1],n[1]??"",...e.slice(3)]}),RADn=()=>nomes(RAD,S.radN);
-const RS=a=>{if(a==="saude")return{ax:RADn(),v:S.rad,v0:S.rad0,d:S.radD,h:S.radH};const c=cicR(a);return{ax:nomes(EIX[a],c.ax),v:c.v||EIX[a].map(()=>null),v0:c.v0||null,d:c.d||"",h:c.h||[]}};
+// cada ponto guarda a posição (i): notas e histórico seguem por ela; excluído (n[2]) só some da vista
+const nomes=(B,N)=>Array.from({length:Math.max(B.length,N?.length||0)},(_,i)=>{const n=N?.[i],e=B[i]||["",null,"","saude","","mov"],x=!n||n===e[0]?[...e]:typeof n==="string"?[n,"","",...e.slice(3)]:[n[0]||e[0],e[1],n[1]??"",...e.slice(3)];x.i=i;x.off=!!n&&typeof n!=="string"&&!!n[2];return x}),
+ axT=a=>a==="saude"?nomes(RAD,S.radN):nomes(EIX[a],cicR(a).ax),axV=a=>axT(a).filter(x=>!x.off),RADn=()=>axV("saude"),notas=a=>(a==="saude"?S.rad:cicR(a).v)||[];
+const RS=a=>{const ax=axV(a),c=cicR(a),sa=a==="saude",so=v=>ax.map(x=>v?.[x.i]??null),v0=sa?S.rad0:c.v0;return{ax,v:so(notas(a)),v0:v0?so(v0):null,d:(sa?S.radD:c.d)||"",h:((sa?S.radH:c.h)||[]).map(h=>({m:h.m,v:so(h.v)}))}};
 // nota de cada área no radar do Coração (tela inicial)
-const notaA=(a,k="v")=>a==="saude"?media(S[k==="v"?"rad":"rad0"]):media(cicR(a)[k]);
-function svgRadar(c,nomes,v,v0){const W=c.clientWidth||340,cx=W/2,cy=W/2,sm=W<420,r=W/2-(sm?60:66),n=nomes.length;
+const notaA=(a,k="v")=>media(RS(a)[k]);
+function svgRadar(c,nomes,v,v0){if(nomes.length<3){c.style.aspectRatio="auto";c.innerHTML=nomes.length?nomes.map((t,i)=>`<div class="rbr"><span>${esc(t)}</span><b>${v[i]==null?"sem nota":n1(v[i])}</b><i><u style="width:${(v[i]||0)*20}%"></u></i></div>`).join(""):'<p class="mut" style="text-align:center">Nenhum ponto. Toque em + Ponto para criar.</p>';c.setAttribute("aria-label","Pontos: "+(nomes.map((t,i)=>t+" "+(v[i]==null?"sem nota":n1(v[i]))).join(", ")||"nenhum"));return}
+ const W=c.clientWidth||340,cx=W/2,cy=W/2,sm=W<420,r=W/2-(sm?60:66),n=nomes.length;
  const P=(i,k)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(a)*r*k/5,cy+Math.sin(a)*r*k/5]};
  let g="";for(let k=1;k<=5;k++)g+=`<polygon points="${nomes.map((_,i)=>P(i,k).join(",")).join(" ")}" fill="none" stroke="var(--line2)"/>`;
  nomes.forEach((_,i)=>{const[x,y]=P(i,5);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line2)"/>`});
- const poly=(a,st)=>`<polygon points="${a.map((k,i)=>P(i,Math.max(k||0,.15)).join(",")).join(" ")}" ${st}/>`;
+ const poly=(a,st)=>{const p=a.map((k,i)=>k==null?"":P(i,Math.max(k,.15)).join(",")).filter(Boolean);return p.length>2?`<polygon points="${p.join(" ")}" ${st}/>`:""};
  if(v0)g+=poly(v0,'fill="none" stroke="var(--acc)" stroke-width="2" stroke-dasharray="5 4"');
  if(v.filter(k=>k!=null).length>2)g+=poly(v,'fill="color-mix(in srgb,var(--num) 22%,transparent)" stroke="var(--num)" stroke-width="2.5" stroke-linejoin="round"');
  for(let k=1;k<=5;k++){const[x,y]=P(0,k);g+=`<text class="tk" x="${x+(sm?12:14)}" y="${y}" dominant-baseline="middle">${k}</text>`}
@@ -1426,7 +1431,7 @@ function drawRad(){const a=areaAt();if(a!==radA){radA=a;radCmp=null}const R=RS(a
  svgRadar($("radc"),R.ax.map(x=>x[0]),R.v,cmp?cmp.v:R.v0);
  $("radLg").hidden=!R.v0;$("radCmpL").textContent=cmp?"fechamento de "+MESL(radCmp):"ponto de partida"+(R.d?" ("+fdl(R.d)+")":"");
  $("radH").innerHTML=R.h.length?'<span class="mut" style="font-size:13px;align-self:center">Comparar com:</span><button class="'+(cmp?"":"on")+'" data-rc="">partida</button>'+R.h.map(h=>`<button class="${radCmp===h.m?"on":""}" data-rc="${h.m}">${MESL(h.m)} · ${n1(media(h.v)||0)}</button>`).join(""):"";
- const m=media(R.v),m0=media(R.v0);$("radT").textContent=!tem?"sem notas ainda":`média ${n1(m)} de 5`+(m0!=null&&Math.abs(m-m0)>.01?` · ${m>m0?"+":""}${n1(m-m0)} desde ${fdl(R.d)}`:"");
+ const m=media(R.v),df=media(R.v.map((k,i)=>k==null||R.v0?.[i]==null?null:k-R.v0[i]));$("radT").textContent=!tem?"sem notas ainda":`média ${n1(m)} de 5`+(df!=null&&Math.abs(df)>.01?` · ${df>0?"+":""}${n1(df)} desde ${fdl(R.d)}`:"");
  $("radX").textContent=a==="saude"?S.radH.length?"Notas de 0 a 5, revistas uma vez por mês.":"As notas de agora são uma estimativa minha, a partir do que você contou.":tem?"Notas de 0 a 5, revistas uma vez por mês.":"Ainda sem notas. A revisão do mês cobre as 5 áreas de uma vez e leva uns dois minutos.";
 }
 new ResizeObserver(()=>{if(OBJ[document.body.dataset.v])drawRad()}).observe($("radc"));new ResizeObserver(()=>drawRadG()).observe($("radG"));
@@ -1435,14 +1440,14 @@ function drawRadG(){const v=HA.map(([k])=>notaA(k)),v0=HA.map(([k])=>notaA(k,"v0
 // revisão do mês: as 5 áreas numa tela só
 const mesR=()=>today().slice(0,7),RVI=a=>RS(a).ax.map((_,i)=>i);
 function drawRev(){const at=document.activeElement?.dataset?.nt;
- $("rvl").innerHTML=HA.map(([a,n])=>{const R=RS(a);return`<div class="pan rvp" id="rv-${a}" style="--ca:var(--${{trabalho:"tra",estudos:"men",saude:"mov",hobbies:"laz",relacoes:"rel"}[a]})"><div class="hrow"><h2>${{trabalho:"Trabalho e Finanças",estudos:"Estudos e Cursos",saude:"Saúde e Bem-estar",hobbies:"Lazer e Hobbies",relacoes:"Relações e Afetos"}[a]||n} ${EMO[a]}</h2><button type="button" class="sm" data-edx="${a}">Editar pontos</button></div>${RVI(a).map(i=>`<div class="rvi"><div><strong>${esc(R.ax[i][0])}</strong><small>${esc(R.ax[i][2]||"")}</small></div><div class="nts" role="group" aria-label="${esc(R.ax[i][0])}">${[0,1,2,3,4,5].map(k=>`<button type="button" data-nt="${a}:${i}:${k}" aria-pressed="${R.v[i]!=null&&Math.round(R.v[i])===k}">${k}</button>`).join("")}</div></div>`).join("")}<label for="fr-${a}">Em uma frase, como está? (opcional)</label><input id="fr-${a}" data-fr="${a}" maxlength="200" value="${esc(cicR(a).f||"")}"></div>`}).join("");
+ $("rvl").innerHTML=HA.map(([a,n])=>{const R=RS(a);return`<div class="pan rvp" id="rv-${a}" style="--ca:var(--${{trabalho:"tra",estudos:"men",saude:"mov",hobbies:"laz",relacoes:"rel"}[a]})"><div class="hrow"><h2>${{trabalho:"Trabalho e Finanças",estudos:"Estudos e Cursos",saude:"Saúde e Bem-estar",hobbies:"Lazer e Hobbies",relacoes:"Relações e Afetos"}[a]||n} ${EMO[a]}</h2><button type="button" class="sm" data-edx="${a}">Editar pontos</button><button type="button" class="sm" data-edx="${a}" data-novo="1">+ Ponto</button></div>${RVI(a).map(i=>`<div class="rvi"><div><strong>${esc(R.ax[i][0])}</strong><small>${esc(R.ax[i][2]||"")}</small></div><div class="nts" role="group" aria-label="${esc(R.ax[i][0])}">${[0,1,2,3,4,5].map(k=>`<button type="button" data-nt="${a}:${R.ax[i].i}:${k}" aria-pressed="${R.v[i]!=null&&Math.round(R.v[i])===k}">${k}</button>`).join("")}</div></div>`).join("")}<label for="fr-${a}">Em uma frase, como está? (opcional)</label><input id="fr-${a}" data-fr="${a}" maxlength="200" value="${esc(cicR(a).f||"")}"></div>`}).join("");
  if(at)document.querySelector(`[data-nt="${at}"]`)?.focus({preventScroll:true});
  const f=HA.flatMap(([a])=>RVI(a).map(i=>RS(a).v[i])).filter(v=>v==null).length;$("rvN").textContent=f?`${f} ${pl(f,"ponto","pontos")} sem nota`:"Tudo respondido"}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-nt]");if(!b)return;const[a,i,k]=b.dataset.nt.split(":");
  change(()=>{if(a==="saude")S.rad[+i]=+k;else{const c=cicW(a);c.v=c.v||EIX[a].map(()=>null);c.v[+i]=+k}});drawRev()});
 document.addEventListener("change",e=>{const a=e.target.dataset?.fr;if(a){const v=e.target.value.trim();RVQ=1;change(()=>cicW(a).f=v);RVQ=0}});
 $("rvS").onclick=()=>{const m=mesR(),L=HA.filter(([a])=>a==="saude"||RS(a).v.some(k=>k!=null));
- change(()=>L.forEach(([a])=>{const c=cicW(a),h=a==="saude"?S.radH:(c.h=c.h||[]),i=h.findIndex(x=>x.m===m),o={m,v:[...RS(a).v]};i<0?h.push(o):h[i]=o;h.sort((x,y)=>x.m<y.m?-1:1);if(a!=="saude"&&!c.v0){c.v0=[...c.v];c.d=today()}}));
+ change(()=>L.forEach(([a])=>{const c=cicW(a),h=a==="saude"?S.radH:(c.h=c.h||[]),i=h.findIndex(x=>x.m===m),o={m,v:[...notas(a)]};i<0?h.push(o):h[i]=o;h.sort((x,y)=>x.m<y.m?-1:1);if(a!=="saude"&&!c.v0){c.v0=[...c.v];c.d=today()}}));
  location.hash=REVA;toast("Revisão de "+MESL(m)+" guardada");const q=$("rvS").getBoundingClientRect();confete(innerWidth/2,q.top>0&&q.top<innerHeight?q.top:200)};
 // linha de progresso da página
 {let q=0;const f=()=>{q=0;const d=document.documentElement,m=d.scrollHeight-innerHeight;$("prg").style.transform=`scaleX(${m>8?Math.min(1,Math.max(0,scrollY/m)):0})`},g=()=>{q=q||requestAnimationFrame(f)};
@@ -1479,7 +1484,7 @@ document.addEventListener("click",e=>{if(RO)return;const d=e.target.closest("[da
 let hNv=null;function hNovo(d,i,f){hNv={id:"",t:"",a:"outro",d,i,f,n:""};abreReg("hor:")}
 setInterval(()=>{if(!document.hidden&&document.body.dataset.t==="hoje")drawHor()},300000);
 // título e subtítulo dos pontos do radar, na aba ou na revisão do mês
-document.addEventListener("click",e=>{const b=e.target.closest("[data-edx]");if(b)abreReg("ax:"+(b.dataset.edx||areaAt()))});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-edx]");if(b){abreReg("ax:"+(b.dataset.edx||areaAt()));if(b.dataset.novo)axNovo()}});
 $("radB").onclick=()=>{const a=areaAt();change(()=>{if(a==="saude"){S.rad0=[...S.rad];S.radD=today()}else{const c=cicW(a);if(c.v){c.v0=[...c.v];c.d=today()}}});toast("Novo ponto de partida",1)};
 function drawWeeks(){
  const w0=monday(today()),wi=monday(FASES[0].ini),ws=[];for(let i=7;i>=0;i--){const d=pd(w0);d.setDate(d.getDate()-7*i);const w=iso(d);if(w>=wi||i===0)ws.push(w)}
@@ -1628,7 +1633,7 @@ function resumo(){const wks=+$("rsP").value,t=today(),d0=pd(t);d0.setDate(d0.get
  const ref=Object.entries(S.ref).filter(([d])=>d>=a&&d<=t),nref=ref.reduce((s,[,v])=>s+Object.keys(v).length,0);L.push("","DIÁRIO ALIMENTAR",`- ${nref} refeições registradas em ${ref.length} dias (detalhe semanal em Alimentação)`);
  const wh=S.who.filter(inP);L.push("","BEM-ESTAR (WHO-5, 0 a 100)",...(wh.length?wh.map(w=>`- ${fdl(w.d)}: ${w.p}`):["- sem registro"]));
  const lz=S.lz.filter(inP);L.push("","RELACIONAMENTOS E LAZER",`- Contatos e encontros: ${lz.filter(x=>x.k==="rel").length}`,`- Programas de lazer: ${lz.filter(x=>x.k==="laz").length}`);
- L.push("","COMO ESTOU (radar, 0 a 5)",RADn().map(([n],i)=>`${n} ${S.rad[i]??"–"}`).join(" · "));
+ L.push("","RETRATO ATUAL (radar, 0 a 5)",RADn().map(p=>`${p[0]} ${S.rad[p.i]??"–"}`).join(" · "));
  const fe=S.acoes.filter(x=>area(x)==="saude"&&x.s==="Feito"&&x.fe&&x.fe>=a);if(fe.length)L.push("","AÇÕES CONCLUÍDAS",...fe.map(x=>"- "+x.t));
  L.push("","PARA CONVERSAR","- ");$("rsT").value=L.join("\n")}
 $("rsP").onchange=resumo;$("rsC").onclick=()=>shareTxt($("rsT").value,"Resumo de saúde");
@@ -1651,7 +1656,7 @@ function relat(m,q){const A=mDados(m),B=mDados(mAnt(m)),P=[],f=(v,u)=>v===null?"
  sec("Movimento",[["Minutos ativos",A.min,B.min||"—"],["Dias com atividade",A.dat+" de "+A.n,B.dat?B.dat+" de "+B.n:"—"],["Média por semana",f(A.min/A.n*7," min"),B.min?f(B.min/B.n*7," min"):"—"]],q==="nutri"?[]:EXPS.slice(0,3).map(e=>[e,exL("expl").filter(x=>(S.expl||{})[x[0]]===e).map(x=>x[1].toLowerCase())]).filter(x=>x[1].length).map(([e,l])=>e+": "+l.join(", ")).concat(Object.entries(A.at.reduce((o,x)=>(o[x.t]=(o[x.t]||0)+(+x.m||0),o),{})).map(([k,v])=>`${k}: ${v} min`)));
  if(on("psi"))sec("Relações e hobbies",[["Contatos e encontros",A.rel.length,B.rel.length||"—"],["Momentos de hobby",A.laz.length,B.laz.length||"—"]],cnt(A.rel.concat(A.laz),"t").map(([k,n])=>`${k}: ${n}x`));
  if(on("med"))sec("Consultas e exames",[],S.cons.map(c=>`${c.t}: ${c.s.toLowerCase()}${c.dm?" ("+fdl(c.dm)+")":""}`));
- if(on("med","psi")&&A.rad)sec("Minha avaliação, de 0 a 5",RADn().map(([n],i)=>[n,A.rad[i]??"—",B.rad?.[i]??"—"]));
+ if(on("med","psi")&&A.rad)sec("Minha avaliação, de 0 a 5",RADn().map(p=>[p[0],A.rad[p.i]??"—",B.rad?.[p.i]??"—"]));
  const nt=A.ci.filter(c=>c.n).map(c=>`${fdl(c.d)}: ${c.n}`);if(nt.length&&on("psi"))sec("Notas dos check-ins",[],nt);
  const fe=S.acoes.filter(x=>area(x)==="saude"&&x.s==="Feito"&&x.fe&&x.fe.slice(0,7)===m);if(fe.length)sec("O que concluí",[],fe.map(x=>x.t));
  return{m,q,P,vazio:!(A.ci.length+A.at.length+A.rfd+A.gt.length+A.rel.length+A.laz.length)&&!A.temC&&A.who===null,parc:m===today().slice(0,7),rec:RO?"":(S.rn||{})[m+q]||""}}
@@ -1673,7 +1678,7 @@ function heroSub(){const t=today();
  if(t<"2027-01-01"){const n=days(t,"2027-01-01");return`${n===1?"Falta 1 dia":`Faltam ${n} dias`} para 2027.`}
  return t>"2027-12-31"?"":`Semana ${Math.floor(days("2027-01-01",t)/7)+1} de 2027.`}
 // cartões recolhidos: cada tela abre só o essencial; o que ele abrir fica aberto neste navegador
-const ABERTOS=["O que fazer agora","Meus horários","Diário de bordo","Como estou","Minha semana","Registrar sessão","Horas por semana","Passos até a inscrição","Sprint de 14 dias","Quanto tenho dormido","Humor e energia","Meu plano alimentar: o que comi","Acordos com a nutri","Minutos ativos por semana","Atividade","Quem cuida de mim","Consultas e exames","Ajustes e backup"];
+const ABERTOS=["Plano de ação","Meus horários","Diário de bordo","Retrato atual","Monitoramento","Registrar sessão","Horas por semana","Passos até a inscrição","Sprint de 14 dias","Quanto tenho dormido","Humor e energia","Meu plano alimentar: o que comi","Acordos com a nutri","Minutos ativos por semana","Atividade","Quem cuida de mim","Consultas e exames","Ajustes e backup"];
 let AB={};try{AB=JSON.parse(localStorage.getItem("vida-abertos")||"{}")}catch(e){}
 const marca=(p,on)=>{p.classList.toggle("fec",!on);p.querySelector(".rb").setAttribute("aria-expanded",on)},abre=p=>{if(p?.dataset.rk)marca(p,true)};
 document.querySelectorAll(".view:not(#v-relatorio) .pan:not(.cic)").forEach(p=>{let c=p.firstElementChild;if(c?.classList.contains("eb"))c=c.nextElementSibling;const h=c?.tagName==="H2"?c:c?.classList.contains("hrow")?c.querySelector("h2"):null;if(!h||h.id==="e-nowT")return;
@@ -1724,7 +1729,7 @@ function mdTxt(){const ds=mdWeek(),L1=["Segunda","Terça","Quarta","Quinta","Sex
 function drawExtra(){
  document.querySelectorAll("[data-acts]").forEach(el=>{const l=S.acoes.filter(x=>x.fr===el.dataset.acts).sort(srt);
   el.innerHTML=l.length?l.map(x=>`<div class="gr">${sb(x)}<button type="button" class="nm" data-op="${esc(x.id)}">${esc(x.t)}${x.n?`<small>${esc(x.n)}</small>`:""}</button><span><span class="tag" style="--c:${cv(x.fr)}">${esc((FASES.find(f=>f.id===x.fa)||{}).n||"")}</span></span><span class="dt">${x.s==="Feito"?"feito":"até "+fd(x.pz)}${late(x)?' <span class="late">!</span>':""}</span></div>`).join(""):'<p class="mut" style="margin:0">Nenhuma ação ainda.</p>'});
- $("dims").innerHTML=RADn().map(([t,_,h,k,s,c],i)=>`<a class="dim" href="#${k}" style="--c:var(--${c})"><span class="sc">${S.rad[i]??"–"}</span><b>${esc(t)}</b><small>${esc(h)}</small><small class="sr">${s}</small></a>`).join("");
+ $("dims").innerHTML=RADn().map(p=>[p,p.i]).map(([[t,_,h,k,s,c],i])=>`<a class="dim" href="#${k}" style="--c:var(--${c})"><span class="sc">${S.rad[i]??"–"}</span><b>${esc(t)}</b><small>${esc(h)}</small><small class="sr">${s}</small></a>`).join("");
  const so=S.ci.filter(c=>c.so!==""&&c.so!=null).sort((a,b)=>a.d<b.d?-1:1).slice(-10),sv=so.map(c=>+c.so);
  $("soc").innerHTML=so.length?so.map(c=>`<div class="wk"><span class="mut">${fd(c.d)}</span><span class="b"><i class="${+c.so>=7?"ok":""}" style="width:${Math.min(100,c.so*10)}%"></i><em style="left:70%" title="7 horas"></em></span><span>${n1(+c.so)} h</span></div>`).join(""):'<p class="mut" style="margin:0">Ainda sem registros. Informe as horas de sono no check-in semanal (na aba Saúde).</p>';
  $("sot").textContent=sv.length?`Média de ${n1(sv.reduce((a,b)=>a+b,0)/sv.length)} h. Traço = 7 h, mínimo recomendado para adultos.`:"";
@@ -1745,7 +1750,7 @@ document.addEventListener("change",e=>{const t=e.target,i=t.dataset.mdn;
  if(i!==undefined)change(()=>{const day=S.ref[mdD]=S.ref[mdD]||{};day[i]={o:"o",n:t.value.trim()}});
  else if(t.dataset.wh!==undefined){const p=whScore();$("whR").innerHTML=p===null?"":whMsg(p)}});
 $("whS").onclick=()=>{const p=whScore();if(p===null){toast("Responda as 5 perguntas");return}const r=whVals().map(Number),nt=Math.min(5,Math.round(p/20));
- change(()=>{S.who.push({id:uid("w"),d:today(),r,p});S.rad[5]=nt});WHO.forEach((_,i)=>$("wh"+i).value="");$("whR").innerHTML="";toast(`Salvo: ${p} de 100 · Saúde mental no radar: ${nt}`)};
+ change(()=>{S.who.push({id:uid("w"),d:today(),r,p});S.rad[5]=nt});WHO.forEach((_,i)=>$("wh"+i).value="");$("whR").innerHTML="";const sm=RADn().find(x=>x.i===5);toast(`Salvo: ${p} de 100`+(sm?` · ${sm[0]} no radar: ${nt}`:""))};
 $("mdD").onchange=()=>{const v=$("mdD").value;if(v){mdD=v>today()?today():v;drawMd()}};
 $("mdP").onclick=()=>{const d=pd(mdD);d.setDate(d.getDate()-1);mdD=iso(d);drawMd()};
 $("mdN").onclick=()=>{if(mdD<today()){const d=pd(mdD);d.setDate(d.getDate()+1);mdD=iso(d);drawMd()}};
@@ -1788,7 +1793,7 @@ function abreReg(ref){const p=ref.split(":"),k=p[0],id=p.slice(1).join(":"),E=wi
  if(k==="acao"){openA(id);return}if(k==="item"){window.EST.open(id);return}
  let x,F=[];const opt=(l,v)=>[...new Set([...l,v])].map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join(""),
   cp=(n,l,h,full)=>`<div${full?' class="full"':""}><label for="er-${n}">${l}</label>${h}</div>`,tx=(n,l,v,max=240,req="")=>cp(n,l,`<input id="er-${n}" name="${n}" maxlength="${max}" value="${esc(v)}" ${req}>`,1);
- if(k==="ax"){F=RS(id).ax.map((n,i)=>`<fieldset class="full axf"><legend>Ponto ${i+1}</legend><input name="t${i}" maxlength="22" required aria-label="Título do ponto ${i+1}" value="${esc(n[0])}"><input name="s${i}" maxlength="90" aria-label="Subtítulo do ponto ${i+1}" placeholder="Subtítulo (opcional)" value="${esc(n[2]||"")}"></fieldset>`)}
+ if(k==="ax")F=['<div class="full axl" id="axl">'+[...axT(id)].sort((p,q)=>p.off-q.off).map(axF).join("")+'</div>','<div class="full"><button type="button" id="axN">+ Ponto</button></div>'];
  else if(k==="hor"){x=id?hr0().find(y=>y.id===id):hNv;if(!x)return;F=[tx("t","O que é",x.t,50,"required"),cp("a","Área",`<select id="er-a" name="a">${HAO().map(([v,n])=>`<option value="${v}" ${v===x.a?"selected":""}>${n}</option>`).join("")}</select>`,1),`<fieldset class="full hdi"><legend>Dias</legend>${DS.map((n,i)=>`<label><input type="checkbox" name="d" value="${i}" aria-label="${DSL[i]}" ${x.d.includes(i)?"checked":""}>${n}</label>`).join("")}</fieldset>`,cp("i","Começa",`<input type="time" id="er-i" name="i" value="${x.i}" required>`),cp("f","Termina",`<input type="time" id="er-f" name="f" value="${x.f}" required>`),tx("n","Nota (opcional)",x.n||"",120)]}
  else if(k==="lst"){const[a,b,c]=id.split(",");x=b===undefined?{t:listas()[a].n}:listas()[a].g[b].i[c];F=[tx("t",b===undefined?"Nome da lista":"Nome",x.t,80,"required")]}
  else{x=k==="log"?E.log.find(y=>y.id===id):(S[k]||[]).find(y=>y.id===id);if(!x)return;
@@ -1799,11 +1804,18 @@ function abreReg(ref){const p=ref.split(":"),k=p[0],id=p.slice(1).join(":"),E=wi
   if(k==="gu")F=[cp("v","Valor (R$)",`<input type="number" id="er-v" name="v" step="0.01" value="${esc(x.v)}" required>`,1)];
   if(k==="log")F=[cp("m","Minutos",`<input type="number" id="er-m" name="m" min="1" max="900" value="${esc(x.m)}" required>`),cp("item","Curso",`<select id="er-item" name="item"><option value="">Geral</option>${E.itens.map(i=>`<option value="${esc(i.id)}" ${i.id===x.item?"selected":""}>${esc(i.t)}</option>`).join("")}</select>`),tx("n","Nota",x.n||"")];
   F.push(cp("d","Data",`<input type="date" id="er-d" name="d" value="${x.d}" required>`));if(k!=="gu")F.push(cp("hr","Hora",`<input type="time" id="er-hr" name="hr" value="${k==="log"?hrL(x):x.hr||""}">`))}
- ER=[k,id];$("erT").textContent=k==="ax"?"Pontos do radar: "+HA.find(h=>h[0]===id)[1]:k==="hor"?id?"Editar bloco":"Novo bloco":k==="lst"?"Editar":"Editar registro";$("erf").innerHTML=F.join("")+`<div class="full row" style="margin:0"><button class="pri" type="submit">Salvar</button><button type="button" id="erX">Fechar</button>${k==="ax"?'<button type="button" id="erO" style="margin-left:auto">Voltar aos originais</button>':k==="lst"&&!id.includes(",")||k==="hor"&&!id?"":'<button type="button" id="erD" style="margin-left:auto">Excluir</button>'}</div>`;$("edR").showModal()}
+ ER=[k,id];$("erT").textContent=k==="ax"?"Pontos do radar: "+HA.find(h=>h[0]===id)[1]:k==="hor"?id?"Editar bloco":"Novo bloco":k==="lst"?"Editar":"Editar registro";$("erf").innerHTML=F.join("")+`<div class="full row" style="margin:0"><button class="pri" type="submit">Salvar</button><button type="button" id="erX">Fechar</button>${k==="ax"?'<button type="button" id="erO" style="margin-left:auto">Voltar aos originais</button>':k==="lst"&&!id.includes(",")||k==="hor"&&!id?"":'<button type="button" id="erD" style="margin-left:auto">Excluir</button>'}</div>`;if(k==="ax")axNum();$("edR").showModal()}
+// linha de um ponto no editor; excluir vale ao salvar, e o excluído fica no fim da lista para trazer de volta com as notas
+const axF=x=>`<fieldset class="axf${x.off?" off":""}" data-i="${x.i??""}"><legend>Ponto</legend><input data-k="t" maxlength="22" required ${x.off?"disabled":""} aria-label="Título do ponto" placeholder="Nome do ponto" value="${esc(x[0]||"")}"><input data-k="s" maxlength="90" ${x.off?"disabled":""} aria-label="Subtítulo do ponto" placeholder="Subtítulo (opcional)" value="${esc(x[2]||"")}"><span class="axo"><s>${esc(x[0]||"")}</s></span><button type="button" class="sm" data-axd aria-label="${x.off?"Trazer de volta":"Excluir"} ${esc(x[0]||"ponto novo")}">${x.off?"Trazer de volta":"Excluir"}</button></fieldset>`;
+const axNum=()=>{let n=0;$("axl").querySelectorAll(".axf").forEach(f=>f.querySelector("legend").textContent=f.classList.contains("off")?"Excluído":"Ponto "+ ++n)};
+const axNovo=()=>{const L=$("axl"),o=L.querySelector(".axf.off"),d=document.createElement("div");d.innerHTML=axF([]);const f=d.firstChild;L.insertBefore(f,o);axNum();f.querySelector("input").focus();f.scrollIntoView({block:"center"})};
+$("erf").addEventListener("click",e=>{if(e.target.id==="axN"){axNovo();return}const b=e.target.closest("[data-axd]");if(!b)return;const f=b.closest(".axf");if(f.dataset.i===""){f.remove();axNum();$("axN").focus();return}
+ const off=f.classList.toggle("off"),t=f.querySelector("[data-k=t]").value.trim();f.querySelectorAll("input").forEach(x=>x.disabled=off);f.querySelector("s").textContent=t;b.textContent=off?"Trazer de volta":"Excluir";b.setAttribute("aria-label",b.textContent+" "+t);axNum()});
 const setAx=(a,v)=>{change(()=>{if(a==="saude")S.radN=v;else cicW(a).ax=v});if(document.body.dataset.t==="revisao")drawRev()};
-$("edR").onclick=e=>{if(e.target.id==="erO")twoStep(e.target,"Voltar mesmo?",()=>{const a=ER[1];erClose();setAx(a,null);toast("Pontos originais de volta",1)});if(e.target===$("edR")||e.target.id==="erX")erClose();if(e.target.id==="erD")twoStep(e.target,"Excluir mesmo?",()=>{const[k,id]=ER;erClose();
+$("edR").onclick=e=>{if(e.target.id==="erO")twoStep(e.target,"Voltar mesmo?",()=>{const a=ER[1];erClose();const mb=(a==="saude"?RAD:EIX[a]).length,ex=((a==="saude"?S.radN:cicR(a).ax)||[]).slice(mb);setAx(a,ex.length?[...Array(mb).fill(null),...ex]:null);toast(ex.some(n=>!n[2])?"Originais de volta; os que você criou ficaram":"Pontos originais de volta",1)});if(e.target===$("edR")||e.target.id==="erX")erClose();if(e.target.id==="erD")twoStep(e.target,"Excluir mesmo?",()=>{const[k,id]=ER;erClose();
   if(k==="log")window.EST.edL(id,null);else if(k==="lst"){const[a,b,c]=id.split(",");mudaL(l=>l[a].g[b].i.splice(c,1))}else if(k==="hor")mudaH(l=>l.filter(y=>y.id!==id));else change(()=>S[k]=S[k].filter(y=>y.id!==id));toast("Excluído",1)})};
-$("erf").onsubmit=e=>{e.preventDefault();const[k,id]=ER,v=Object.fromEntries(new FormData(e.target));for(const q in v)v[q]=v[q].trim();if(k==="ax"){erClose();setAx(id,RS(id).ax.map((_,i)=>[v["t"+i],v["s"+i]]));toast("Pontos alterados",1);return}
+$("erf").onsubmit=e=>{e.preventDefault();const[k,id]=ER,v=Object.fromEntries(new FormData(e.target));for(const q in v)v[q]=v[q].trim();if(k==="ax"){const N=[],nv=[];let vz=null;$("axl").querySelectorAll(".axf").forEach(f=>{const g=q=>f.querySelector(`[data-k=${q}]`).value.trim(),off=f.classList.contains("off"),p=[g("t"),g("s")];if(!p[0]&&!off)vz=vz||f;if(off)p.push(1);f.dataset.i===""?nv.push(p):N[+f.dataset.i]=p});if(vz){vz.querySelector("input").focus();toast("Dê um nome ao ponto");return}
+  erClose();setAx(id,[...N,...nv]);toast(nv.length?pl(nv.length,"Ponto criado","Pontos criados")+". A nota você dá em Dar notas ou Rever notas":"Pontos alterados",1);return}
  if(k==="hor"){if(!v.t)return;if(v.i===v.f){toast("Começo e fim estão iguais");return}v.d=new FormData(e.target).getAll("d").map(Number);erClose();mudaH(l=>{if(id)Object.assign(l.find(y=>y.id===id),v);else l.push(Object.assign({id:"h"+Date.now()},v))});toast(id?"Bloco alterado":"Bloco criado",1);return}["m","v","h"].forEach(q=>{if(q in v)v[q]=+v[q]});if("t"in v&&!v.t)return;erClose();
  if(k==="log")window.EST.edL(id,v);else if(k==="lst"){const[a,b,c]=id.split(",");mudaL(l=>{if(b===undefined)l[a].n=v.t;else l[a].g[b].i[c].t=v.t})}else change(()=>Object.assign(S[k].find(y=>y.id===id),v));toast("Alterado",1)};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-er]");if(b){abreReg(b.dataset.er);return}
@@ -1944,7 +1956,7 @@ let COMS=[],TOK=null;const VTOK=RO?new URLSearchParams(location.search).get("v")
 if(!RO&&(/\.github\.io$/.test(location.hostname)||window.TESTE_NUVEM)){const e=new URLSearchParams(location.search).get("e");if(e){try{localStorage.setItem("saude2e",e)}catch(x){}/* no iPhone o código fica no endereço: o ícone da tela não enxerga o que o Safari guardou */if(!("standalone" in navigator))history.replaceState(null,"",location.pathname+location.hash)}TOK=e;if(!e)try{TOK=localStorage.getItem("saude2e")}catch(x){}}
 async function rpc(f,b){const r=await fetch(`${SBU}/rest/v1/rpc/${f}`,{method:"POST",headers:{"Content-Type":"application/json",apikey:SBK},body:JSON.stringify(b)});const t=await r.text();if(!r.ok)throw new Error(t);return t?JSON.parse(t):null}
 // o link dos profissionais lê só esta parte: saúde, hobbies e relações; nada de trabalho, dinheiro ou estudos
-function espelho(){const o=Object.assign({},S,{acoes:S.acoes.filter(x=>["saude","hobbies","relacoes"].includes(area(x))),riscos:S.riscos.filter(x=>!x.tb),decs:S.decs.filter(x=>!x.tb)});["cq","gu","ct","ctf","nv1","r16","rn","prof","lst","cic","db","hor"].forEach(k=>delete o[k]);if(o.radN)o.radN=o.radN.map(n=>[n[0],""]);return o}
+function espelho(){const o=Object.assign({},S,{acoes:S.acoes.filter(x=>["saude","hobbies","relacoes"].includes(area(x))),riscos:S.riscos.filter(x=>!x.tb),decs:S.decs.filter(x=>!x.tb)});["cq","gu","ct","ctf","nv1","r16","rn","prof","lst","cic","db","hor"].forEach(k=>delete o[k]);if(o.radN)o.radN=o.radN.map(n=>!n||typeof n==="string"?n:[n[0],"",n[2]||0]);return o}
 async function nuvemLer(first){try{const d=await rpc("ler_vida",{p_token:TOK});COMS=d.coms||[];
   let sem=null;if(d.json&&first){const o=JSON.parse(d.json);if(o.semente){sem=o.semente;S.prof=Object.assign({},sem,S.prof)}}
   if(d.json&&!sem&&!d.json.startsWith('{"semente"')&&(first||(!saveT&&!saving&&!window.EST.busy()))){const o=JSON.parse(d.json);if(d.json!==full()){S=norm(o.geral);window.EST.put(o.estudos)}}
