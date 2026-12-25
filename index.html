@@ -529,7 +529,7 @@ nav a.feito::after{content:"✓";font-size:14px;font-weight:700}
 .dln{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}.dln:last-of-type{border-bottom:0}.dln time{color:var(--mut);font-size:14px}.dln span{overflow-wrap:anywhere}.dln .hm{display:inline;font-style:normal;font-size:18px}#psl .sb{--c:var(--ca)!important}#dq:empty{display:none}
 #psl .nx .sm{white-space:nowrap}
 @media(max-width:600px){.cin5{gap:4px}.cin5 button{flex-direction:column;gap:0;font-size:11.5px;min-height:52px;border-radius:14px}.ev3{gap:8px}.ev3 strong{font-size:20px}.ev3 small{font-size:12.5px}.ev8{gap:4px}.ev8 small{font-size:10.5px}.dia .hum{width:100%;justify-content:space-between}.dia input{flex-basis:100%;order:0}.dia .pri{flex:1;text-align:center;justify-content:center}.dia select{flex:1}.pan.cic>.ph0>.mut{font-size:12px;text-align:right}}
-#radB[hidden]{display:none}@media(min-width:601px){html{scroll-padding-top:112px}}@media(max-width:600px){html{scroll-padding-top:76px}}
+#radGL[hidden]{display:none}@media(min-width:601px){html{scroll-padding-top:112px}}@media(max-width:600px){html{scroll-padding-top:76px}}
 @media(max-width:380px){.cin5{gap:3px}.cin5 button{border-width:1px!important;padding:4px 0!important;letter-spacing:-.02em}.cin5 i{font-size:15px}}
 .fra{font-size:18px;font-weight:600;margin:0 0 8px}.fra:empty{display:none}#c1 .radc{max-width:320px}#c1 .row{align-items:center}
 .cin5 b{color:var(--ca);font-weight:600}
@@ -684,7 +684,7 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
   <div class="pan" id="vgP" style="margin-bottom:16px"><div class="hrow"><h2>Visão geral</h2><span class="mut" id="vgT"></span></div><div id="vgl"></div><button type="button" class="sm" id="vgB"></button></div>
   <div class="g2 ini2">
     <div class="pan"><div class="hrow"><h2>Monitoramento</h2><span class="mut" id="semT"></span></div><div class="pss" id="pss"></div><p id="pssM" role="status"></p><details><summary>Ver dia a dia</summary><div class="sem" id="sem"></div></details></div>
-    <div class="pan"><div class="hrow"><h2>Retrato atual</h2><span class="mut" id="radGT"></span></div><div class="radc" id="radG" role="img"></div><p class="mut" id="radGX" style="margin:8px 0 12px;text-align:center"></p><div style="text-align:center"><a class="btn" href="#revisao" id="rvG">Fazer a revisão do mês</a></div></div>
+    <div class="pan"><div class="hrow"><h2>Retrato atual</h2><span class="mut" id="radGT"></span></div><div class="radc" id="radG" role="img"></div><div class="leg" id="radGL" style="justify-content:center"><span><i style="--c:var(--num)"></i>agora</span><span><i class="d" style="--c:var(--acc)"></i>ponto de partida</span></div><p class="mut" id="radGX" style="margin:8px 0 12px;text-align:center"></p><div class="row" style="justify-content:center"><a class="btn" href="#revisao" id="rvG">Fazer a revisão do mês</a><button type="button" id="radGB">Usar como novo ponto de partida</button></div></div>
   </div>
   <div class="pan mt" id="horP"><div class="hrow"><h2>Meus horários</h2><span class="obh"><button type="button" class="sm" id="hsw" aria-pressed="false">Semana</button><button type="button" class="sm" data-hn="">+ Bloco</button></span></div>
     <div class="hdc" id="hdc" role="group" aria-label="Dia da semana"></div>
@@ -1161,7 +1161,7 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
 
 
 
-<footer class="foot">v29 · 25/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
+<footer class="foot">v30 · 25/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
 </div>
 </div></div>
 
@@ -1440,7 +1440,7 @@ function drawRad(){const a=areaAt();if(a!==radA){radA=a;radCmp=null}const R=RS(a
  $("radX").textContent=a==="saude"?S.radH.length?"Notas de 0 a 5, revistas uma vez por mês.":"As notas de agora são uma estimativa minha, a partir do que você contou.":tem?"Notas de 0 a 5, revistas uma vez por mês.":"Ainda sem notas. A revisão do mês cobre as 5 áreas de uma vez e leva uns dois minutos.";
 }
 new ResizeObserver(()=>{if(OBJ[document.body.dataset.v])drawRad()}).observe($("radc"));new ResizeObserver(()=>drawRadG()).observe($("radG"));
-function drawRadG(){const v=HA.map(([k])=>notaA(k)),v0=HA.map(([k])=>notaA(k,"v0")??0),falta=HA.filter(([k])=>k!=="saude"&&!cicR(k).v).map(x=>x[1]);svgRadar($("radG"),HA.map(x=>x[1]),v,null);
+function drawRadG(){const v=HA.map(([k])=>notaA(k)),v0=HA.map(([k])=>notaA(k,"v0")),falta=HA.filter(([k])=>k!=="saude"&&!cicR(k).v).map(x=>x[1]);svgRadar($("radG"),HA.map(x=>x[1]),v,v0);$("radGL").hidden=v0.filter(k=>k!=null).length<3;
  $("rvG").textContent=S.radH.some(h=>h.m===mesR())?"Rever as notas do mês":"Fazer a revisão do mês";$("radGT").textContent="média das áreas, de 0 a 5";$("radGX").textContent=falta.length?`Faltam suas notas em ${falta.length>1?falta.slice(0,-1).join(", ")+" e "+falta.at(-1):falta[0]}.`:""}
 // revisão do mês: as 5 áreas numa tela só
 const mesR=()=>today().slice(0,7),RVI=a=>RS(a).ax.map((_,i)=>i);
@@ -1492,7 +1492,9 @@ let hNv=null;function hNovo(d,i,f){hNv={id:"",t:"",a:"outro",d,i,f,n:""};abreReg
 setInterval(()=>{if(!document.hidden&&document.body.dataset.t==="hoje")drawHor()},300000);
 // título e subtítulo dos pontos do radar, na aba ou na revisão do mês
 document.addEventListener("click",e=>{const b=e.target.closest("[data-edx]");if(b){abreReg("ax:"+(b.dataset.edx||areaAt()));if(b.dataset.novo)axNovo()}});
-$("radB").onclick=()=>{const a=areaAt();change(()=>{if(a==="saude"){S.rad0=[...S.rad];S.radD=today()}else{const c=cicW(a);if(c.v){c.v0=[...c.v];c.d=today()}}});toast("Novo ponto de partida",1)};
+const parte=L=>{const T=L.filter(a=>RS(a).v.some(k=>k!=null));if(!T.length){toast("Dê as notas primeiro");location.hash="revisao";return}
+ change(()=>T.forEach(a=>{if(a==="saude"){S.rad0=[...S.rad];S.radD=today()}else{const c=cicW(a);c.v0=[...c.v];c.d=today()}}));radCmp=null;drawRad();toast(L.length>1&&T.length<L.length?"Novo ponto de partida em "+T.length+" de "+L.length+" áreas":"Novo ponto de partida",1)};
+$("radB").onclick=()=>parte([areaAt()]);$("radGB").onclick=()=>parte(HA.map(h=>h[0]));
 function drawWeeks(){
  const w0=monday(today()),wi=monday(FASES[0].ini),ws=[];for(let i=7;i>=0;i--){const d=pd(w0);d.setDate(d.getDate()-7*i);const w=iso(d);if(w>=wi||i===0)ws.push(w)}
  const data=ws.map(w=>({w,m:minWeek(w),t:metaOn(w)})),mx=Math.max(300,...data.map(x=>x.m));
@@ -1946,7 +1948,7 @@ function drawCic(){const a=document.body.dataset.v;if(!OBJ[a]||RO)return;const c
  const o2=CF[a+2]??true;
  const dob=(n,on)=>{$("c"+n).classList.toggle("fec",!on);$("c"+n).querySelector(".rb").setAttribute("aria-expanded",on)};dob(2,o2);dob(6,!!BAU[a]);
  // 1 diagnóstico
- drawPl();drawRad();$("r1").textContent=c.f?`“${c.f}”`:"";$("radM").textContent=R.h.some(h=>h.m===m)?"Rever notas":a==="saude"||c.v?"Fazer a revisão do mês":"Dar notas";$("radB").hidden=!R.v.some(k=>k!=null);
+ drawPl();drawRad();$("r1").textContent=c.f?`“${c.f}”`:"";$("radM").textContent=R.h.some(h=>h.m===m)?"Rever notas":a==="saude"||c.v?"Fazer a revisão do mês":"Dar notas";
  // 2 objetivos
  if($("obN").dataset.a!==a)$("obN").hidden=true;
  const ob=objs(a),nO=ob.length,oF=objT(a).filter(o=>o.fe);obD(ob,a);
