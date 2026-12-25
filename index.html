@@ -594,6 +594,7 @@ nav a.hjm{display:none}@media(max-width:600px){nav#nav{grid-template-columns:rep
 .hdi{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.hdi legend{font-weight:600;font-size:14px;margin-bottom:4px}.hdi label{position:relative;margin:0;display:grid;place-items:center;min-height:44px;border:1px solid var(--line2);border-radius:10px;font-size:14px;cursor:pointer}.hdi input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.hdi label:has(:checked){background:var(--ca);color:var(--pri-ink);border-color:var(--ca)}.hdi label:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
 @media(max-width:700px){.hdc{display:grid}.hgr{--hh:50px;grid-template-columns:46px minmax(0,1fr)}.hgr .hd,.hgr .hcol:not(.v){display:none}.hbl{font-size:15px;padding:3px 9px}.hbl.cu{font-size:14px}.hbl small{font-size:13px}}
 @media print{#horP{break-inside:avoid}}
+#rvl .hrow{flex-wrap:wrap}#rvl .hrow h2{flex:1 1 100%}@media(min-width:601px){#rvl .hrow h2{flex:1 1 auto}}
 /* v29: Marco Lógico em tabela; no celular desliza de lado com o objetivo fixo */
 .mlw{overflow-x:auto;border:1px solid var(--line2);border-radius:16px;margin:0 0 12px;background:var(--pan)}.mlt{border-collapse:separate;border-spacing:0;width:100%;min-width:1000px;table-layout:fixed;font-size:14.5px;line-height:1.4;margin:0}
 .mlt th,.mlt td{padding:12px;text-align:left;vertical-align:top;border:0;border-bottom:1px solid var(--line);border-right:1px solid var(--line);overflow-wrap:break-word;white-space:normal;color:var(--ink)}.mlt tr>:last-child{border-right:0}.mlt tbody tr:last-child>*{border-bottom:0}
@@ -1161,7 +1162,7 @@ ul.rules,#rel ul{list-style:decimal;padding-left:26px}ul.rules li::marker{font-w
 
 
 
-<footer class="foot">v30 · 25/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
+<footer class="foot">v31 · 25/12/2026 · Reúne o Plano de Saúde v11 e o Plano de Capacitação v10. Organiza; não substitui consulta. Alimentação segue o plano da nutricionista. Peso fica oculto por padrão.</footer>
 </div>
 </div></div>
 
@@ -1278,7 +1279,8 @@ const DECS=[
  {d:"2026-12-04",t:"Peso não é a meta principal agora",w:"O objetivo da nutri é melhorar a relação com a comida. O peso só aparece no painel se ela concordar."},
  {d:"2026-12-04",t:"O painel não duplica o diário alimentar",w:"Refeições ficam no app da nutri; aqui ficam só os combinados e os gatilhos."}];
 const fresh=()=>({v:5,r16:1,cq:[],gu:[],nv1:1,ct:"RH disse que vai renovar",ctf:"2026-12-31",who:[],lz:[],ref:{},rad:RAD.map(r=>r[1]),rad0:RAD.map(r=>r[1]),radD:"2026-12-04",radH:[],gt:[],shop:{},bkD:"",seenA:BASE.map(x=>x.id),seenK:CONS.map(x=>x.id),pz:false,comb:{},alt:1.67,p0:105,ini:"2027-01-01",acoes:JSON.parse(JSON.stringify(BASE)),cons:JSON.parse(JSON.stringify(CONS)),ci:[],at:[],riscos:RISCOS.map((r,i)=>Object.assign({id:"r"+(i+1),s:"Aberto"},r)),decs:DECS.map((x,i)=>Object.assign({id:"d"+(i+1)},x))});
-const norm=o=>{const S2=Object.assign(fresh(),o);if((o.v||0)<3){S2.v=3;S2.ini="2027-01-01";S2.acoes=S2.acoes.map(x=>{const b=BASE.find(y=>y.id===x.id);return b?Object.assign({},x,{fa:b.fa,pz:b.pz,t:b.t}):(FASES.some(f=>f.id===x.fa)?x:Object.assign({},x,{fa:"F1"}))})}
+const mig8=o=>{const c=o.cic?.trabalho;if(!c?.ax||c.ax.length>=13)return;const d=l=>{if(Array.isArray(l)&&l.length>5)l.splice(5,0,...Array(8).fill(null))};[c.ax,c.v,c.v0,...(c.h||[]).map(h=>h.v)].forEach(d);c.ax=c.ax.map(n=>n?typeof n==="string"?[n,"",1]:[n[0],n[1]??"",1]:n);while(c.ax.length<13)c.ax.push(null)};
+const norm=o=>{const S2=Object.assign(fresh(),o);mig8(S2);if((o.v||0)<3){S2.v=3;S2.ini="2027-01-01";S2.acoes=S2.acoes.map(x=>{const b=BASE.find(y=>y.id===x.id);return b?Object.assign({},x,{fa:b.fa,pz:b.pz,t:b.t}):(FASES.some(f=>f.id===x.fa)?x:Object.assign({},x,{fa:"F1"}))})}
  if((o.v||0)<4){const m=a=>Array.isArray(a)&&a.length===7?[a[3],a[1],a[0],a[2],a[6],2,Math.round(((+a[4])+(+a[5]))/2)]:a;S2.rad=m(S2.rad);S2.rad0=m(S2.rad0);S2.radH=(S2.radH||[]).map(h=>Object.assign({},h,{v:m(h.v)}));
   const OF={"Saúde":"Cuidados médicos","Movimento":"Exercício","Mente":"Saúde mental","Autocuidado":"Plano"};S2.acoes=S2.acoes.map(x=>{const b=BASE.find(y=>y.id===x.id);return Object.assign({},x,{fr:b?b.fr:(OF[x.fr]||x.fr)})});
   S2.decs=(S2.decs||[]).concat([{id:"dv11",d:"2026-12-14",t:"Diário alimentar sai do app da nutri e vem para o painel",w:"O app pede cliques demais; aqui é 1 toque por refeição e o resumo da semana vai para a Júlia."}]);S2.v=4}
@@ -1408,20 +1410,21 @@ const RO=(/\.github\.io$/.test(location.hostname)||!!window.TESTE_NUVEM)&&!!new 
 let radCmp=null,radA="";const MESL=m=>{const[a,b]=m.split("-");return MES[+b-1]+"/"+a.slice(2)};
 const media=l=>{const x=(l||[]).filter(v=>v!=null);return x.length?x.reduce((a,b)=>a+b,0)/x.length:null};
 // eixos do radar de cada aba; Saúde mantém o radar original (S.rad)
-const EIX={trabalho:[["Contrato","","Segurança de que a renda continua."],["Finanças","","Saber para onde vai o dinheiro e guardar todo mês."],["Entregas","","O que produzo e o retorno que recebo."],["Equilíbrio","","Trabalhar sem me esgotar."],["Cidade em Dados","","Avanço do meu projeto próprio."]],
+const EIX={trabalho:[["Contrato","","Segurança de que a renda continua."],["Finanças","","Saber para onde vai o dinheiro e guardar todo mês."],["Entregas","","O que produzo e o retorno que recebo."],["Equilíbrio","","Trabalhar sem me esgotar."],["Cidade em Dados","","Avanço do meu projeto próprio."],["Estabilidade","","Contrato renovado e emprego seguro."],["Desempenho","","Entregas, feedback e reconhecimento."],["Crescimento","","Aprendizado, responsabilidades e carreira."],["Satisfação","","Sentido, clima e equilíbrio com a vida."],["Reserva de emergência","","Quantos meses de gastos tenho guardados."],["Controle de gastos","","Saber para onde vai o dinheiro."],["Poupança","","Quanto sobra e guardo por mês."],["Renda extra","","Outras fontes além do salário."]],
  estudos:[["Constância","","Estudar toda semana, mesmo que pouco."],["Cursos e provas","","Avanço nos cursos e nas provas."],["Mestrado","","Preparação para a seleção."],["Prática","","Usar o que aprendo em projetos."],["Vontade","","Curiosidade e prazer em aprender."]],
  hobbies:[["Tempo","","Espaço na semana só para mim."],["Prazer","","Quanto tenho curtido."],["Passeios","","Café, cinema, parque, biblioteca."],["Música","","Tocar, cantar ou aprender."],["Criar","","Escrever, cozinhar, inventar."]],
  relacoes:[["Amizades","","Contato com meus amigos."],["Família","","Proximidade com a família."],["Gente nova","","Conhecer pessoas e grupos."],["Apoio","","Ter com quem contar."],["Vida afetiva","","Carinho, intimidade e vontade de dividir a vida."]]};
 const cicR=a=>(S.cic||{})[a]||{},cicW=a=>{S.cic=S.cic||{};return S.cic[a]=S.cic[a]||{}};
 const areaAt=()=>{const a=document.body.dataset.v;return a==="saude"||EIX[a]?a:"saude"};
 // cada ponto guarda a posição (i): notas e histórico seguem por ela; excluído (n[2]) só some da vista
-const nomes=(B,N)=>Array.from({length:Math.max(B.length,N?.length||0)},(_,i)=>{const n=N?.[i],e=B[i]||["",null,"","saude","","mov"],x=!n||n===e[0]?[...e]:typeof n==="string"?[n,"","",...e.slice(3)]:[n[0]||e[0],e[1],n[1]??"",...e.slice(3)];x.i=i;x.off=!!n&&typeof n!=="string"&&!!n[2];return x}),
- axT=a=>a==="saude"?nomes(RAD,S.radN):nomes(EIX[a],cicR(a).ax),axV=a=>axT(a).filter(x=>!x.off),RADn=()=>axV("saude"),notas=a=>(a==="saude"?S.rad:cicR(a).v)||[];
+// z = quantos dos primeiros pontos originais já nascem excluídos (Trabalho: os 5 antigos)
+const nomes=(B,N,z=0)=>Array.from({length:Math.max(B.length,N?.length||0)},(_,i)=>{const n=N?.[i],e=B[i]||["",null,"","saude","","mov"],x=!n||n===e[0]?[...e]:typeof n==="string"?[n,"","",...e.slice(3)]:[n[0]||e[0],e[1],n[1]??"",...e.slice(3)];x.i=i;x.off=n?typeof n!=="string"&&!!n[2]:i<z;return x}),
+ axT=a=>a==="saude"?nomes(RAD,S.radN):nomes(EIX[a],cicR(a).ax,a==="trabalho"?5:0),axV=a=>axT(a).filter(x=>!x.off),RADn=()=>axV("saude"),notas=a=>(a==="saude"?S.rad:cicR(a).v)||[];
 const RS=a=>{const ax=axV(a),c=cicR(a),sa=a==="saude",so=v=>ax.map(x=>v?.[x.i]??null),v0=sa?S.rad0:c.v0;return{ax,v:so(notas(a)),v0:v0?so(v0):null,d:(sa?S.radD:c.d)||"",h:((sa?S.radH:c.h)||[]).map(h=>({m:h.m,v:so(h.v)}))}};
 // nota de cada área no radar do Coração (tela inicial)
 const notaA=(a,k="v")=>media(RS(a)[k]);
 function svgRadar(c,nomes,v,v0){if(nomes.length<3){c.style.aspectRatio="auto";c.innerHTML=nomes.length?nomes.map((t,i)=>`<div class="rbr"><span>${esc(t)}</span><b>${v[i]==null?"sem nota":n1(v[i])}</b><i><u style="width:${(v[i]||0)*20}%"></u></i></div>`).join(""):'<p class="mut" style="text-align:center">Nenhum ponto. Toque em + Ponto para criar.</p>';c.setAttribute("aria-label","Pontos: "+(nomes.map((t,i)=>t+" "+(v[i]==null?"sem nota":n1(v[i]))).join(", ")||"nenhum"));return}
- const W=c.clientWidth||340,cx=W/2,cy=W/2,sm=W<420,r=W/2-(sm?60:66),n=nomes.length;
+ const W=c.clientWidth||340,cx=W/2,cy=W/2,sm=W<420,n=nomes.length,r=nomes.reduce((q,t,i)=>{const o=Math.abs(Math.cos(-Math.PI/2+i*2*Math.PI/n)),ws=t.split(" "),l=sm&&ws.length>1?Math.max(ws[0].length,ws.slice(1).join(" ").length):t.length;return o<.3?q:Math.min(q,(W/2-l*(sm?6.4:7)+10)/(o*1.1))},W/2-(sm?60:66));
  const P=(i,k)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(a)*r*k/5,cy+Math.sin(a)*r*k/5]};
  let g="";for(let k=1;k<=5;k++)g+=`<polygon points="${nomes.map((_,i)=>P(i,k).join(",")).join(" ")}" fill="none" stroke="var(--line2)"/>`;
  nomes.forEach((_,i)=>{const[x,y]=P(i,5);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line2)"/>`});
@@ -1430,8 +1433,8 @@ function svgRadar(c,nomes,v,v0){if(nomes.length<3){c.style.aspectRatio="auto";c.
  if(v.filter(k=>k!=null).length>2)g+=poly(v,'fill="color-mix(in srgb,var(--num) 22%,transparent)" stroke="var(--num)" stroke-width="2.5" stroke-linejoin="round"');
  for(let k=1;k<=5;k++){const[x,y]=P(0,k);g+=`<text class="tk" x="${x+(sm?12:14)}" y="${y}" dominant-baseline="middle">${k}</text>`}
  v.forEach((k,i)=>{const[x,y]=P(i,Math.max(k||0,.15));if(k!=null)g+=`<circle cx="${x}" cy="${y}" r="${sm?10:11}" fill="var(--num)" stroke="var(--pan)" stroke-width="2"/><text class="vn" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" ${k%1?'style="font-size:10px"':""}>${n1(k)}</text>`});
- nomes.forEach((t,i)=>{const[x,y]=P(i,sm?5.45:5.6),an=Math.abs(x-cx)<8?"middle":x>cx?"start":"end",ws=t.split(" "),two=sm&&ws.length>1,l1=two?ws[0]:t,l2=two?ws.slice(1).join(" "):"";g+=`<text x="${x}" y="${(two?y-7:y)-(i?0:8)}" text-anchor="${an}" dominant-baseline="middle" ${sm?'style="font-size:11.5px"':""}>${esc(l1)}${two?`<tspan x="${x}" dy="14">${esc(l2)}</tspan>`:""}</text>`});
- const yb=Math.max(...nomes.map((_,i)=>P(i,5.6)[1]))+22,yt=P(0,5)[1]-34;c.style.aspectRatio=`${W}/${yb-yt}`;c.innerHTML=`<svg viewBox="0 ${yt} ${W} ${yb-yt}">${g}</svg>`;c.setAttribute("aria-label","Radar: "+nomes.map((t,i)=>t+" "+(v[i]==null?"sem nota":n1(v[i]))).join(", ")+" (de 0 a 5)")}
+ nomes.forEach((t,i)=>{const[x,y]=P(i,sm?5.45:5.6),an=Math.abs(x-cx)<8?"middle":x>cx?"start":"end",ws=t.split(" "),two=sm&&ws.length>1,l1=two?ws[0]:t,l2=two?ws.slice(1).join(" "):"";g+=`<text x="${x}" y="${(an==="middle"&&y>cy?y+9:two?y-7:y)-(i?0:8)}" text-anchor="${an}" dominant-baseline="middle" ${sm?'style="font-size:11.5px"':""}>${esc(l1)}${two?`<tspan x="${x}" dy="14">${esc(l2)}</tspan>`:""}</text>`});
+ const yb=Math.max(...nomes.map((_,i)=>P(i,5.6)[1]))+28,yt=P(0,5)[1]-34;c.style.aspectRatio=`${W}/${yb-yt}`;c.innerHTML=`<svg viewBox="0 ${yt} ${W} ${yb-yt}">${g}</svg>`;c.setAttribute("aria-label","Radar: "+nomes.map((t,i)=>t+" "+(v[i]==null?"sem nota":n1(v[i]))).join(", ")+" (de 0 a 5)")}
 function drawRad(){const a=areaAt();if(a!==radA){radA=a;radCmp=null}const R=RS(a),cmp=radCmp&&R.h.find(h=>h.m===radCmp),tem=R.v.some(k=>k!=null);
  svgRadar($("radc"),R.ax.map(x=>x[0]),R.v,cmp?cmp.v:R.v0);
  $("radLg").hidden=!R.v0;$("radCmpL").textContent=cmp?"fechamento de "+MESL(radCmp):"ponto de partida"+(R.d?" ("+fdl(R.d)+")":"");
